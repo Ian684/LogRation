@@ -73,6 +73,9 @@ demo inputs and assets, replayed 21 baseline alerts, wrote a benchmark
 profile and exported JSON and CSV. The bundle SHA-256 is
 `e314a56de99d522dda58a9f713909d6df65a639d3d36229b796d4a30cf796499`.
 See `20261202T115429.124539Z-b760ca4bb72b` for the package receipt.
+The packaged executable also served its included Studio assets in Edge,
+replayed 40 fixture events and produced 21 baseline alerts with a CPU
+timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 
 ## Release labels
 

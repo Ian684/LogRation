@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:58:00Z.
+- Last update (UTC): 2026-12-02T12:01:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -63,3 +63,4 @@
 - Audit rerun independently enumerated both OpenSSH Pareto fronts and fixed the tuning strategy before evaluating held-out outcomes. It confirmed 1,851 retained alert keys at 666,741 hot bytes (20261202T115525.041332Z-bb3c9a2ca42b).
 - Current local Windows preview `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` verified 165 files and the extracted executable's doctor, benchmark and JSON/CSV outputs (20261202T115429.124539Z-b760ca4bb72b). No separate GitHub release has been published.
 - External prerequisites remain: a working Vivado 2022.2 PYNQ-Z2 build host, an authorized dedicated board profile and permission to load the overlay, and the owner's original-code license choice. Resume with `python scripts/build_fpga.py --probe` and the read-only board doctor after the relevant prerequisites are supplied.
+- GitHub Actions at 63c46cb passed all five hosted jobs (run 46875789541). The extracted Windows preview also launched Studio and processed all 40 fixture events in real Edge with 21 baseline alerts and a CPU timing profile (20261202T120047.528648Z-6c23fdcbfa1d). The first runner attempt tried to read an API response after closing Playwright; its failure is retained separately.

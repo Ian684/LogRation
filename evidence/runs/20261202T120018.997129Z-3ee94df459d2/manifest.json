@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T120018.997129Z-3ee94df459d2",
+  "phase": "P16",
+  "task": "P16.2-packaged-studio-edge",
+  "started_at": "2026-12-02T12:00:18.997129+00:00",
+  "ended_at": "2026-12-02T12:00:21.453369+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "6d53dd9af38a2316044b7a7ee13e0ce5f1ddde20",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "120008cddb1303a5538416fafd995a8b3ddae2a4e75c0322378ffa7185311966",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

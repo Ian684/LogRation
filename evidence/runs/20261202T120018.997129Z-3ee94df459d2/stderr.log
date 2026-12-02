@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\build\verify_preview_studio.py", line 40, in <module>
+    "events":40,"baseline_alerts":21,"actual_backend":profile.json()["backend_actual"]}))
+                                                      ^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\sync_api\_generated.py", line 1140, in json
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\_sync_base.py", line 112, in _sync
+    raise Error("Event loop is closed! Is Playwright already stopped?")
+playwright._impl._errors.Error: Event loop is closed! Is Playwright already stopped?

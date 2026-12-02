@@ -1323,6 +1323,20 @@
       "task": "P10.3-save-hosted-rtl-and-formal-receipts",
       "status": "PASS",
       "sha256": "325335881d9595ce4d394aa2a9dd81a8f6b35bd501954d5f87b32415cc629126"
+    },
+    {
+      "run_id": "20261202T120018.997129Z-3ee94df459d2",
+      "phase": "P16",
+      "task": "P16.2-packaged-studio-edge",
+      "status": "FAIL",
+      "sha256": "1a1ff3e9c17ca39eb68e0447a548a6c69963531c106e52ff2af5aafd81244c2c"
+    },
+    {
+      "run_id": "20261202T120047.528648Z-6c23fdcbfa1d",
+      "phase": "P16",
+      "task": "P16.2-packaged-studio-edge",
+      "status": "PASS",
+      "sha256": "9710803eec098311945e1cdca7b59d07122b78b538d02c0114be5127ad957490"
     }
   ]
 }
