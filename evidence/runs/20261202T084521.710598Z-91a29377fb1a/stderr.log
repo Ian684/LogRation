@@ -1,0 +1,47 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+error[E0308]: mismatched types
+  --> crates\hw-protocol\examples\tiled_bench.rs:26:24
+   |
+26 |         ("cpu_scalar", Prepared::scalar),
+   |                        ^^^^^^^^^^^^^^^^ one type is more general than the other
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a Prepared<'b>) -> Vec<_>`
+                 found fn item `for<'a> fn(&'a Prepared<'_>) -> Vec<_> {Prepared::<'_>::scalar}`
+
+error[E0308]: mismatched types
+  --> crates\hw-protocol\examples\tiled_bench.rs:27:24
+   |
+27 |         ("cpu_shared", Prepared::shared),
+   |                        ^^^^^^^^^^^^^^^^ one type is more general than the other
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a Prepared<'b>) -> Vec<_>`
+                 found fn item `for<'a> fn(&'a Prepared<'_>) -> Vec<_> {Prepared::<'_>::shared}`
+
+error[E0308]: mismatched types
+  --> crates\hw-protocol\examples\tiled_bench.rs:28:27
+   |
+28 |         ("cpu_optimized", Prepared::optimized),
+   |                           ^^^^^^^^^^^^^^^^^^^ one type is more general than the other
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a Prepared<'b>) -> Vec<_>`
+                 found fn item `for<'a> fn(&'a Prepared<'_>) -> Vec<_> {Prepared::<'_>::optimized}`
+
+error[E0308]: mismatched types
+  --> crates\hw-protocol\examples\tiled_bench.rs:74:46
+   |
+74 |             let expected = run(&jobs, count, Prepared::scalar);
+   |                            ---               ^^^^^^^^^^^^^^^^ one type is more general than the other
+   |                            |
+   |                            arguments to this function are incorrect
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a Prepared<'b>) -> Vec<_>`
+                 found fn item `for<'a> fn(&'a Prepared<'_>) -> Vec<_> {Prepared::<'_>::scalar}`
+note: function defined here
+  --> crates\hw-protocol\examples\tiled_bench.rs:6:4
+   |
+ 6 | fn run(tiles: &[Prepared<'_>], count: usize, kernel: Kernel) -> Vec<u128> {
+   |    ^^^                                       --------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `logration-hw-protocol` (example "tiled_bench") due to 4 previous errors

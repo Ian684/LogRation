@@ -1,0 +1,4 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+    Finished `release` profile [optimized] target(s) in 0.60s
+     Running `target\release\examples\tiled_bench.exe`

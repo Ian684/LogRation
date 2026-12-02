@@ -1,0 +1,15 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.40s
+     Running unittests src\main.rs (target\debug\build\logration/80839ca25ebb7321\out\logration-80839ca25ebb7321.exe)
+     Running tests\studio_routes.rs (target\debug\build\logration/e8ca14c2c27f1ba3\out\studio_routes-e8ca14c2c27f1ba3.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-hw-protocol/702b9de2df3658f1\out\logration_hw_protocol-702b9de2df3658f1.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-ingest/062206e2a7aec741\out\logration_ingest-062206e2a7aec741.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-ir/a769c2e433d7a26b\out\logration_ir-a769c2e433d7a26b.exe)
+     Running tests\values.rs (target\debug\build\logration-ir/032ba1574a078af3\out\values-032ba1574a078af3.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-replay/e5a829e333db48df\out\logration_replay-e5a829e333db48df.exe)
+     Running tests\sigma_profile.rs (target\debug\build\logration-replay/bc23f2f13332316d\out\sigma_profile-bc23f2f13332316d.exe)
+   Doc-tests logration_hw_protocol
+   Doc-tests logration_ingest
+   Doc-tests logration_ir
+   Doc-tests logration_replay

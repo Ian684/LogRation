@@ -25,8 +25,8 @@ def summarize(path):
             if iteration in cell:
                 raise ValueError("duplicate benchmark iteration")
             cell[iteration] = int(row["elapsed_ns"])
-    if len(cells) != 8:
-        raise ValueError("benchmark expected eight size/policy cells")
+    if len(cells) not in (8, 18):
+        raise ValueError("benchmark expected the eight-cell or eighteen-cell matrix")
     rng = random.Random(132024)
     for (events, policies), cell in sorted(cells.items()):
         if set(cell) != {"cpu_scalar", "cpu_shared", "cpu_optimized"}:

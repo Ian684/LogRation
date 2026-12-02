@@ -28,8 +28,19 @@ evidence `20261202T080857.809230Z-f5b3bb4f525d` (raw CSV) and
 excluded. The summary includes p50/p95/p99, IQR and events/s. At n=30,
 p99 is descriptive.
 
-Public workload, 1M-event/64–128-policy cells, full pipeline stage
-profiling and ARM comparison are outside the measured evidence. P13
+The extended synthetic matrix measured all 18 combinations of 10k, 100k
+and 1M events with 1, 8, 16, 32, 64 and 128 policies. It includes
+1,620 durations, with 30 repetitions per variant and cell. All variants
+timed the same tile passes and merged masks after each pass. Input
+preparation time was measured separately. At 1M events and 128 policies,
+the medians were 299.871 ms scalar, 157.746 ms shared and 84.509 ms
+optimized. The scalar-to-optimized ratio was 3.548 with an interval of
+3.529–3.574. The 128-policy condition uses five tiles. See
+`20261202T084548.030766Z-18cbd1d453e2` (raw CSV) and
+`20261202T084653.448041Z-e00e9780f9a6` (summary).
+
+Representative public workload, full pipeline stage profiling and
+ARM comparison are outside the measured evidence. P13
 board stress, hardware cycles, device resources, timing, throughput
 and power are unmeasured. No FPGA speed claim is made.
 
@@ -37,4 +48,5 @@ Recompute this report's summaries:
 
 ```powershell
 python scripts/summarize_cpu.py evidence/runs/20261202T080857.809230Z-f5b3bb4f525d/stdout.log
+python scripts/summarize_cpu.py evidence/runs/20261202T084548.030766Z-18cbd1d453e2/stdout.log
 ```

@@ -12,7 +12,7 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G04 | Replay, impact, cost, scalar/shared/oracle comparison | 200 seeds plus hand-calculated fixture, matching keys and witnesses. Per-rule, source, severity, coverage and byte exports. `20261202T083807.869337Z-9854498cd6fa` | PASS |
 | G05 | Exact Pareto, verified witnesses and representative experiment | 50 exact instances and 20 witnesses under independent enumeration. Public-data optimization pending. `20261202T080452.794721Z-4129f90a79b8` | BLOCKED |
 | G06 | Two independent public sources, frozen experiments | LANL documentation preview only. Workspace DNS fails for official endpoints. `20261202T082449.853106Z-a5445dfc2edc` | BLOCKED |
-| G07 | CPU variants, profiling and fair benchmark | 720 synthetic prepared-input timings, 2 sizes, 4 policy counts. Actual representative pipeline profiling incomplete. `20261202T080857.809230Z-f5b3bb4f525d` | IN_PROGRESS |
+| G07 | CPU variants, profiling and fair benchmark | Extended 1,620-sample matrix, 3 sizes and 6 policy counts. Actual representative pipeline profiling incomplete. `20261202T084548.030766Z-18cbd1d453e2` | IN_PROGRESS |
 | G08 | ABI, vectors and partitions | `20261202T080714.291706Z-a5a0c77e917a`; 1,607 records, 32 seeds, 8 negative cases | PASS |
 | G09 | Complete HDL simulation across four profiles | Vivado parser worked, end-to-end native simulation blocked by vendor GCC. `20261202T081355.307264Z-f05e11453f31` | BLOCKED |
 | G10 | 100k RTL events, mutation and bounded proof/cover | Native simulator tool error plus missing SBY/Yosys/Z3, pack harness present. `20261202T082255.304110Z-fab0c9496327` | BLOCKED |

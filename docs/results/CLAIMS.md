@@ -10,3 +10,4 @@
 | C06 | Local API routes produced a durable run, alert diff and independently reproducible witness | Requests in-process through Axum; actual CLI child, test fixture | `20261202T082731.330466Z-e0182da0fbb9` | PASS |
 | C07 | Representative public experiment on two independent sources | Public LANL documentation preview is the only real-source input | `20261202T082449.853106Z-a5445dfc2edc` | BLOCKED |
 | C08 | RTL exactness, implemented overlay timing and board speedup | Distinct G09/G10/G11/G12/G13 checks | REQUIREMENTS_TRACEABILITY.md | NOT_RUN |
+| C09 | Three CPU implementations matched per-event masks and completed 1,620 timed repeats | Windows, synthetic prepared input and tile merge, 3 sizes × 6 policy counts, one thread | `20261202T084548.030766Z-18cbd1d453e2`, `20261202T084653.448041Z-e00e9780f9a6` | PASS |

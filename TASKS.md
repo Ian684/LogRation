@@ -23,7 +23,7 @@
 | P06.2 | P02/P03; P05 for P06.3, P06.1 | IN_PROGRESS | Registered splits and synthetic/reference datasets; held-out manifests pending | 20261202T082449.853106Z-a5445dfc2edc | Pin complete eligible source partitions |
 | P06.3 | P02/P03; P05 for P06.3, P06.2 | BLOCKED | 3-row LANL documentation preview and 8 candidates per preview, representative runs pending | 20261202T082449.853106Z-a5445dfc2edc | Run frozen real-source experiments |
 | P07.1 | P04; P06 for real workloads | IN_PROGRESS | Three benchmarked prepared CPU kernels; rich replay optimization and ARM check incomplete | 20261202T080857.809230Z-f5b3bb4f525d | Validate end-to-end profiling and ARM build |
-| P07.2 | P04; P06 for real workloads, P07.1 | IN_PROGRESS | 720 actual measurements; 2 sizes and 4 policy counts; no representative or ARM measurements | 20261202T082903.251567Z-96b5af990659 | Measure full pipeline and representative workloads |
+| P07.2 | P04; P06 for real workloads, P07.1 | IN_PROGRESS | 1,620 measurements spanning 3 sizes and 6 policy counts; representative and ARM measurements pending | 20261202T084548.030766Z-18cbd1d453e2; 20261202T084653.448041Z-e00e9780f9a6 | Measure full pipeline and representative workloads |
 | P08.1 | P03/P04/P07.1 | PASS | Validated event_count subset and partition merge equivalence | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
 | P08.2 | P03/P04/P07.1, P08.1 | PASS | Generated ABI constants, 1607 binary cases and 8 malformed checks | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
 | P08.3 | P03/P04/P07.1, P08.2 | PASS | Architecture and resource bounds, hazard and ABI ADR | 20261202T080714.291706Z-a5a0c77e917a | See docs/spec/HARDWARE.md |
@@ -49,6 +49,6 @@
 | P15.1 | Relevant module gates | BLOCKED | Pinned workflows; local Clippy denied at workspace canonicalization; hosted CI pending | 20261202T084323.584532Z-8bb33bdb7f45 | Run CI with permitted tool paths |
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed; clean RTL pending | 20261202T084132.868887Z-361577b699e7 | Verify RTL when the simulator can execute |
-| P16.1 | P00–P15 | IN_PROGRESS | Initial claims audit and traceability document | — | Review final run evidence |
-| P16.2 | P00–P15, P16.1 | IN_PROGRESS | README, demo, benchmark/report and notice | — | Build and hash local engineering preview |
+| P16.1 | P00–P15 | IN_PROGRESS | Claim ledger and traceability with original gate disposition | 20261202T084653.448041Z-e00e9780f9a6 | Complete release-gate checks when prerequisites are available |
+| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Windows engineering preview, packaged executable and CPU smoke; formal release pending | 20261202T084418.968573Z-ec408b78412d | Verify new snapshot archive; see README and FINAL_REPORT.md |
 | P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |

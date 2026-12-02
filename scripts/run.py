@@ -50,6 +50,7 @@ def main():
     benchmark.add_argument("--suite", choices=("public", "synthetic"), required=True)
     benchmark.add_argument("--backend", choices=("cpu", "fpga"), required=True)
     benchmark.add_argument("--confirm-board", action="store_true")
+    benchmark.add_argument("--full", action="store_true")
     check = modes.add_parser("exec", help="Capture a specific local command without using a shell")
     check.add_argument("--phase", required=True)
     check.add_argument("--task", required=True)
@@ -86,6 +87,8 @@ def main():
             print("BLOCKED: no frozen representative public benchmark acquired", file=sys.stderr)
             return 2
         argv = PHASES["P07"]
+        if args.full:
+            argv = [*argv[:-1], "tiled_bench"]
         phase_id, task, timeout, inputs = "P07", "P07.2", 300, []
     elif args.mode == "exec":
         argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
