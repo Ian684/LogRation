@@ -209,3 +209,21 @@ The complete report hash matched in all 90 samples and all 10,000
 initial raw FPGA outputs matched. Evidence `20261202T143121.344819Z-85de55e77331`
 checks `build/z2-followup-openssh-e2e-receipt.json` and its original
 CSV. This measured cell does not reach the 1.5× research target.
+
+## Exact optimization on the same board
+
+The held-out OpenSSH case evaluated the same eight fixed policy
+combinations using the native Rust optimizer and FPGA event-count
+replay with host-side policy costing and Pareto selection. The shared
+optimum used action mask 3, retained all 1,851 baseline alerts and
+introduced zero new alerts at 666,741 hot bytes. The physical masks and
+the complete Pareto report hash matched the prior reference.
+
+The ARM median was 2.890 s and the FPGA-assisted median was 21.038 s
+after three warmups and 30 paired trials. The ARM/FPGA ratio was 0.137×
+with paired bootstrap interval [0.137, 0.138]. This search did not
+benefit from FPGA offload. Evidence `20261202T144442.908414Z-171f6466ba3c`
+includes 60 raw timing samples, and
+`20261202T144442.520184Z-169e70348d75` verifies the 10,000 raw physical
+mask records. The original receipt is
+`build/z2-followup-optimizer-receipt.json`.

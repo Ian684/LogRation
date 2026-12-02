@@ -68,10 +68,14 @@ offer JSON, CSV and Markdown exports. See [docs/api.md](docs/api.md).
 FPGA builds target Vivado 2022.2 and its installed PYNQ-Z2 board preset.
 See [the Vivado results](docs/results/fpga.md) for routed timing, utilization,
 warnings and the local overlay hashes.
-No tested overlay is bundled. See [docs/board.md](docs/board.md) for
-preconditions and supported analysis boundaries.
+The optional local preview archive includes the tested P32 bitstream
+and matching hardware handoff. See [the board guide](docs/board.md) for
+authorization, raw-output verification and supported analysis boundaries.
+The [same-board benchmarks](docs/results/benchmark.md) include exact
+million-event checks and a full OpenSSH replay. The OpenSSH report path
+took 25.01 seconds on FPGA and 4.70 seconds with the ARM CLI.
 
 This is a local engineering preview. LogRation's original code is available
 under the [MIT License](LICENSE). See [NOTICE](NOTICE) for included source material.
 The Windows preview ZIP includes source, the executable and built Studio
-assets. Raw verification receipts stay in the local Git worktree.
+assets. Raw verification receipts stay in the local workspace.

@@ -1,4 +1,4 @@
-# Local CPU demo
+# Local demo with a physical FPGA replay
 
 1. Inspect the synthetic fixture with the README command. Record the
    manifest hash, source counts and time range.
@@ -10,9 +10,14 @@
 4. Change the protected-event setting and compare a new replay
    with the previous IDs. Open **Optimizer** and run with a minimum
    retention constraint, then choose a returned policy to replay.
-5. Read the prepared CPU timings in the benchmark report. The FPGA
-   page displays its current availability. No live hardware demo or
-   FPGA speed measurement is available.
+5. Follow [the board guide](../board.md) to replay the 20-case golden
+   bundle through an authorized PYNQ-Z2 console. A live run reports the
+   build ID, DMA counters and 100.0 MHz clock. Compare the raw returned
+   buffers on the host. When a board is unavailable, use the archived
+   receipt in `20261202T130633.535847Z-2d1e708f190d`.
+6. Read [the same-board timings](../results/benchmark.md). Compare the
+   kernel, prepared-wire and OpenSSH canonical-to-report ratios
+   separately. The chart and receipts show the measured limits.
 
 The screenshot below comes from an actual Edge run importing the authored
 Windows fixture through Studio with only `failed_logon` selected. The nine

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T144443.792708Z-87dacd45d466",
+  "phase": "P13",
+  "task": "P13.2",
+  "started_at": "2026-12-02T14:44:43.792708+00:00",
+  "ended_at": "2026-12-02T14:44:44.045457+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "41713c5ce22b2c9b483126b30d19f82c8f53ff4b",
+  "dirty_diff_sha256": "61cc414229bfc9669129f33f53844d317ef1c7039ba630a54d7c6ff8feca9fd1",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-openssh-optimizer.zip",
+      "sha256": "dac11dafadb57057bb31e59eb120114056f85bfbc710ef76c55190b6e7c73ab8",
+      "bytes": 2320428
+    },
+    {
+      "id": "build/z2-followup-optimizer-receipt.json",
+      "sha256": "48046388518c67f0588ef3dab38b4ded475a9307ad6cd7a1c41e3ad872b5665a",
+      "bytes": 37174
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "40434b19aa5eccb50e94ddd30d3ebaff91d00627ab3269f5827da27a958cdea3",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

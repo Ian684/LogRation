@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T14:37:00Z.
+- Last update (UTC): 2026-12-02T14:49:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -105,3 +105,9 @@
 - The exact OpenSSH optimizer fixture reproduces the Rust CLI's eight-candidate Pareto front from frozen reference masks (20261202T143746.563071Z-c1cc5b22495b). It is a host-side check. On-board optimizer timing is in progress.
 - The large canonical synthetic cell was registered for ten measured pairs before execution because the smaller E2E workload took about 25 s per FPGA trial. The revised sequential board queue retains the matched group-skew, 100k/1M 128-policy and large synthetic E2E workloads. The latest benchmark report distinguishes the measured OpenSSH negative result from pending cells (ADR 0005).
 - GitHub Verify passed for 3f0bd161 across the registered configuration (run 46899832784).
+
+- P13.3: the physical optimizer comparison verified 10,000 raw FPGA outputs and the exact Pareto front from eight candidates. The chosen action mask was 3, with 1,851 retained and zero new alerts at 666,741 hot bytes. ARM median was 2.890 s and FPGA-assisted median was 21.038 s, a ratio of 0.137× with paired interval [0.137, 0.138] (20261202T144442.908414Z-171f6466ba3c). The revised physical queue began after this receipt passed.
+- P16.1: the release ledger check found all 18 original gates, all 17 phases, 50 task subsections and no unresolved evidence ID in the reports checked (20261202T144400.099093Z-35453dc9a885).
+
+- P13.3 passed. The 100,000-event group-skew comparison verified 200,000 exact hardware outputs with 480 raw timing samples. FPGA prepared-wire medians were 510.533 ms uniform and 509.114 ms skewed. The physical design comparison and exact optimizer experiment are recorded; power remains not measured (20261202T144855.298090Z-3e68822bece1).
+- The board started the 100,000-event 128-policy measurement. The million-event wide case and synthetic canonical-to-report comparison remain queued behind it on the same board.

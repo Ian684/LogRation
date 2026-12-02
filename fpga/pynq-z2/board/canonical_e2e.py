@@ -34,9 +34,12 @@ def replay_fpga(output, suite, runtime, reference_batches, search=None):
     policies = [{"policy_id":"keep_all"}] + json.loads(Path("policies.json").read_text(encoding="utf-8"))
     job, = suite["jobs"]
     profile = suite["profile"]
-    if rule["correlation"]["type"] != "event_count" or rule["group_by"] != ["fields.host"]:
-        raise ValueError("benchmark requires a single event_count rule grouped by fields.host")
+    correlation = rule["correlation"]
     window, threshold = job["window_ms"], job["threshold"]
+    if correlation["type"] != "event_count" or rule["group_by"] != ["fields.host"]:
+        raise ValueError("benchmark requires a single event_count rule grouped by fields.host")
+    if (correlation["window_ms"], correlation["threshold"], correlation["comparator"]) != (window, threshold, "gte"):
+        raise ValueError("canonical rule does not match the frozen board job")
     groups = {key: index for index, key in enumerate(sorted({row["fields"]["host"] for row in rows}))}
     retained, costs = {}, {}
     bytes_by_projection = defaultdict(dict)

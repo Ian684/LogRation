@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-physical-optimizer-front.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

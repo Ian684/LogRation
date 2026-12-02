@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_board_receipt.py",
+    "--bundle",
+    "build/deliverables/LogRation-P32-openssh-optimizer.zip",
+    "--receipt",
+    "build\\z2-followup-optimizer-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

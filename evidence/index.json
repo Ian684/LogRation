@@ -1995,6 +1995,62 @@
       "task": "P13.2.verified-timings-plot",
       "status": "PASS",
       "sha256": "15eb9f7ab87de6a545c865506ef1bacfeff1a08733718d82926e8e0bab9b519c"
+    },
+    {
+      "run_id": "20261202T144152.942406Z-dfc6fc8514c9",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "7fec0af201dfd13a93cdac1b3631af319625bbbb001f5528bf97785c70b8cc2f"
+    },
+    {
+      "run_id": "20261202T144400.099093Z-35453dc9a885",
+      "phase": "P16",
+      "task": "P16.1.audit-evidence-links",
+      "status": "PASS",
+      "sha256": "738a6d95cc81c7236d7dea5d877c26f751a779fd053575776452db82eca96495"
+    },
+    {
+      "run_id": "20261202T144442.520184Z-169e70348d75",
+      "phase": "P13",
+      "task": "P13.3.optimizer-raw",
+      "status": "PASS",
+      "sha256": "ad92c19cb591aee1d92fae4506713440580aec47304430065cb16490fd006eda"
+    },
+    {
+      "run_id": "20261202T144442.908414Z-171f6466ba3c",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "83b04741da1fbc742ba341a50c2c4d6482d80694e45a366781c929487ba6af90"
+    },
+    {
+      "run_id": "20261202T144443.792708Z-87dacd45d466",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "1125b0de7408d96ea18acd9ca42723f7d71a6982b84b4c1d693a1791d9e8a15d"
+    },
+    {
+      "run_id": "20261202T144711.926793Z-9a06f6d834f2",
+      "phase": "P13",
+      "task": "P13.3.optimizer-front-check",
+      "status": "PASS",
+      "sha256": "49a6aa3b56f71a089cf29cd0b1db9fab4e4130b7f0f0cbbfd65a956fcf16a077"
+    },
+    {
+      "run_id": "20261202T144855.298090Z-3e68822bece1",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "c0b484a0e530e9dd81f1a3e17b30699fd8633184551957e9d9a6f1eef287c669"
+    },
+    {
+      "run_id": "20261202T145012.186000Z-ebcf1a2e898e",
+      "phase": "P16",
+      "task": "P16.1.audit-evidence-links",
+      "status": "PASS",
+      "sha256": "65dacb712b11567d65febe4feb74b334dcb70bcbfe5247840a82dea714e838cc"
     }
   ]
 }

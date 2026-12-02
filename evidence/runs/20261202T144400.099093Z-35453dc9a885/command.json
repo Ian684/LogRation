@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/audit-release-evidence-links.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

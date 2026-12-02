@@ -62,3 +62,23 @@ three physical widths. The larger P32 bitstream occupies more BRAM
 while this fixed eight-policy case uses the same number of active lanes.
 The evidence IDs are `20261202T140843.768047Z-6f7547e49c30`,
 `20261202T140856.268599Z-ae267c2a0d34`, and `20261202T140908.752365Z-5501b7d479be`.
+
+## Group skew
+
+A paired P32 comparison changed only the group assignment in a
+100,000-event input. Every other input field, the policy width, window
+and threshold were held fixed. The skewed case routes every second event
+to group 63. Both cases used three warmups and 30 measured trials, and
+all 200,000 verification outputs matched.
+
+| Distribution | FPGA kernel median (ms) | FPGA prepared-wire median (ms) | FPGA prepared-wire events/s | Prepared-wire ARM/FPGA |
+|---|---:|---:|---:|---:|
+| Uniform | 10.876 | 510.533 | 195,874 | 0.629× |
+| Skewed | 10.884 | 509.114 | 196,420 | 0.599× |
+
+The two observed FPGA medians differed by less than 0.3% at both
+boundaries. The ARM comparator also changed with group distribution.
+The observations are descriptive. Evidence
+`20261202T144855.298090Z-3e68822bece1` retains the raw CSV checksum and
+per-cell uncertainty, and `20261202T141339.015365Z-f7bd99edcc9c`
+verifies the input pairing.
