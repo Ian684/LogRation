@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T110717.776675Z-c692974b1449",
+  "phase": "P14",
+  "task": "P14.3-copy-replay-command-build",
+  "started_at": "2026-12-02T11:07:17.776675+00:00",
+  "ended_at": "2026-12-02T11:07:19.777508+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "c3a78b25831c8d7f87eca403bab95b68f3266e5b",
+  "dirty_diff_sha256": "ea7c71898c5b6108eb5a38f3950ed89d44136a991addc3f0252d7ec231bb75f9",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a764137f59e231ed0670213d1f8508c07c5c9cb2f0f23111a7b07cf7ecd951",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

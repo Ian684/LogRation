@@ -28,6 +28,7 @@ async function request<T>(url: string, config?: RequestInit): Promise<T> {
 }
 
 const pretty = (value: number) => new Intl.NumberFormat().format(value);
+const witnessCommand = "logration reproduce --witness witness.json";
 const utc = (value: number | null) => {
   const timestamp = value === null ? NaN : new Date(value).getTime();
   return Number.isNaN(timestamp) ? "Unavailable" : new Date(timestamp).toISOString();
@@ -63,6 +64,7 @@ function Studio() {
   const [selected, setSelected] = useState<AlertKey>();
   const [witness, setWitness] = useState<{id: string; witness: {events: {event_id: number}[];
     one_minimal: boolean; global_minimal: boolean}}>();
+  const [copyStatus, setCopyStatus] = useState("");
   const active = job?.status === "running" || job?.status === "canceling";
 
   useEffect(() => {
@@ -162,9 +164,19 @@ function Studio() {
   async function inspectWitness() {
     if (!resultRun || !selected) return;
     setError("");
+    setCopyStatus("");
     try {setWitness(await request(`/api/runs/${resultRun}/witnesses`,
       post({policy_id: visiblePolicy, key: selected})));}
     catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+  }
+
+  async function copyWitnessCommand() {
+    try {
+      await navigator.clipboard.writeText(witnessCommand);
+      setCopyStatus("Replay command copied.");
+    } catch {
+      setCopyStatus("Clipboard unavailable. Select the command below to copy it manually.");
+    }
   }
 
   const impactRow = result?.impacts.policies.find(row => row.policy_id === visiblePolicy);
@@ -264,7 +276,9 @@ function Studio() {
           {witness && <><p>Events {witness.witness.events.map(item => item.event_id).join(", ")} ·
             {witness.witness.global_minimal ? " global minimum" : witness.witness.one_minimal ? " single-event minimal" : " search bounded"}</p>
             <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a>
-            <pre>logration reproduce --witness witness.json</pre></>}
+            <p><button onClick={copyWitnessCommand}>Copy replay command</button></p>
+            <span role="status">{copyStatus}</span>
+            <pre>{witnessCommand}</pre></>}
           </>}
         </>}
       </section>}
@@ -291,3 +305,4 @@ function Studio() {
 }
 
 createRoot(document.getElementById("root")!).render(<Studio/>);
+  const [copyStatus, setCopyStatus] = useState("");

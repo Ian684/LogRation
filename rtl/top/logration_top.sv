@@ -54,9 +54,10 @@ module logration_top #(
     );
     assign wmask = {{8{strobe[3]}},{8{strobe[2]}},{8{strobe[1]}},{8{strobe[0]}}};
     assign written = wd & wmask;
-    assign control = (wr && wr_allowed && wa == `REG_CTRL) ? written : 0;
-    assign clear = (control & `CTRL_CLEAR) != 0;
-    assign abort_job = (control & `CTRL_ABORT) != 0;
+    assign control = (wr && wa == `REG_CTRL) ? written : 0;
+    // Clear and abort are always accepted as standalone commands.
+    assign clear = control == `CTRL_CLEAR;
+    assign abort_job = control == `CTRL_ABORT;
     assign status_word =
         (state == IDLE ? `STATUS_IDLE : 0) |
         (state == CLEARING || state == BATCH ? `STATUS_BUSY : 0) |
@@ -177,13 +178,13 @@ module logration_top #(
             end
             case (state)
                 CLEARING: if (engine_ready) state <= IDLE;
-                IDLE: if (control == `CTRL_START_JOB) begin
+                IDLE: if (wr_allowed && control == `CTRL_START_JOB) begin
                     if (config_k == 0 || config_k > KMAX || !active_mask[0] || (active_mask & ~MASK) != 0) begin
                         error_code <= `ERR_BAD_CONFIG;
                         state <= FAILED;
                     end else state <= JOB_READY;
                 end
-                JOB_READY: if (control == `CTRL_START_BATCH) begin
+                JOB_READY: if (wr_allowed && control == `CTRL_START_BATCH) begin
                     done <= 0;
                     if (batch_events == 0) begin
                         state <= FAILED;

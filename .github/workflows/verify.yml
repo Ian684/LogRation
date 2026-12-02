@@ -40,10 +40,11 @@ jobs:
           persist-credentials: false
       - run: sudo apt-get update && sudo apt-get install -y verilator
       - run: python3 scripts/run_rtl.py --syntax-only
-      - run: python3 scripts/run_rtl.py
+      - run: python3 scripts/run_rtl.py --full
       - run: python3 scripts/run_rtl.py --mutations
   formal:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -53,11 +54,9 @@ jobs:
         run: |
           set -euo pipefail
           name=oss-cad-suite-linux-x64-20261115.tgz
-          url=https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/tags/2026-11-15
-          manifest=$(curl --fail --silent --show-error "$url")
-          digest=$(jq -er --arg name "$name" '.assets[] | select(.name == $name) | .digest | select(startswith("sha256:")) | split(":")[1]' <<<"$manifest")
+          digest=e4c4d05fe9c74f7f5c2393679a4878834319f20bb6d68e3d41881c7024a4642c
           curl --fail --silent --show-error --location -o "$RUNNER_TEMP/$name" "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-15/$name"
           printf '%s  %s\n' "$digest" "$RUNNER_TEMP/$name" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/$name" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"
-      - run: python3 scripts/run.py verify --tier formal
+      - run: python3 -u scripts/run_formal.py

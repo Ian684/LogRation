@@ -69,6 +69,11 @@ def main():
             reproduced = subprocess.check_output([binary, "reproduce", "--witness", witness], cwd=ROOT)
             assert json.loads(reproduced)["reproduced"]
             checks.append("UI witness downloads and reproduces")
+            page.context.grant_permissions(["clipboard-read", "clipboard-write"], origin=endpoint)
+            page.get_by_role("button", name="Copy replay command", exact=True).click()
+            expect(page.get_by_text("Replay command copied.", exact=True)).to_be_visible()
+            assert page.evaluate("navigator.clipboard.readText()") == "logration reproduce --witness witness.json"
+            checks.append("witness command copied to the browser clipboard")
             with page.expect_download() as download:
                 page.get_by_role("link", name="CSV", exact=True).click()
             export = work / "export.csv"

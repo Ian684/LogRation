@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:06:29Z.
+- Last update (UTC): 2026-12-02T11:09:45Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -28,3 +28,6 @@
 - Browser testing used existing Edge with Playwright 1.65.3 after the initially requested 1.58.2 version was unavailable. An Edge response-body cache mismatch required reading run IDs from the rendered UI. The test then found an ambiguous dataset select label, repaired with an explicit accessible name. All failed attempts are retained.
 
 - G05: PASS. P05 regression recorded 50 exact cases, 20 synthetic witnesses and four larger comparisons with zero mismatches (20261202T110550.821185Z-f3abccf197a1). The public Splunk rerun independently matched all nine policy replays, the exact eight-candidate Pareto search and four distinct single-event-minimal witnesses (20261202T110525.173080Z-76d84124dcb7). G06 retains its representative and held-out requirements.
+
+- Studio clipboard control built and passed 11 real Edge scenarios, including checking the clipboard and reproducing the downloaded witness (20261202T110717.776675Z-c692974b1449, 20261202T110727.859152Z-9cb54e40789d).
+- Hosted main CI run 46862040505 passed both software jobs. Verilator flagged a combinational cycle between AXI write validation, engine clear and readiness. The control decoder now recognizes standalone clear/abort without depending on engine readiness and keeps the start-command validation. Vivado syntax passed after a directed mixed-command negative case was added (20261202T110909.763909Z-eb8cb106e641). Formal run 46862040505 timed out, and run 46867944255 was blocked by a release API HTTP 403. CI now uses the pinned upstream asset digest directly, reports streamed solver output and schedules the full RTL vector run. Hosted reruns are required.

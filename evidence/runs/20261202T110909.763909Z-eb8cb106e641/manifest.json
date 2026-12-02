@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T110909.763909Z-eb8cb106e641",
+  "phase": "P09",
+  "task": "P09.3-invalid-combined-command-syntax",
+  "started_at": "2026-12-02T11:09:09.763909+00:00",
+  "ended_at": "2026-12-02T11:09:13.436497+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "c3a78b25831c8d7f87eca403bab95b68f3266e5b",
+  "dirty_diff_sha256": "a1520fbc2870b6d095e512e15e877f4052eed08100c587f7c4dcc0766124fcee",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "2e96eb197b3a1c39a592fc662099fe9e043a8b3db578abe5d0e3af64e9e457cd",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

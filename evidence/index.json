@@ -819,6 +819,34 @@
       "task": "P05",
       "status": "PASS",
       "sha256": "50d7c0ebb4b4ea072dbd28fbcad8df72242339567e962f7882c7128795fa2731"
+    },
+    {
+      "run_id": "20261202T110717.776675Z-c692974b1449",
+      "phase": "P14",
+      "task": "P14.3-copy-replay-command-build",
+      "status": "PASS",
+      "sha256": "e6008a74989037b0a59bebbd85de993900b320e7992e61ab58ee3ab439d51b4d"
+    },
+    {
+      "run_id": "20261202T110727.859152Z-9cb54e40789d",
+      "phase": "P14",
+      "task": "P14.4-real-edge-witness-clipboard",
+      "status": "PASS",
+      "sha256": "e21789cac480fd1faf9f93bde0665142746249ff4c6c306344c5f52a2e6f261b"
+    },
+    {
+      "run_id": "20261202T110851.450688Z-a9df393b1d89",
+      "phase": "P09",
+      "task": "P09.3-control-decode-syntax",
+      "status": "PASS",
+      "sha256": "792d028f37bfccbdb06f4298aa22a5ee001340cefe3232119ff711777b4882a7"
+    },
+    {
+      "run_id": "20261202T110909.763909Z-eb8cb106e641",
+      "phase": "P09",
+      "task": "P09.3-invalid-combined-command-syntax",
+      "status": "PASS",
+      "sha256": "5cbcbfb58695e738552703a323df359d9a978ac3e8d2ca28768a31d206d1ebc5"
     }
   ]
 }
