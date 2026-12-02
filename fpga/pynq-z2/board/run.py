@@ -46,14 +46,36 @@ def register_range(hwh, instance, expected_address):
     return start, end - start + 1
 
 
-def run(directory, configuration, timeout):
-    from pynq import MMIO, Overlay, allocate
-    import numpy as np
-
+def open_runtime(directory, configuration):
+    from pynq import MMIO, Overlay
+    from pynq.ps import Clocks
     bit, hwh = directory / "logration.bit", directory / "logration.hwh"
     for path in (bit, hwh):
         if digest(path) != configuration["hashes"][path.name]:
             raise ValueError("overlay files do not match the verified build receipt")
+    overlay = Overlay(str(bit), download=False)
+    ips = overlay.ip_dict
+    engine_address, engine_length = register_range(hwh, "engine", configuration["addresses"]["engine"])
+    dma_address, _ = register_range(hwh, "dma", configuration["addresses"]["dma"])
+    if "engine" in ips and ips["engine"]["phys_addr"] != engine_address:
+        raise ValueError("PYNQ engine address differs from the verified HWH")
+    if "dma" not in ips or ips["dma"]["phys_addr"] != dma_address:
+        raise ValueError("PYNQ does not expose the verified DMA; discovered IPs: {}".format(sorted(ips)))
+    dma_parameters = {key.lower(): value for key, value in ips["dma"]["parameters"].items()}
+    if int(dma_parameters["c_sg_length_width"]) != configuration["dma_length_width"]:
+        raise ValueError("unexpected DMA length width")
+    overlay.download()
+    engine = MMIO(engine_address, engine_length)
+    clock_mhz = float(Clocks.fclk0_mhz)
+    if not abs(clock_mhz - configuration["clock_mhz"]) <= 0.5:
+        raise ValueError("live FCLK0 differs from the verified overlay profile")
+    return engine, overlay.dma, clock_mhz
+
+
+def run(directory, configuration, timeout, runtime=None):
+    from pynq import allocate
+    import numpy as np
+
     p, g, kmax = (configuration[name] for name in ("policies", "groups", "kmax"))
     k, window, active = (configuration[name] for name in ("threshold", "window_ms", "active_mask"))
     if not 1 <= k <= kmax or not 0 <= window < 1 << 64:
@@ -79,20 +101,7 @@ def run(directory, configuration, timeout):
     if not batches:
         raise ValueError("no batches provided")
 
-    overlay = Overlay(str(bit), download=False)
-    ips = overlay.ip_dict
-    engine_address, engine_length = register_range(hwh, "engine", configuration["addresses"]["engine"])
-    dma_address, _ = register_range(hwh, "dma", configuration["addresses"]["dma"])
-    if "engine" in ips and ips["engine"]["phys_addr"] != engine_address:
-        raise ValueError("PYNQ engine address differs from the verified HWH")
-    if "dma" not in ips or ips["dma"]["phys_addr"] != dma_address:
-        raise ValueError("PYNQ does not expose the verified DMA; discovered IPs: {}".format(sorted(ips)))
-    dma_parameters = {key.lower(): value for key, value in ips["dma"]["parameters"].items()}
-    hardware_width = int(dma_parameters["c_sg_length_width"])
-    if hardware_width != configuration["dma_length_width"]:
-        raise ValueError("unexpected DMA length width")
-    overlay.download()
-    engine, dma = MMIO(engine_address, engine_length), overlay.dma
+    engine, dma, clock_mhz = runtime if runtime is not None else open_runtime(directory, configuration)
     engine_profile = (engine.read(abi.REG_ABI_VERSION), engine.read(abi.REG_PARAM_P),
                       engine.read(abi.REG_PARAM_G), engine.read(abi.REG_PARAM_KMAX),
                       reg64(engine.read, abi.REG_BUILD_ID_LO, abi.REG_BUILD_ID_HI))
@@ -170,7 +179,8 @@ def run(directory, configuration, timeout):
             if not launched:
                 send.freebuffer()
                 receive.freebuffer()
-    return {"events":events,"batches":outputs,"build_id":configuration["build_id"],"backend_actual":"fpga"}
+    return {"events":events,"batches":outputs,"build_id":configuration["build_id"],
+            "clock_mhz":clock_mhz,"backend_actual":"fpga"}
 
 
 def main():

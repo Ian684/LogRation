@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "target/release/examples/board_cpu_bench.exe",
+    "32",
+    "64",
+    "2",
+    "1000",
+    "7",
+    "build/board-cpu-fixture/batch.bin",
+    "build/board-cpu-fixture/expected.bin"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

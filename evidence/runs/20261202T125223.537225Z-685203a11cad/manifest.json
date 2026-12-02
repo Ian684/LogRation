@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T125223.537225Z-685203a11cad",
+  "phase": "P12",
+  "task": "freeze-p32-golden-matrix",
+  "started_at": "2026-12-02T12:52:23.537225+00:00",
+  "ended_at": "2026-12-02T12:52:24.765492+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "0314b993d4f3a019d752e76b99e406acb75a07f0",
+  "dirty_diff_sha256": "febd47fb258ef2bc11d20803e177769707f0365c770332762885acb2ceb99cdf",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "3822349537df99b29b46136fa784449f3acf6249f2eb941277e7c368b66d1443",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

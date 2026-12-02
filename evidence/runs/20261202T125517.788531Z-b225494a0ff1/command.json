@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_suite.py",
+    "--stress",
+    "--overlay",
+    "build/fpga/p32_g64_k8_100mhz-npcngcdv",
+    "--out",
+    "build/deliverables/LogRation-P32-stress-suite.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 420.0
+}

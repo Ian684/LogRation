@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T125939.986717Z-3d82147ce41b",
+  "phase": "P13",
+  "task": "P13.2.arm-benchmark-host-fixture",
+  "started_at": "2026-12-02T12:59:39.986717+00:00",
+  "ended_at": "2026-12-02T12:59:40.156136+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "0314b993d4f3a019d752e76b99e406acb75a07f0",
+  "dirty_diff_sha256": "5f850c69145940b3b7c3f77d8b9f2448e79421199e4481cc8838ff5d7f07b465",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/board-cpu-fixture/batch.bin",
+      "sha256": "7f8fe41670db726fe146898e1d480031ea11d51f666a8abec9e89b0f9faacc75",
+      "bytes": 224
+    },
+    {
+      "id": "build/board-cpu-fixture/expected.bin",
+      "sha256": "1dea2840c53befcccdf77bfa061dd4d83068aea665ca13f4681295b43fccb264",
+      "bytes": 112
+    },
+    {
+      "id": "target/armv7-unknown-linux-musleabihf/release/examples/board_cpu_bench",
+      "sha256": "b66c76d093f2e72a34d73bb92d73dd032ffc4f5555b3c042c55914eda4bd44ca",
+      "bytes": 574664
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "54bb139bb2f5ee10a7decd64d04a2c653316eded904ea01ff36a43dcfb911c8d",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

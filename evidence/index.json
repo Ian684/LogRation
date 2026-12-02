@@ -1498,6 +1498,41 @@
       "task": "P00",
       "status": "PASS",
       "sha256": "3f9588e12280453945a42147c1b97e747324ea30a96a3cf2bb17febc4ffe8fd7"
+    },
+    {
+      "run_id": "20261202T125223.537225Z-685203a11cad",
+      "phase": "P12",
+      "task": "freeze-p32-golden-matrix",
+      "status": "PASS",
+      "sha256": "27a520010f837ed0e8a4bab49f70e739d07161da79225c76b47b63fb3c903a26"
+    },
+    {
+      "run_id": "20261202T125427.707516Z-cdc15b7bc4ec",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "8383394ac796605ff5fd7132fa004cdba97b536a34adbad25e8ea158b0a1a94c"
+    },
+    {
+      "run_id": "20261202T125517.788531Z-b225494a0ff1",
+      "phase": "P13",
+      "task": "freeze-p32-million-event-stress",
+      "status": "PASS",
+      "sha256": "2f290649379d485b3414fb923b0f1724657f04cccefac5727594e45377b81e4b"
+    },
+    {
+      "run_id": "20261202T125939.986717Z-3d82147ce41b",
+      "phase": "P13",
+      "task": "P13.2.arm-benchmark-host-fixture",
+      "status": "PASS",
+      "sha256": "54908f87fc96905fecef4adad66225623b9f6a4a733e44c5eed22f0a42814acc"
+    },
+    {
+      "run_id": "20261202T130042.848139Z-74ac5beed32a",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "729e69a758c0c4777bac357215c5bdece9e4e0d72e7c97e06d1b203a7e4636c1"
     }
   ]
 }
