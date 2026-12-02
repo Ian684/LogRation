@@ -74,7 +74,7 @@ findings. See `20261202T162624.020749Z-1bfa5748c974` and
 
 ## Local engineering preview
 
-The latest local Windows engineering preview is
+The 5827d751 Windows engineering preview is
 `build/deliverables/LogRation-0.1.0-windows-preview-5827d751.zip`.
 It includes the verified P32 bitstream and HWH, their manifest, the
 Windows CLI, project source and built Studio assets. ZIP and member
@@ -104,5 +104,16 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
 | BOARD_CORRECT | PASS: golden, two stress runs, held-out and merged 128-policy masks match |
-| ACCELERATION_DEMONSTRATED | PARTIAL_SPEEDUP: measured primary kernel ratios range from 1.34× to 17.63×. Prepared-wire ratios range from 0.26× to 0.71×. Held-out OpenSSH E2E measured 0.188×; the synthetic E2E case is pending. |
-| RELEASE_CANDIDATE | Local Windows preview with the verified P32 overlay is available. Final reporting and package refresh await the synthetic E2E retry. |
+| ACCELERATION_DEMONSTRATED | PARTIAL_SPEEDUP. Primary kernel ratios range from 1.34× to 17.63×. Prepared-wire ratios range from 0.26× to 0.71×. Full-pipeline ratios were 0.188× for OpenSSH and 0.501× for synthetic input. The 1.5× E2E target was not met. |
+| RELEASE_CANDIDATE | PASS for the local 0.1.0 Windows release candidate with an experimental P32 overlay. The board tests ran through the authorized console. Unattended SSH is blocked and power was not measured. |
+
+The final synthetic result covers 100,000 canonical events and eight
+policies. All 30 measurements had the same full report hash and the
+100,000 raw physical masks matched the reference. The workload used
+the streamed-report CPU build after the original ARM CLI twice timed
+out in warmup. These revisions and the separate OpenSSH experiment
+are documented in [the benchmark report](benchmark.md).
+
+The final Windows archive includes a manifest with its source commit and
+per-file SHA-256 hashes. The companion `.zip.sha256` file verifies the
+whole archive.

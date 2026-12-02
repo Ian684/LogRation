@@ -262,3 +262,43 @@ Evidence `20261202T161202.833641Z-53651e861565` covers the 80 raw timing
 samples and exact merged-mask verification. The original receipt is
 `build/z2-followup-wide-1m-receipt.json`. The sample p95 and p99 are
 descriptive for this ten-trial case.
+
+## Synthetic canonical input to report
+
+The final case ran the frozen 100,000-event uniform input with eight
+policies on the same PYNQ-Z2. It measured the single-threaded Cortex-A9
+scalar and mixed paths and the P32 physical FPGA path with eight active
+lanes. All paths produced the full report with alert keys, witnesses,
+per-policy impact and costs. Windows also checked the 100,000 physical
+mask records byte for byte. Three warmups preceded ten paired trials.
+
+| Path | Median | P95 | Median events/s |
+|---|---:|---:|---:|
+| Cortex-A9 scalar | 94.767 s | 96.983 s | 1,055.2 |
+| Cortex-A9 mixed | 93.855 s | 99.601 s | 1,065.5 |
+| P32 FPGA pipeline | 187.477 s | 188.925 s | 533.4 |
+
+The fastest ARM median divided by the FPGA median was 0.501×
+[0.499, 0.506] with a paired bootstrap interval. This workload and the
+previous OpenSSH workload both fell below the 1.5× full-pipeline
+engineering target. The P95 is descriptive for ten samples. The
+timed boundary ends at report creation and excludes transmission to
+the host and the post-run verifier. The board used the streamed CPU
+report build for this case after two warmup timeouts with the previous
+CLI. The archived OpenSSH timings retain their original CPU build.
+The Windows output parity check for the streaming change is recorded
+in `20261202T163403.732513Z-7a6d53ed46a9`.
+
+The final evidence `20261202T183238.721088Z-021f022d4bcb` hashes the 30
+raw timing rows, the exact report and the physical receipt
+`build/z2-followup-synthetic-e2e-10-streamed-receipt.json`. The frozen
+bundle is `build/deliverables/LogRation-P32-synthetic-canonical-10-streamed.zip`.
+The two failed trials started no measured pairs, and their receipts
+remain in the evidence inventory
+(`20261202T161737.634334Z-e6f0564a8ba5`, `20261202T163809.656026Z-c24d8307f55f`).
+
+```powershell
+python scripts/run.py benchmark --suite synthetic --backend fpga --end-to-end `
+  --board-bundle build/deliverables/LogRation-P32-synthetic-canonical-10-streamed.zip `
+  --board-receipt build/z2-followup-synthetic-e2e-10-streamed-receipt.json
+```

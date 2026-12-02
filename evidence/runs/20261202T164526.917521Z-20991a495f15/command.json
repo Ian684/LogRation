@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/clean_check.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 600.0
+}

@@ -1,0 +1,23 @@
+Clean worktree: build\clean-3cd5e32349
+HEAD is now at 31127ab Record reproduced preview and synthetic board retry evidence
+31127ab67b29625a2f5d24963517463344bc82ca
+
+added 23 packages in 4s
+
+> logration-studio@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.26 kB
+dist/assets/index-CN4kapWo.css    3.67 kB │ gzip:  1.34 kB
+dist/assets/index-Oy7N3Hen.js   239.77 kB │ gzip: 74.23 kB
+
+✓ built in 92ms
+Verified 326 evidence runs
+Evidence: evidence/runs/20261202T164542.709949Z-9011ee6bf474
+{"backend_actual":["cpu_scalar","cpu_shared"],"backend_requested":"cpu","dataset_sha256":"d69a9fae828c5a5ac17264d62533d30ec34eb46a956cd1f991395276617d9a7e","fallback_reason":null,"policies_sha256":"907bf96409f7d43f0b6f584c177226e75183906b2e7f6692ffd066295652d6cb","rule_coverage":{"invalid":[],"supported":2,"total":2,"unsupported":[]},"rules_sha256":"7383088cb2776bcd16b78b4ae61dc1b3d18acabc71bae4d6d2ea3b9daee6b120","run_id":"clean-demo","schema_version":1}
+Verified 327 evidence runs

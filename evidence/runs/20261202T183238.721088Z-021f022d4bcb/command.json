@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_board_bench.py",
+    "--bundle",
+    "build\\deliverables\\LogRation-P32-synthetic-canonical-10-streamed.zip",
+    "--receipt",
+    "build\\z2-followup-synthetic-e2e-10-streamed-receipt.json",
+    "--end-to-end"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

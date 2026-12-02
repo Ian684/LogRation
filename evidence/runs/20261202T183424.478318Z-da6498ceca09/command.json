@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "scripts/plot_board_bench.py",
+    "--out",
+    "docs/results/board-timings.png",
+    "evidence/runs/20261202T131637.571977Z-8e7e8b7fc65e/stdout.log",
+    "evidence/runs/20261202T132206.445442Z-ab1052036836/stdout.log",
+    "evidence/runs/20261202T140728.230704Z-293fd3a0fc57/stdout.log",
+    "evidence/runs/20261202T143121.344819Z-85de55e77331/stdout.log",
+    "evidence/runs/20261202T150238.555517Z-db35022d4c18/stdout.log",
+    "evidence/runs/20261202T161202.833641Z-53651e861565/stdout.log",
+    "evidence/runs/20261202T183238.721088Z-021f022d4bcb/stdout.log"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

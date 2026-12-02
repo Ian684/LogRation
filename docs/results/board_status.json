@@ -17,7 +17,8 @@
     "20261202T131236.971253Z-a8f56d1ff3ce",
     "20261202T140728.230704Z-293fd3a0fc57",
     "20261202T140831.268301Z-fd5493fd87b4",
-    "20261202T143121.344819Z-85de55e77331"
+    "20261202T143121.344819Z-85de55e77331",
+    "20261202T183238.721088Z-021f022d4bcb"
   ],
   "kernel_speedup_case": "synthetic-uniform-1000000-p32",
   "clock_mhz": 100.0,
@@ -48,5 +49,16 @@
     "events_per_second": 196089.16613937833,
     "evidence_id": "20261202T140728.230704Z-293fd3a0fc57",
     "implementation_evidence_id": "20261202T122048.878688Z-e7537be72046"
-  }
+  },
+  "e2e_cases": {
+    "loghub-openssh-v8-held-out": {
+      "speedup": 0.18795190496636627,
+      "evidence_id": "20261202T143121.344819Z-85de55e77331"
+    },
+    "synthetic-uniform-100000-p8": {
+      "speedup": 0.5006215824950963,
+      "evidence_id": "20261202T183238.721088Z-021f022d4bcb"
+    }
+  },
+  "acceleration_status": "PARTIAL_SPEEDUP"
 }
