@@ -58,6 +58,23 @@ def expected(events, candidate, settings):
     return alerts
 
 
+def exact_front(events, baseline, settings, actions):
+    points = []
+    for mask in range(1 << len(actions)):
+        selected = [item for bit, item in enumerate(actions) if mask & (1 << bit)]
+        candidate = policy("enumerated", projection={"remove_fields": [
+            item["value"] for item in selected if item["type"] == "remove_field"]},
+            filters=[{"action": "drop", "when": {"eq": ["event_type", item["value"]]}}
+                     for item in selected if item["type"] == "drop_event_type"])
+        keys = expected(events, candidate, settings).keys()
+        retained = len(keys & baseline)
+        new = len(keys - baseline)
+        if retained * 10000 >= len(baseline) * settings["minimum_retention_bps"] and new <= settings["max_new"]:
+            points.append((mask, canonical_bytes(oracle.apply_policy(events, candidate)), -retained, new))
+    return {point for point in points if not any(
+        all(a <= b for a, b in zip(other[1:], point[1:])) and other[1:] != point[1:] for other in points)}
+
+
 def profile_runs(binary, work, name, dataset, rules, policies):
     reference = None
     for repetition in range(6):
@@ -139,12 +156,16 @@ def main():
     policy_path = work / "policies.json"
     write(policy_path, policies)
     search = work / "search.json"
-    write(search, {"actions": [{"type": "remove_field", "value": "fields.process_id"},
-                               {"type": "drop_event_type", "value": "sshd_other"},
-                               {"type": "drop_event_type", "value": "logon_failed"}],
+    actions = [{"type": "remove_field", "value": "fields.process_id"},
+               {"type": "drop_event_type", "value": "sshd_other"},
+               {"type": "drop_event_type", "value": "logon_failed"}]
+    write(search, {"actions": actions,
                    "min_retention_bps": settings["minimum_retention_bps"], "max_new": settings["max_new"],
                    "max_evaluations": 8, "timeout_ms": 20000})
-    for name, events in samples.items():
+    assert {row["event_id"] for row in samples["tuning"]}.isdisjoint(row["event_id"] for row in samples["held_out"])
+    chosen = None
+    for name in ("tuning", "held_out"):
+        events = samples[name]
         events.sort(key=lambda row: (row["ts_ms"], row["event_id"]))
         normalized = work / f"{name}.jsonl"
         normalized.write_text("".join(dump(row) + "\n" for row in events), encoding="utf-8", newline="\n")
@@ -173,6 +194,17 @@ def main():
         optimized = invoke(binary, "optimize", dataset=normalized, rules=rules, search=search,
                            out=work / f"{name}-optimize")["result"]
         assert optimized["optimum_proven"] and optimized["evaluated"] == 8
+        front = exact_front(events, alerts["keep_all"].keys(), settings, actions)
+        assert {(plan["mask"], plan["hot_bytes"], -plan["retained"], plan["new_alerts"])
+                for plan in optimized["pareto"]} == front
+        if name == "tuning":
+            chosen = min(optimized["pareto"], key=lambda plan: (plan["hot_bytes"], plan["mask"]))
+        frozen = chosen["policy"]
+        frozen_alerts = expected(events, frozen, settings)
+        assert frozen_alerts == alerts["keep_all"]
+        frozen_bytes = canonical_bytes(oracle.apply_policy(events, frozen))
+        combined = next(row for row in summary if row["policy"] == "drop-other-project-pid")
+        assert frozen_bytes == combined["hot_bytes"] and combined["retained"] == len(frozen_alerts)
         witnesses = 0
         if name == "held_out":
             drop = next(item for item in policies if item["policy_id"] == "drop-logon_failed")
@@ -198,6 +230,7 @@ def main():
                           "source_rows": [min(row["event_id"] for row in events), max(row["event_id"] for row in events)],
                           "independent_matches": len(summary), "policies": summary,
                           "independent_minimal_witnesses": witnesses,
+                          "tuning_policy": {"mask": chosen["mask"], "retained": len(frozen_alerts), "hot_bytes": frozen_bytes},
                           "profile": json.loads((result / "replay-profile.json").read_bytes()),
                           "optimizer": {"evaluated": optimized["evaluated"], "outcome": optimized["outcome"],
                                         "pareto": [{k: plan[k] for k in ("mask", "retained", "hot_bytes")}

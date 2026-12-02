@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:54:00Z.
+- Last update (UTC): 2026-12-02T11:58:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -59,3 +59,7 @@
 - The expanded formal run at 84a89ac passed both 64-cycle BMC harnesses and all seven covers; the job uploaded the formal traces. The follow-up at 08d0258 produced line coverage in all four engine builds (66/70 points each). The top model reused the engine wrapper object, causing a link failure. Each model now builds in its own object directory; hosted simulation is in progress. Jobs 143435804700 and 143439592312.
 - The isolated Windows rerun at 08d0258 passed the cached install, Studio build, software regression, CLI replay and evidence verification (20261202T115055.802121Z-8a31f3f5ca76). The registered P00 receipt also reproduced (20261202T115313.809811Z-e69f3126312d).
 - The `08d02585` engineering preview verified 165 member hashes and the extracted release CLI doctor, benchmark and report outputs. ZIP SHA-256 c756367a906be1def6a9caa125986005c21821463d0222209c2855c1e8212bf4 (20261202T115113.318773Z-d6e72f751d55).
+- G10 passed. Hosted Verilator at 63c46cb matched all four engine profiles, passed AXI batches 1/7/64/1024 and detected all three temporary variants. The tool reported 66/70 covered points per engine profile and 321/350 for the AXI top. The 64-cycle formal run at 84a89ac passed both models and reached all seven cover targets. Original logs, five coverage data files, three mutation VCDs and seven formal VCDs are retained under build/hosted-evidence with verified archive digests (20261202T115738.265716Z-565243d7675f).
+- Audit rerun independently enumerated both OpenSSH Pareto fronts and fixed the tuning strategy before evaluating held-out outcomes. It confirmed 1,851 retained alert keys at 666,741 hot bytes (20261202T115525.041332Z-bb3c9a2ca42b).
+- Current local Windows preview `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` verified 165 files and the extracted executable's doctor, benchmark and JSON/CSV outputs (20261202T115429.124539Z-b760ca4bb72b). No separate GitHub release has been published.
+- External prerequisites remain: a working Vivado 2022.2 PYNQ-Z2 build host, an authorized dedicated board profile and permission to load the overlay, and the owner's original-code license choice. Resume with `python scripts/build_fpga.py --probe` and the read-only board doctor after the relevant prerequisites are supplied.

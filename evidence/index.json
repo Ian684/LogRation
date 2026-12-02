@@ -1288,6 +1288,41 @@
       "task": "P00",
       "status": "PASS",
       "sha256": "899d17229f4bae7d2309e01a82199bc3b302052791c78b2d79fe342a743930db"
+    },
+    {
+      "run_id": "20261202T115413.790521Z-6df72e91c947",
+      "phase": "P15",
+      "task": "P15.2-gitleaks-current-history",
+      "status": "PASS",
+      "sha256": "62a248d2bc2c19953f1c53a806f5c32f5921b87b796e1c3bdf80f3953afd675c"
+    },
+    {
+      "run_id": "20261202T115415.745557Z-83523feaeed0",
+      "phase": "P16",
+      "task": "P16.2-source-matched-release-build",
+      "status": "PASS",
+      "sha256": "fd2d723cf53b35d168f77efe95c41921dfd1b1d66c89479dce32612ce2644b26"
+    },
+    {
+      "run_id": "20261202T115429.124539Z-b760ca4bb72b",
+      "phase": "P16",
+      "task": "P16.2-source-matched-windows-preview",
+      "status": "PASS",
+      "sha256": "a4e6d7381d76d799ff1bf247f809bc42ba0bd6c1db49e324fcc1d0ffe358acff"
+    },
+    {
+      "run_id": "20261202T115525.041332Z-bb3c9a2ca42b",
+      "phase": "P06",
+      "task": "P06.3-confirm-frozen-openssh-policy",
+      "status": "PASS",
+      "sha256": "941ee3661a6d1c344827dea3aa2073cb79f837fed66f4c19e37c137fde4ded81"
+    },
+    {
+      "run_id": "20261202T115738.265716Z-565243d7675f",
+      "phase": "P10",
+      "task": "P10.3-save-hosted-rtl-and-formal-receipts",
+      "status": "PASS",
+      "sha256": "325335881d9595ce4d394aa2a9dd81a8f6b35bd501954d5f87b32415cc629126"
     }
   ]
 }

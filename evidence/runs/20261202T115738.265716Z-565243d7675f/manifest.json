@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T115738.265716Z-565243d7675f",
+  "phase": "P10",
+  "task": "P10.3-save-hosted-rtl-and-formal-receipts",
+  "started_at": "2026-12-02T11:57:38.265716+00:00",
+  "ended_at": "2026-12-02T11:57:48.967942+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "63c46cbcdc9743cdc4c918be813ca5f31b9023c0",
+  "dirty_diff_sha256": "c064bfd6c75ddf0eb68682bd3c3cca9fe5f0bd4c6afb59a5d91a745cf17c429f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "e9065bfb2a56c202e8979c03d5515e4260389286dc325d110bfc03600391d8f2",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

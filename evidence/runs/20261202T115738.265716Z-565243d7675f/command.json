@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/save_ci_evidence.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 150.0
+}

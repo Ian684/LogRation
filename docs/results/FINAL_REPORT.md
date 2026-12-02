@@ -20,7 +20,7 @@ runs can be exported as JSON, CSV or Markdown.
 The frozen public experiments cover 555 Windows events from Splunk and
 20,000 OpenSSH events from Loghub on separate tuning and held-out inputs.
 Independent oracles compared alert keys, witness IDs and hot bytes. The
-OpenSSH held-out sample retained all 1,851 baseline alerts at 666,741 hot
+OpenSSH tuning strategy retained all 1,851 held-out baseline alerts at 666,741 hot
 bytes, compared with 3,649,624 bytes in keep-all. Three OpenSSH and six
 Splunk held-out loss witnesses reproduced. The external pySigma check
 reported 13 supported and seven unsupported pinned public rules. The
@@ -37,11 +37,16 @@ remain unmeasured. See [the benchmark results](benchmark.md) and
 
 In Linux Verilator, Rust and Python matched 100,104 prepared RTL vectors
 across four profiles, and three deliberate mutants produced actual mask
-or event ID differences. ABC BMC and Z3 cover passed at depth 64 for both
+or event ID differences. The AXI simulation passed 1/7/64/1024-record
+batches with seeded input gaps and backpressure. Verilator reported 66/70
+covered points for each engine profile and 321/350 for the top testbench.
+ABC BMC and Z3 cover passed at depth 64 for both
 the engine and stream packer. Seven covers reached their targets in the
 expanded harnesses. The bounds apply to the modeled configurations. See
-[the full vector and mutation run](https://github.com/Ian684/LogRation/actions/runs/46871830304)
+[the full vector and mutation job](https://github.com/Ian684/LogRation/actions/runs/46875789541/job/143441476332)
 and [the expanded formal job](https://github.com/Ian684/LogRation/actions/runs/46874148768/job/143435804700).
+The locally retained logs, coverage files and waveforms are hashed in
+`20261202T115738.265716Z-565243d7675f`.
 
 The complete Vivado batch flow still fails while loading
 `librdi_tcltasks.dll`. No full overlay, timing report or physical device
@@ -61,20 +66,20 @@ findings. See `20261202T114831.181379Z-ce7e951084e8` and
 
 ## Local engineering preview
 
-`build/deliverables/LogRation-0.1.0-windows-preview-08d02585.zip` contains
-the compiled Windows CLI, source and built Studio assets from `08d02585`.
+`build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` contains
+the compiled Windows CLI, source and built Studio assets from `63c46cbc`.
 The ZIP CRC and 165 member hashes passed. The extracted CLI verified the
 demo inputs and assets, replayed 21 baseline alerts, wrote a benchmark
 profile and exported JSON and CSV. The bundle SHA-256 is
-`c756367a906be1def6a9caa125986005c21821463d0222209c2855c1e8212bf4`.
-See `20261202T115113.318773Z-d6e72f751d55` for the package receipt.
+`e314a56de99d522dda58a9f713909d6df65a639d3d36229b796d4a30cf796499`.
+See `20261202T115429.124539Z-b760ca4bb72b` for the package receipt.
 
 ## Release labels
 
 | Label | State |
 |---|---|
 | SOFTWARE_READY | BLOCKED: original-code licensing and final release checks pending |
-| RTL_VERIFIED | IN_PROGRESS: expanded AXI run and coverage artifact verification pending |
+| RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | BLOCKED: complete overlay and timing receipt unavailable |
 | BOARD_CORRECT | BLOCKED: verified overlay and authorized board session unavailable |
 | ACCELERATION_DEMONSTRATED | NOT_RUN |

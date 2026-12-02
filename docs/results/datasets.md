@@ -44,7 +44,8 @@ Evidence `20261202T110525.173080Z-76d84124dcb7`.
 
 This whole-capture experiment has no held-out split. The source is a tiny
 attack scenario and provides no representative background or attack
-recall estimate. G06 still requires representative frozen experiments.
+recall estimate. The separate frozen capture and background experiments
+below provide the G06 evidence.
 
 ```powershell
 python scripts/fetch_datasets.py datasets/manifests/splunk-auth-candidate.json --max-bytes 65536
@@ -99,9 +100,10 @@ the same host. Raw message bodies are omitted from the normalized data.
 | January held-out | 10,000 | 1,851 | 3,649,624 | 666,741 |
 
 All 18 replay policy results matched independent alert keys, witness IDs
-and bytes. The exact optimizer considered eight combinations per split.
-Removing non-authentication SSH messages and projecting the process ID
-retained every baseline alert in both splits. Three held-out loss
+and bytes. Independent enumeration verified all eight combinations per
+split and the resulting Pareto points. The tuning split selected removal
+of non-authentication SSH messages and projection of the process ID. The
+same frozen strategy retained every baseline alert in both splits. Three held-out loss
 witnesses passed independent minimality checks and CLI reproduction.
 The source provides background server activity without attack or benign
 ground-truth labels. The Splunk capture and OpenSSH background are
@@ -112,5 +114,5 @@ curl.exe --fail --show-error --silent --max-filesize 8388608 --output datasets/c
 python scripts/verify_openssh_background.py
 ```
 
-Evidence `20261202T112422.967816Z-8943ef666b26` includes all policy metrics
-and replay profiles.
+Evidence `20261202T115525.041332Z-bb3c9a2ca42b` includes all policy metrics,
+the fixed tuning policy result and replay profiles.
