@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import xml.etree.ElementTree as ET
 
 import abi
 import protocol
@@ -33,8 +34,20 @@ def reg64(read, low, high):
     return read(low) | read(high) << 32
 
 
+def register_range(hwh, instance, expected_address):
+    ranges = {(int(item.attrib["BASEVALUE"], 0), int(item.attrib["HIGHVALUE"], 0))
+              for item in ET.parse(str(hwh)).getroot().iter("MEMRANGE")
+              if item.get("INSTANCE") == instance and item.get("MEMTYPE") == "REGISTER"}
+    if len(ranges) != 1:
+        raise ValueError("expected one register range for {} in the verified HWH".format(instance))
+    start, end = ranges.pop()
+    if start != expected_address or end < start + 3:
+        raise ValueError("unexpected hardware handoff address for {}".format(instance))
+    return start, end - start + 1
+
+
 def run(directory, configuration, timeout):
-    from pynq import Overlay, allocate
+    from pynq import MMIO, Overlay, allocate
     import numpy as np
 
     bit, hwh = directory / "logration.bit", directory / "logration.hwh"
@@ -68,15 +81,18 @@ def run(directory, configuration, timeout):
 
     overlay = Overlay(str(bit), download=False)
     ips = overlay.ip_dict
-    for item in ("engine", "dma"):
-        if ips[item]["phys_addr"] != configuration["addresses"][item]:
-            raise ValueError("unexpected hardware handoff address")
+    engine_address, engine_length = register_range(hwh, "engine", configuration["addresses"]["engine"])
+    dma_address, _ = register_range(hwh, "dma", configuration["addresses"]["dma"])
+    if "engine" in ips and ips["engine"]["phys_addr"] != engine_address:
+        raise ValueError("PYNQ engine address differs from the verified HWH")
+    if "dma" not in ips or ips["dma"]["phys_addr"] != dma_address:
+        raise ValueError("PYNQ does not expose the verified DMA; discovered IPs: {}".format(sorted(ips)))
     dma_parameters = {key.lower(): value for key, value in ips["dma"]["parameters"].items()}
     hardware_width = int(dma_parameters["c_sg_length_width"])
     if hardware_width != configuration["dma_length_width"]:
         raise ValueError("unexpected DMA length width")
     overlay.download()
-    engine, dma = overlay.engine, overlay.dma
+    engine, dma = MMIO(engine_address, engine_length), overlay.dma
     engine_profile = (engine.read(abi.REG_ABI_VERSION), engine.read(abi.REG_PARAM_P),
                       engine.read(abi.REG_PARAM_G), engine.read(abi.REG_PARAM_KMAX),
                       reg64(engine.read, abi.REG_BUILD_ID_LO, abi.REG_BUILD_ID_HI))

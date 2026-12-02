@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_board_receipt.py",
+    "--bundle",
+    "build/deliverables/LogRation-P32-board-smoke-57abc28578a4cb8d-r2.zip",
+    "--receipt",
+    "build/z2-smoke-receipt-r2.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

@@ -51,10 +51,12 @@ The locally retained logs, coverage files and waveforms are hashed in
 The P32/G64/K8 overlay routed at 100 MHz. Setup WNS was +0.108 ns and
 hold WHS was +0.021 ns, with zero failing timing endpoints. The matching
 bitstream and HWH and their digests are in [the Vivado results](fpga.md).
-The connected board responds to SSH and HTTP and still rejects the
-configured workstation key. Rust and Python prepared 1,096 matching
-input and expected-output records under the real overlay receipt
-(`20261202T122841.966059Z-e5d7d1d39c91`).
+The physical Z2 loaded that overlay from an authorized Jupyter console.
+Windows compared all 1,096 returned records with the independent reference
+buffers byte for byte. The hardware build ID, ABI and counters matched.
+This run covers four batches in one job. SSH unattended access, live clock
+measurement and the consecutive-job matrix remain open
+(`20261202T124856.901010Z-efe7a467c451`).
 
 Sixteen real Edge scenarios passed, including local import, selected
 rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
@@ -85,6 +87,6 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | SOFTWARE_READY | PASS: CPU gates verified and MIT original-code license recorded |
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
-| BOARD_CORRECT | BLOCKED: connected board has not accepted the configured SSH login |
+| BOARD_CORRECT | IN_PROGRESS: 1,096 exact physical outputs, consecutive-job matrix and live clock pending |
 | ACCELERATION_DEMONSTRATED | NOT_RUN |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

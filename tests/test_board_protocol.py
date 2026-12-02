@@ -2,11 +2,13 @@ import ast
 from pathlib import Path
 import struct
 import sys
+import tempfile
 import unittest
 
 BOARD = Path(__file__).resolve().parents[1] / "fpga/pynq-z2/board"
 sys.path.insert(0, str(BOARD))
 import protocol
+from run import register_range
 
 
 class BoardProtocolTests(unittest.TestCase):
@@ -19,6 +21,15 @@ class BoardProtocolTests(unittest.TestCase):
         ids, order = protocol.input_records(wire, 2, 2, 3)
         self.assertEqual((ids, order), ([8], (100, 8)))
         protocol.verify_output(struct.pack("<QQ", 8, 3), ids, 3)
+
+    def test_verified_hwh_register_address(self):
+        with tempfile.TemporaryDirectory() as folder:
+            hwh = Path(folder) / "overlay.hwh"
+            hwh.write_text('<SYSTEM><MEMRANGE INSTANCE="engine" MEMTYPE="REGISTER" '
+                           'BASEVALUE="0x40000000" HIGHVALUE="0x40000fff"/></SYSTEM>', encoding="utf-8")
+            self.assertEqual(register_range(hwh, "engine", 0x40000000), (0x40000000, 4096))
+            with self.assertRaises(ValueError):
+                register_range(hwh, "engine", 0x40400000)
 
     def test_batch_bound_and_empty(self):
         self.assertEqual(protocol.transfer_bounds(7, 8), (224, 112))

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T124856.901010Z-efe7a467c451",
+  "phase": "P12",
+  "task": "verify-physical-p32-console-smoke",
+  "started_at": "2026-12-02T12:48:56.901010+00:00",
+  "ended_at": "2026-12-02T12:48:57.153288+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "545b40a55aa4ea700f9d33c73941710e8dfcb740",
+  "dirty_diff_sha256": "77c2a6109337c027249b443645a8b33d5d173c1d12009cdc756e7bfdb60cd1ba",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/z2-smoke-receipt-r2.json",
+      "sha256": "915f5b1aab35543d1a5184b098fa077f93d96b7201410b466e165e14e200fbb8",
+      "bytes": 24042
+    },
+    {
+      "id": "build/deliverables/LogRation-P32-board-smoke-57abc28578a4cb8d-r2.zip",
+      "sha256": "db5c7265d3f3542746fcbabb9b4c51b1db7734548a89aeadcd49c9123377a739",
+      "bytes": 362793
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "054f870d964d7253dc6827e09dd98b28d9edb48fca501059566f36fedeb2d969",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

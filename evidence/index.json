@@ -1484,6 +1484,20 @@
       "task": "P12.3",
       "status": "FAIL",
       "sha256": "10420bbe1c898f81b590d903f60e0aaf49d3813060a0ed0b6dc98d526fabf2e8"
+    },
+    {
+      "run_id": "20261202T124856.901010Z-efe7a467c451",
+      "phase": "P12",
+      "task": "verify-physical-p32-console-smoke",
+      "status": "PASS",
+      "sha256": "ec44d47460fe6224905c51434635683a815f327adb6eb04a203b48e5a34b6e10"
+    },
+    {
+      "run_id": "20261202T124857.284235Z-5f1df58c5bf4",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "3f9588e12280453945a42147c1b97e747324ea30a96a3cf2bb17febc4ffe8fd7"
     }
   ]
 }

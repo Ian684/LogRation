@@ -29,9 +29,7 @@ def main(wire):
                 artifact.write(base64.b64decode(content, validate=True))
         command = [sys.executable, "run.py", "--authorize-overlay"]
         if os.geteuid() != 0 and not os.access("/dev/mem", os.R_OK | os.W_OK):
-            command[:0] = ["sudo", "-n"]
-        # The job directory is private; files from a privileged driver must still be readable by the SSH user.
-        os.umask(0o022)
+            raise PermissionError("the SSH account does not have the board device access required for this job")
         with (directory / "driver.stderr").open("wb") as stderr:
             completed = subprocess.run(command, stdout=subprocess.PIPE, stderr=stderr, cwd=str(directory))
         (directory / "driver.stdout").write_bytes(completed.stdout)
