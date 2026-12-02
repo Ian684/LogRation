@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T163926.529591Z-3ecb3af64c76",
+  "phase": "P15",
+  "task": "P15.1.latest-clippy",
+  "started_at": "2026-12-02T16:39:26.529591+00:00",
+  "ended_at": "2026-12-02T16:39:36.665177+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "5827d7512a643839586d4d251d5e661dcea0469e",
+  "dirty_diff_sha256": "a3139297fe7e6821dd021a1eacec1610218068a775265d34443fcd1b8c37c4ad",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "69d52bcb240b21abe7a3942c91e921e121a117e222654572883bbab64cde9f61",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

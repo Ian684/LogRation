@@ -75,13 +75,15 @@ findings. See `20261202T162624.020749Z-1bfa5748c974` and
 ## Local engineering preview
 
 The latest local Windows engineering preview is
-`build/deliverables/LogRation-0.1.0-windows-preview-8b11f2a5.zip`.
+`build/deliverables/LogRation-0.1.0-windows-preview-5827d751.zip`.
 It includes the verified P32 bitstream and HWH, their manifest, the
 Windows CLI, project source and built Studio assets. ZIP and member
-checks verified 187 ZIP members. The extracted CLI again returned 21 baseline
-alerts and verified JSON and CSV report exports. Package SHA-256
-`1a30e597f4145ddc5304d46107ed6375dee6b07b374403ed491a37db32d4b5e4`
-is recorded in `20261202T153741.582998Z-814531432494`.
+checks verified 187 manifest-listed files. The extracted CLI returned 21
+baseline alerts and verified JSON and CSV exports. The extracted Studio
+also displayed the verified archived board measurements in Edge. Package
+SHA-256 `44541499c9b0f51bdf15fc0236c77a486c5f02b683edd57db84bef4b6e4aeb3f`
+is recorded in `20261202T163549.762571Z-be310621a936` and
+`20261202T163606.776138Z-520d8cbfe779`.
 
 `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` contains
 the compiled Windows CLI, source and built Studio assets from `63c46cbc`.

@@ -12,8 +12,12 @@
 - Added the byte-level FPGA ABI and prepared CPU kernels. Verilator
   passed four profiles, four AXI batch lengths and three mutation cases.
   Bounded formal verification passed for the engine and stream packer.
-- Added offline preparation of board smoke inputs. Vivado implementation
-  and physical PYNQ-Z2 results remain blocked.
+- Routed P8, P16 and P32 at 100 MHz and verified physical golden, held-out and
+  million-event stress results on PYNQ-Z2. Added archived FPGA timing and
+  routed resource results to Studio.
+- Streamed per-policy impact reports to reduce memory use in large replays.
+  The Windows preview builds its executable and Studio assets from the
+  committed source before packing the archive.
 
 See [the engineering preview report](docs/results/FINAL_REPORT.md) for
 the Windows archive, checksum, reproduction evidence and release state.

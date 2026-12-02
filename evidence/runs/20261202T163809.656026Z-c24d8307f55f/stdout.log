@@ -1,0 +1,1 @@
+{"verified_records": 100000, "paired_samples": 0, "per_cpu_replay_timeout_seconds": 600, "failed_arm": "cpu_scalar", "failed_stage": "warmup", "board_exit": 0, "benchmark_exit": 1, "stderr_sha256": "80275f26a8e4d66df1e934889f44d51a01808be46425b0f5f8ecafccfb3fea07", "raw_receipt_sha256": "7bcb1e1710e7fb8604a6aebb5d9af649902fba667bf9aa34364cdc897ab6b540"}

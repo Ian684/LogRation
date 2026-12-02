@@ -22,3 +22,11 @@ retry raises the per-CPU-replay limit to 600 seconds and streams trial
 progress and completed timing rows to separate board files. The frozen
 input, trial count, comparison paths and timing boundary remain as
 registered.
+
+The 600-second run also timed out during the first scalar warmup after
+the Z2 filled its 1,023 MiB of swap. The receipt verifies 100,000 exact
+raw FPGA masks and contains zero timed pairs. The next retry uses the
+rebuilt Cortex-A9 CLI, which serializes policy reports incrementally.
+Both CLI paths produced the same per-mode report digests in an
+independent Windows replay of the frozen workload. The physical
+inputs, overlay and trial budget were kept unchanged.

@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T16:26:00Z.
+- Last update (UTC): 2026-12-02T16:38:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - Current work: final synthetic canonical-to-report retry on PYNQ-Z2. Software, RTL, implementation and board correctness gates passed. The Studio displays archived FPGA measurements alongside the local CPU path. Unattended SSH remains blocked. Earlier progress entries below are chronological.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
@@ -127,3 +127,5 @@
 - P14.2–P14.4: Studio now shows the archived physical P32 build, routed resources and prepared-wire P50, P95 and throughput while keeping live FPGA job availability separate. The live API matched the physical benchmark evidence (20261202T162550.805758Z-2055295eca2e). All 17 real Edge scenarios passed (20261202T162624.020749Z-1bfa5748c974).
 - P16.2: the CLI smoke check passed for the 49d44f1f preview (20261202T162838.417202Z-fa1ff0b27d2d). The packaged Edge check found that the release binary predates the archived FPGA API (20261202T162905.720799Z-eb48f919ae29). The packaging command now rebuilds the release executable and Studio assets before archiving.
 - P13.2: the extended retry entered the first scalar replay and the board showed 930 MiB swap in use after almost five minutes on that arm. In parallel, the CLI was updated to stream each policy impact directly to disk without building an all-policy JSON tree. On Windows the 100,000-event input produced identical alert, impact and cost digests before and after the change in each CPU mode (20261202T163403.732513Z-7a6d53ed46a9). Software regression and the Cortex-A9 build both passed (20261202T163247.449002Z-f4de05c14bb9 and 20261202T163309.407884Z-323c473e6e2c).
+- P13.2: the original CLI used all 1,023 MiB of available swap and timed out at 600 seconds in the first scalar warmup. The separately verified failure receipt contains all 100,000 exact raw FPGA outputs and zero paired samples (20261202T163809.656026Z-c24d8307f55f). The same case and trial budget restarted on the Z2 with the streamed-report ARM CLI.
+- P16.2: the rebuilt 5827d751 preview verified all 187 manifest-listed files, 21 demo alerts, JSON and CSV exports, and the archived FPGA display in Edge after extraction. SHA-256 44541499c9b0f51bdf15fc0236c77a486c5f02b683edd57db84bef4b6e4aeb3f (20261202T163549.762571Z-be310621a936, 20261202T163606.776138Z-520d8cbfe779).

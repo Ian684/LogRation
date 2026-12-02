@@ -1,0 +1,1 @@
+{"archive": "build/deliverables/LogRation-0.1.0-windows-preview-5827d751.zip", "sha256": "44541499c9b0f51bdf15fc0236c77a486c5f02b683edd57db84bef4b6e4aeb3f", "browser": "installed Edge headless", "run_id": "18ed7d18169dc770-0", "events": 40, "baseline_alerts": 21, "actual_backend": ["cpu_scalar", "cpu_shared"]}

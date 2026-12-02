@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-synthetic-timeout.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30.0
+}

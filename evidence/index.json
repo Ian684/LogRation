@@ -2240,6 +2240,48 @@
       "task": "P13.2.streamed-impact-parity",
       "status": "PASS",
       "sha256": "d84ac9f4ad1c9e57fd34397e1ec4a9ed69285eeb35237fbb3fd1b0ba17f6e207"
+    },
+    {
+      "run_id": "20261202T163549.762571Z-be310621a936",
+      "phase": "P16",
+      "task": "P16.2.rebuilt-windows-preview",
+      "status": "PASS",
+      "sha256": "601a7534c90a20d3f24027c982d5194db01612fe9bb30e9786b0dee8706ddb00"
+    },
+    {
+      "run_id": "20261202T163606.776138Z-520d8cbfe779",
+      "phase": "P16",
+      "task": "P16.2.rebuilt-packaged-browser",
+      "status": "PASS",
+      "sha256": "e04d15b2cb4b8a92d3bbc93604a5304bdaddbc546a58e981dc4ae5cada3751bc"
+    },
+    {
+      "run_id": "20261202T163759.033752Z-51a64cceb806",
+      "phase": "P13",
+      "task": "P13.2.verify-retry-timeout-receipt",
+      "status": "FAIL",
+      "sha256": "7cf5f801a5fe9d5c6ccba5b2e2b242f87cecb6a071095d4503748d4c5f099064"
+    },
+    {
+      "run_id": "20261202T163809.656026Z-c24d8307f55f",
+      "phase": "P13",
+      "task": "P13.2.verify-retry-timeout-receipt",
+      "status": "PASS",
+      "sha256": "0527d90f4ca9733c81426b27dec7755295b709beb282bfd098644e04aa2ff7dc"
+    },
+    {
+      "run_id": "20261202T163920.732935Z-d21f11edf357",
+      "phase": "P16",
+      "task": "P16.1.audit-evidence-links",
+      "status": "PASS",
+      "sha256": "e3f6aa25e6da139264c5001edecf71da7bf2785346f52fbb5298ab5612175a3e"
+    },
+    {
+      "run_id": "20261202T163926.529591Z-3ecb3af64c76",
+      "phase": "P15",
+      "task": "P15.1.latest-clippy",
+      "status": "PASS",
+      "sha256": "5d90d3462c3823d5a0b7a023837911db10f2540062c00e6044a42dfbd724af8a"
     }
   ]
 }

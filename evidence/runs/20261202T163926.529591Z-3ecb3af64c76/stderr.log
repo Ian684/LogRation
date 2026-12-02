@@ -1,0 +1,114 @@
+    Checking logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+    Checking logration-ir v0.1.0 (E:\Codex\LogRation\crates\ir)
+    Checking logration-replay v0.1.0 (E:\Codex\LogRation\crates\replay)
+    Checking logration-ingest v0.1.0 (E:\Codex\LogRation\crates\ingest)
+warning: this `if` statement can be collapsed
+   --> crates\replay\src\optimize.rs:237:21
+    |
+237 | /                     if child != root {
+238 | |                         if let Some(plan) = evaluate(child)? {
+239 | |                             next.push(plan);
+240 | |                         }
+241 | |                     }
+    | |_____________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+237 ~                     if child != root
+238 ~                         && let Some(plan) = evaluate(child)? {
+239 |                             next.push(plan);
+240 ~                         }
+    |
+
+warning: this `if` statement can be collapsed
+   --> crates\replay\src\sigma.rs:190:17
+    |
+190 | /                 if let Some(text) = item.as_str() {
+191 | |                     if text.contains(['*', '?', '\\']) {
+192 | |                         return Ok(P::Glob(path.clone(), text.to_owned()));
+193 | |                     }
+194 | |                 }
+    | |_________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+190 ~                 if let Some(text) = item.as_str()
+191 ~                     && text.contains(['*', '?', '\\']) {
+192 |                         return Ok(P::Glob(path.clone(), text.to_owned()));
+193 ~                     }
+    |
+
+warning: redundant closure
+   --> crates\replay\src\sigma.rs:197:30
+    |
+197 |                     .map_err(|error| invalid(error));
+    |                              ^^^^^^^^^^^^^^^^^^^^^^ help: replace the closure with the function itself: `invalid`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#redundant_closure
+    = note: `#[warn(clippy::redundant_closure)]` on by default
+
+warning: `logration-replay` (lib test) generated 3 warnings (1 duplicate) (run `cargo clippy --fix --lib -p logration-replay --tests -- ` to apply 2 suggestions)
+warning: `logration-replay` (lib) generated 3 warnings (2 duplicates) (run `cargo clippy --fix --lib -p logration-replay -- ` to apply 1 suggestion)
+    Checking logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> crates\cli\src\analysis.rs:129:27
+    |
+129 | fn events(path: &Path) -> Result<(Vec<Event>, String, u64, u64), Box<dyn Error>> {
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+warning: this `if` statement can be collapsed
+   --> crates\cli\tests\..\src\server.rs:418:9
+    |
+418 | /         if let Ok(mut jobs) = app.jobs.lock() {
+419 | |             if let Some(job) = jobs.get_mut(&task_id) {
+420 | |                 let final_result = if *job.cancel.borrow() {
+421 | |                     "canceled"
+...   |
+431 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+418 ~         if let Ok(mut jobs) = app.jobs.lock()
+419 ~             && let Some(job) = jobs.get_mut(&task_id) {
+420 |                 let final_result = if *job.cancel.borrow() {
+...
+429 |                 );
+430 ~             }
+    |
+
+warning: this `if` statement can be collapsed
+   --> crates\cli\src\server.rs:418:9
+    |
+418 | /         if let Ok(mut jobs) = app.jobs.lock() {
+419 | |             if let Some(job) = jobs.get_mut(&task_id) {
+420 | |                 let final_result = if *job.cancel.borrow() {
+421 | |                     "canceled"
+...   |
+431 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#collapsible_if
+    = note: `#[warn(clippy::collapsible_if)]` on by default
+help: collapse nested if block
+    |
+418 ~         if let Ok(mut jobs) = app.jobs.lock()
+419 ~             && let Some(job) = jobs.get_mut(&task_id) {
+420 |                 let final_result = if *job.cancel.borrow() {
+...
+429 |                 );
+430 ~             }
+    |
+
+warning: `logration` (test "studio_routes") generated 1 warning (run `cargo clippy --fix --test "studio_routes" -p logration -- ` to apply 1 suggestion)
+warning: `logration` (bin "logration" test) generated 2 warnings (run `cargo clippy --fix --bin "logration" -p logration --tests -- ` to apply 1 suggestion)
+warning: `logration` (bin "logration") generated 2 warnings (2 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.91s
