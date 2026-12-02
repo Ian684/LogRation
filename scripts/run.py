@@ -8,7 +8,11 @@ import sys
 from evidence import EVIDENCE, ROOT, capture, verify, write_json
 from status import show
 
-PHASES = {"P00": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]}
+PHASES = {
+    "P00": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"],
+    "P01": ["python", "scripts/verify_specs.py"],
+    "P02": ["python", "scripts/verify_ingest.py"],
+}
 TIERS = {}
 
 

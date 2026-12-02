@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T075142.612992Z-2ee028010941",
+  "phase": "P01",
+  "task": "P01.2",
+  "started_at": "2026-12-02T07:51:42.612992+00:00",
+  "ended_at": "2026-12-02T07:51:42.863646+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "5e6ea59e7822677d22069ecdbb353b0eb3a4653f",
+  "dirty_diff_sha256": "901ed386b58f3e929b17740622a1366fd5ca782807ad06972fe63cb5d03ec886",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "RELATED_WORK.md",
+      "sha256": "1528411bd01f8ffd186671baea997fd9808798249d2da2d74972f753f7f96ad0",
+      "bytes": 5271
+    },
+    {
+      "id": "docs\\spec\\ACCEPTANCE.md",
+      "sha256": "7a74073b496b8be0188f73e950da55c0ab5b16eb403b8210e40f83fe5cf31f8d",
+      "bytes": 1399
+    },
+    {
+      "id": "docs\\spec\\BENCHMARK.md",
+      "sha256": "46c1718620fc0541e075329688bda9ca85eacda3033ba27a2dde826845b491de",
+      "bytes": 1567
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "95da746f8f0ab8f10216f5d96872b24ac5c9f40cf6d6db9086a3e318c6b0df06",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

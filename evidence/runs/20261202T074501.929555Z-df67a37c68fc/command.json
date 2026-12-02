@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "curl.exe",
+    "-sS",
+    "-I",
+    "https://api.openalex.org/works"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 20.0
+}
