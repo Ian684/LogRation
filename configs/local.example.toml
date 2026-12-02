@@ -1,0 +1,23 @@
+[tools]
+python = ""
+vivado = ""
+verilator = ""
+yosys = ""
+sby = ""
+z3 = ""
+
+[board]
+host = ""
+user = ""
+port = 22
+key_path = ""
+known_hosts = ""
+work_root = ""
+allow_reprogram = false
+
+[limits]
+dataset_cache = "datasets/cache"
+max_download_bytes = 5368709120
+min_free_bytes = 1073741824
+threads = 1
+timeout_seconds = 120

@@ -1,0 +1,10 @@
+/configs/local.toml
+/datasets/raw/
+/datasets/cache/
+/target/
+/build/
+/apps/studio/node_modules/
+__pycache__/
+*.pyc
+*.bit
+*.hwh
