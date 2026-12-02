@@ -15,7 +15,8 @@
    build ID, DMA counters and 100.0 MHz clock. Compare the raw returned
    buffers on the host. When a board is unavailable, use the archived
    receipt in `20261202T130633.535847Z-2d1e708f190d`.
-6. Read [the same-board timings](../results/benchmark.md). Compare the
+6. Open **Hardware** in Studio to check the archived physical build and
+   prepared-wire measurements. Read [the same-board timings](../results/benchmark.md). Compare the
    kernel, prepared-wire and OpenSSH canonical-to-report ratios
    separately. The chart and receipts show the measured limits.
 

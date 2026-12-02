@@ -13,7 +13,7 @@ order. The strings preserve numeric values such as 64-bit counters for display.
 
 | Method and endpoint | Purpose |
 |---|---|
-| GET /api/health | Local readiness and FPGA availability |
+| GET /api/health | Local readiness, live FPGA availability and bundled archived board evidence |
 | GET /api/datasets | Synthetic fixture and locally imported datasets |
 | POST /api/datasets/import/{mapping} | Import a local file using `windows_json_v1` or `lanl_auth_v1` |
 | GET /api/rules | Configured native demo rules |
@@ -43,4 +43,7 @@ configured local state directory and reuses their manifest for witnesses.
 Jobs return `running` and publish a new result only on successful
 completion. Terminal states are `completed`, `failed` or `canceled`.
 The FPGA request path returns 409 while no verified FPGA runtime exists.
+The `archived_fpga` field in the health response contains a published
+physical case and its evidence IDs when bundled. The `fpga` field describes
+live job availability independently.
 CLI schema and wire definitions are under schemas/.

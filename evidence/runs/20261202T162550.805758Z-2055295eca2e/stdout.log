@@ -1,0 +1,8 @@
+PASS live FPGA block and archived FPGA measurements match the physical evidence
+PASS catalog, rules and built Studio assets
+PASS replay run 18ed7c8d8e796a8c-0, persisted keys and matching export; lost=21
+PASS witness API, persisted read and CLI reproduction
+PASS exact optimization run 18ed7c8d98a03b08-1
+PASS optimizer infeasible state
+PASS invalid dataset, unavailable FPGA, remote Host and cross-origin negative cases
+PASS cancellation discards API visibility of partial output

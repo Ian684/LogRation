@@ -26,5 +26,27 @@
   "peak_rss_bytes": 35418112,
   "min_available_memory_bytes": 391585792,
   "ssh_automation": "BLOCKED: configured public key rejected",
-  "e2e_speedup_case": "loghub-openssh-v8-held-out"
+  "e2e_speedup_case": "loghub-openssh-v8-held-out",
+  "studio_archive": {
+    "backend_actual": "fpga",
+    "dataset": "Synthetic uniform",
+    "events": 1000000,
+    "policies": 32,
+    "board": "PYNQ-Z2",
+    "profile": "P32/G64/K8",
+    "build_id": "57abc28578a4cb8d",
+    "clock_mhz": 100.0,
+    "lut": 8645,
+    "ff": 5266,
+    "bram36_equivalent": 35,
+    "dsp": 0,
+    "setup_wns_ns": 0.108,
+    "hold_whs_ns": 0.021,
+    "samples": 30,
+    "p50_ns": 5099720804.0,
+    "p95_ns": 5160518696,
+    "events_per_second": 196089.16613937833,
+    "evidence_id": "20261202T140728.230704Z-293fd3a0fc57",
+    "implementation_evidence_id": "20261202T122048.878688Z-e7537be72046"
+  }
 }

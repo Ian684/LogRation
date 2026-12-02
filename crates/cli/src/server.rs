@@ -121,7 +121,10 @@ async fn loopback(request: HttpRequest, next: Next) -> Response {
 }
 
 async fn health() -> Json<Value> {
-    Json(json!({"status":"ready","fpga":"blocked"}))
+    let archived: Value =
+        serde_json::from_str(include_str!("../../../docs/results/board_status.json"))
+            .expect("invalid bundled board evidence");
+    Json(json!({"status":"ready","fpga":"blocked","archived_fpga":archived["studio_archive"]}))
 }
 
 fn dataset_path(app: &App, id: &str) -> Option<PathBuf> {

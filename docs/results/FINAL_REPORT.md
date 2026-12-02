@@ -31,8 +31,8 @@ The x86-64 benchmark includes 1,620 prepared-input kernel durations, a
 two-size synthetic replay profile and 20 timed release-mode measurements on
 the frozen OpenSSH inputs. The scalar and mixed CPU paths produced identical
 alert streams throughout the public release profile. ARMv7 release binaries
-passed 51 tests in Cortex-A9 emulation. Same-board ARM and FPGA performance
-remain unmeasured. See [the benchmark results](benchmark.md) and
+passed 51 tests in Cortex-A9 emulation. Paired Cortex-A9 and FPGA measurements
+on the Z2 cover the boundaries and workloads in [the benchmark results](benchmark.md). See also
 [the ARMv7 job](https://github.com/Ian684/LogRation/actions/runs/46874148768/job/143435805009).
 
 In Linux Verilator, Rust and Python matched 100,104 prepared RTL vectors
@@ -62,25 +62,26 @@ and merged 128-policy case matched all masks. A second 30-job stress run
 recorded cold startup, per-job memory and exact output hashes
 (`20261202T140831.268301Z-fd5493fd87b4`). Unattended SSH remains blocked.
 
-Sixteen real Edge scenarios passed, including local import, selected
-rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
+Seventeen real Edge scenarios passed, including local import, selected
+rules, UTC timeline, local CPU and archived physical FPGA measurements,
+cancellation and witness reproduction.
 The witness inspector verified the exact maximum 64-bit unsigned value.
 The latest isolated Windows checkout rebuilt Studio, replayed the demo,
 passed the software suite and verified the evidence inventory. OSV, npm
 and Gitleaks checked the documented versions and history without reporting
-findings. See `20261202T114831.181379Z-ce7e951084e8` and
+findings. See `20261202T162624.020749Z-1bfa5748c974` and
 `20261202T115055.802121Z-8a31f3f5ca76`.
 
 ## Local engineering preview
 
 The latest local Windows engineering preview is
-`build/deliverables/LogRation-0.1.0-windows-preview-967a8249.zip`.
+`build/deliverables/LogRation-0.1.0-windows-preview-8b11f2a5.zip`.
 It includes the verified P32 bitstream and HWH, their manifest, the
 Windows CLI, project source and built Studio assets. ZIP and member
-checks verified 183 files. The extracted CLI again returned 21 baseline
+checks verified 187 ZIP members. The extracted CLI again returned 21 baseline
 alerts and verified JSON and CSV report exports. Package SHA-256
-`d8825aa0c7dc806ca50166b83c2874e86b973edfa8fe25d8f91b57be7e2d50f0`
-is recorded in `20261202T133844.814318Z-5e5ce4e527ec`.
+`1a30e597f4145ddc5304d46107ed6375dee6b07b374403ed491a37db32d4b5e4`
+is recorded in `20261202T153741.582998Z-814531432494`.
 
 `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` contains
 the compiled Windows CLI, source and built Studio assets from `63c46cbc`.
@@ -102,4 +103,4 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
 | BOARD_CORRECT | PASS: golden, two stress runs, held-out and merged 128-policy masks match |
 | ACCELERATION_DEMONSTRATED | PARTIAL_SPEEDUP: measured primary kernel ratios range from 1.34× to 17.63×. Prepared-wire ratios range from 0.26× to 0.71×. Held-out OpenSSH E2E measured 0.188×; the synthetic E2E case is pending. |
-| RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |
+| RELEASE_CANDIDATE | Local Windows preview with the verified P32 overlay is available. Final reporting and package refresh await the synthetic E2E retry. |

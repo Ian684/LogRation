@@ -1,7 +1,8 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T16:14:00Z.
+- Last update (UTC): 2026-12-02T16:26:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
+- Current work: final synthetic canonical-to-report retry on PYNQ-Z2. Software, RTL, implementation and board correctness gates passed. The Studio displays archived FPGA measurements alongside the local CPU path. Unattended SSH remains blocked. Earlier progress entries below are chronological.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
 - Last failed diagnostics: native Vivado and xvlog both exited `0xC0000135` (DLL unavailable), evidence `20261202T074242.099327Z-8f2d65db8ae0` and `20261202T074242.722212Z-94522adc4427`. The Vivado batch wrapper and WSL also failed in the current session.
@@ -121,3 +122,6 @@
 
 - P13.2: the wide 1,000,000-event case completed all ten paired trials under ADR 0004. Five P32 passes gave 5,000,000 exact physical outputs and 1,000,000 exact merged logical masks. The same-board Cortex-A9/FPGA ratios were 14.833× for kernel and 0.590× for prepared wire. All 80 timing samples and the merged digest were verified (20261202T161202.833641Z-53651e861565). The final synthetic canonical-to-report measurement is next in the running board queue.
 - P16.2: the 8b11f2a5 local Windows preview contains the Traditional Chinese summary and verified P32 overlay. The extracted CLI reproduced 21 baseline alerts and JSON/CSV exports. The package verified 187 members (20261202T153741.582998Z-814531432494).
+
+- P13.2: all 100,000 FPGA masks from the eight-policy synthetic E2E case matched the frozen references (20261202T161923.348331Z-fd1545e15598). The first ARM scalar replay reached its 120-second limit during warmup, before collecting paired timings (20261202T161737.634334Z-e6f0564a8ba5). The board is retrying the unchanged case with a 600-second limit per CPU replay under ADR 0005.
+- P14.2–P14.4: Studio now shows the archived physical P32 build, routed resources and prepared-wire P50, P95 and throughput while keeping live FPGA job availability separate. The live API matched the physical benchmark evidence (20261202T162550.805758Z-2055295eca2e). All 17 real Edge scenarios passed (20261202T162624.020749Z-1bfa5748c974).

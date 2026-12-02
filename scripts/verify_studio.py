@@ -46,7 +46,19 @@ def run():
                 raise RuntimeError("job did not reach a terminal state")
 
             base = {"dataset": "synthetic", "rules": "demo"}
-            assert http("/api/health")["fpga"] == "blocked"
+            health = http("/api/health")
+            assert health["fpga"] == "blocked"
+            archive = health["archived_fpga"]
+            results = ROOT / "evidence/runs" / archive["evidence_id"] / "stdout.log"
+            measured = json.loads(results.read_text(encoding="utf-8"))
+            cell, = [row for row in measured["results"]
+                     if row["case"] == "synthetic-uniform-1000000-p32" and row["boundary"] == "prepared_wire"]
+            assert archive["build_id"] == measured["build_id"]
+            assert archive["samples"] == cell["measurements"]
+            assert archive["p50_ns"] == cell["timings"]["fpga"]["median_ns"]
+            assert archive["p95_ns"] == cell["timings"]["fpga"]["p95_ns"]
+            assert archive["events_per_second"] == cell["timings"]["fpga"]["events_per_second"]
+            print("PASS live FPGA block and archived FPGA measurements match the physical evidence")
             assert http("/api/datasets")["items"][0]["records"] == 40
             assert len(http("/api/rules")["items"][0]["rules"]) == 2
             html = http("/")

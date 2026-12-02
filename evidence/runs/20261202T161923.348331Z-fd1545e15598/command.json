@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_board_receipt.py",
+    "--bundle",
+    "build/deliverables/LogRation-P32-synthetic-canonical-10.zip",
+    "--receipt",
+    "build/z2-followup-synthetic-e2e-10-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

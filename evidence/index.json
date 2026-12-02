@@ -2156,6 +2156,55 @@
       "task": "P13.2.verified-timings-plot",
       "status": "PASS",
       "sha256": "380313c9d8062b9f5b01fcbe66998698d88217b53cb1dba473a9714bc58dc770"
+    },
+    {
+      "run_id": "20261202T161737.634334Z-e6f0564a8ba5",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "FAIL",
+      "sha256": "828db7ffb6c97d7264aa433bd4dccb5fe11b4369eb982f9969d30030fee37a78"
+    },
+    {
+      "run_id": "20261202T161923.348331Z-fd1545e15598",
+      "phase": "P13",
+      "task": "P13.2.synthetic-e2e-raw-before-timeout",
+      "status": "PASS",
+      "sha256": "33a4adcf62bae6892270f58d992f69f23e2bba5915668b3082822cfbb9e862cf"
+    },
+    {
+      "run_id": "20261202T161953.184037Z-bbf5d5089a1a",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "4bd714dc7db086d83567245ef1026d64dc2b38cce347ac23597503ffbdd85e35"
+    },
+    {
+      "run_id": "20261202T162550.805758Z-2055295eca2e",
+      "phase": "P14",
+      "task": "P14.2.archived-board-api",
+      "status": "PASS",
+      "sha256": "ef7622e9d6a2cf026ef57896eac209bc94eb20755ff4db11ea47d802fa7b91a4"
+    },
+    {
+      "run_id": "20261202T162624.020749Z-1bfa5748c974",
+      "phase": "P14",
+      "task": "P14.4.archived-board-browser",
+      "status": "PASS",
+      "sha256": "dff3e59ebf73be966746be7c95d8228da7b9e03d2be2b933653a470f3024a278"
+    },
+    {
+      "run_id": "20261202T162737.845630Z-b49c19c16104",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "6c0f5a742e3c54a60e478f78c0318746a70343bd87e7277d279910716488af2e"
+    },
+    {
+      "run_id": "20261202T162817.790966Z-e242c0625f5a",
+      "phase": "P16",
+      "task": "P16.1.audit-evidence-links",
+      "status": "PASS",
+      "sha256": "d66c5f6c616a8e1099010fc3545faa0c61c2f1b7615ff4308a8549f259ed6cf7"
     }
   ]
 }

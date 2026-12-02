@@ -180,7 +180,11 @@ def cpu_report(directory, output):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--authorize-overlay", action="store_true", required=True)
-    parser.parse_args()
+    parser.add_argument("--cpu-timeout", type=int, default=120, help="Maximum wall seconds for one ARM replay")
+    parser.add_argument("--show-progress", action="store_true", help="Write the active arm and round to stderr")
+    args = parser.parse_args()
+    if not 0 < args.cpu_timeout <= 3600:
+        parser.error("--cpu-timeout must be between 1 and 3600 seconds")
     suite = json.loads(Path("suite.json").read_text(encoding="utf-8"))
     for entry, checksum in suite["provenance"]["input_sha256"].items():
         if digest(Path(entry)) != checksum:
@@ -209,6 +213,8 @@ def main():
         for backend in paths:
             directory = work / "{}-{}".format(trial, backend)
             output = directory.with_suffix(".json")
+            if args.show_progress:
+                print("trial {}/{} {}".format(trial + 1, measurements + 3, backend), file=sys.stderr, flush=True)
             start = time.perf_counter()
             if backend == "fpga":
                 replay_fpga(output, suite, runtime, reference_batches, search=search)
@@ -216,7 +222,7 @@ def main():
             else:
                 flags = ["--scalar"] if backend == "cpu_scalar" else []
                 subprocess.run(base + ["--out", str(directory)] + flags, check=True,
-                               stdout=subprocess.DEVNULL, timeout=120)
+                               stdout=subprocess.DEVNULL, timeout=args.cpu_timeout)
                 elapsed = time.perf_counter() - start
                 if search:
                     cpu_optimizer_report(directory, output)

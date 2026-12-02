@@ -35,6 +35,13 @@ def main():
             page.get_by_role("button", name="Hardware", exact=True).click()
             expect(page.get_by_text("FPGA status · blocked", exact=True)).to_be_visible()
             checks.append("unavailable hardware is blocked")
+            archived = page.request.get(endpoint + "/api/health").json()["archived_fpga"]
+            expect(page.get_by_role("heading", name="Archived FPGA measurements", exact=True)).to_be_visible()
+            expect(page.get_by_text(archived["build_id"], exact=True)).to_be_visible()
+            expect(page.get_by_text(archived["evidence_id"], exact=True)).to_be_visible()
+            archived_throughput = round(archived["events_per_second"])
+            expect(page.get_by_text(f"{archived_throughput:,} events/s", exact=True)).to_be_visible()
+            checks.append("archived board throughput and build agree with API while live FPGA is blocked")
             page.get_by_role("button", name="Dataset & rules", exact=True).click()
             page.get_by_label("File", exact=True).set_input_files({"name": "bad.jsonl", "mimeType": "text/plain", "buffer": b"invalid\n"})
             page.get_by_role("button", name="Import", exact=True).click()

@@ -15,3 +15,10 @@ accounting for eight policies. The original board queue budget was
 4,200 seconds for each experiment. The decision precedes execution of
 the larger cell and uses the large-workload provision in P13.2. A
 ten-sample p95 or p99 describes the sample only.
+
+The first board run verified physical masks and reached the existing
+120-second scalar replay timeout before observing a complete pair. The
+retry raises the per-CPU-replay limit to 600 seconds and streams trial
+progress and completed timing rows to separate board files. The frozen
+input, trial count, comparison paths and timing boundary remain as
+registered.

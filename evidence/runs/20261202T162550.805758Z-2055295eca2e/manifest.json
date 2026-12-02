@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T162550.805758Z-2055295eca2e",
+  "phase": "P14",
+  "task": "P14.2.archived-board-api",
+  "started_at": "2026-12-02T16:25:50.805758+00:00",
+  "ended_at": "2026-12-02T16:26:14.288513+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "f7bcab68299638eb764d6f14f1c5f54d9d961726",
+  "dirty_diff_sha256": "fa864c5ea1ff953cbb0acb773bd8498ff46f1a3e505b45980e4f5e2e1a1f72a4",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "aba8e57fe316803791ca813bdeb0be884eff89602dfc54985a99f7d6517568ed",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

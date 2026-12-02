@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\summarize_board_bench.py", line 145, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\summarize_board_bench.py", line 75, in main
+    require(report["exit_code"] == report["benchmark_exit_code"] == 0, "board or benchmark driver failed")
+  File "E:\Codex\LogRation\scripts\verify_board_receipt.py", line 17, in require
+    raise ValueError(message)
+ValueError: board or benchmark driver failed

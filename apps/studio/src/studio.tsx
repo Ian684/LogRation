@@ -25,6 +25,12 @@ type AlertRecord = {alert: {key: AlertKey; witness_ids: number[]; backend: strin
 type AlertPage = {items: AlertRecord[]; next_offset: number | null};
 type ReplayProfile = {events: number; policies: number; wall_ns: number; read_and_normalize_ns: number;
   configuration_ns: number; evaluation_ns: number; aggregate_and_export_ns: number};
+type BoardArchive = {backend_actual: string; dataset: string; events: number; policies: number;
+  board: string; profile: string; build_id: string; clock_mhz: number; lut: number; ff: number;
+  bram36_equivalent: number; dsp: number; setup_wns_ns: number; hold_whs_ns: number;
+  samples: number; p50_ns: number; p95_ns: number; events_per_second: number;
+  evidence_id: string; implementation_evidence_id: string};
+type Health = {fpga: string; archived_fpga?: BoardArchive | null};
 
 async function request<T>(url: string, config?: RequestInit): Promise<T> {
   const result = await fetch(url, config);
@@ -100,7 +106,7 @@ function Studio() {
   const [rules, setRules] = useState<Rule[]>([]);
   const [selectedRules, setSelectedRules] = useState<string[]>([]);
   const [tab, setTab] = useState("Replay");
-  const [capability, setCapability] = useState("Checking");
+  const [health, setHealth] = useState<Health>();
   const [error, setError] = useState("");
   const [job, setJob] = useState<Job>();
   const [jobInputs, setJobInputs] = useState<{dataset: string; ruleIds: string[]}>();
@@ -125,7 +131,7 @@ function Studio() {
 
   useEffect(() => {
     Promise.all([request<Catalog>("/api/datasets"),
-      request<{items: {rules: Rule[]}[]}>("/api/rules"), request<{fpga: string}>("/api/health")])
+      request<{items: {rules: Rule[]}[]}>("/api/rules"), request<Health>("/api/health")])
       .then(([datasets, ruleSet, health]) => {
         setData(datasets.items[0]);
         setDatasets(datasets.items);
@@ -133,7 +139,7 @@ function Studio() {
         const configured = ruleSet.items[0]?.rules ?? [];
         setRules(configured);
         setSelectedRules(configured.map(rule => rule.rule_id));
-        setCapability(health.fpga);
+        setHealth(health);
       }).catch(reason => setError(String(reason.message)));
   }, []);
 
@@ -384,11 +390,14 @@ function Studio() {
                     onClick={() => planInputs && submit("replay", plan.policy, planInputs.dataset, planInputs.ruleIds)}>Replay</button></td></tr>)}</tbody></table>}
           {planDraft != null && <pre>{JSON.stringify(planDraft, null, 2)}</pre>}</>}
       </section>}
-      {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {capability}</p>
+      {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {health?.fpga ?? "Checking"}</p>
         {result && <dl><dt>Last replay</dt><dd><code>{resultRun}</code></dd>
           {result.impacts.policies.map(row => <div key={row.policy_id} style={{display: "contents"}}>
             <dt>{row.policy_id}</dt><dd>{row.backend_actual}</dd></div>)}</dl>}
-        <p>Studio replays use the local CPU. No FPGA throughput or timing results are available in this session.</p>
+        <p>Studio replays use the local CPU.</p>
+        <h3>Archived FPGA measurements</h3>
+        {health?.archived_fpga ? <ArchivedBoard archive={health.archived_fpga}/> :
+          <p>{health ? "No verified board measurements are bundled." : "Loading board evidence…"}</p>}
         <h3>Local CPU measurements</h3>
         {profile ? <><p>One replay · {pretty(profile.events)} events · {pretty(profile.policies)} policies · {pretty(profile.wall_ns / 1e6)} ms total</p>
           <dl>{profile.wall_ns > 0 && <><dt>Throughput</dt><dd>{pretty(Math.round(profile.events * 1e9 / profile.wall_ns))} events/s</dd></>}
@@ -399,6 +408,22 @@ function Studio() {
           <p>Latency percentiles require repeated measurements.</p></> : <p>Run a replay to measure the local CPU pipeline.</p>}
       </section>}
     </main>
+  </>;
+}
+
+function ArchivedBoard({archive}: {archive: BoardArchive}) {
+  return <>
+    <p>{archive.dataset} · {pretty(archive.events)} events · {archive.policies} policies · {archive.samples} trials</p>
+    <dl>
+      <dt>Actual backend</dt><dd>{archive.backend_actual} · {archive.board} · {archive.profile} · {archive.clock_mhz} MHz</dd>
+      <dt>Build ID</dt><dd><code>{archive.build_id}</code></dd>
+      <dt>Prepared wire P50 / P95</dt><dd>{pretty(archive.p50_ns / 1e6)} / {pretty(archive.p95_ns / 1e6)} ms</dd>
+      <dt>Prepared wire throughput</dt><dd>{pretty(Math.round(archive.events_per_second))} events/s</dd>
+      <dt>Routed resources</dt><dd>{pretty(archive.lut)} LUTs · {pretty(archive.ff)} FFs · {archive.bram36_equivalent} BRAM36 equivalents · {archive.dsp} DSPs</dd>
+      <dt>Setup / hold slack</dt><dd>{archive.setup_wns_ns} / {archive.hold_whs_ns} ns</dd>
+      <dt>Board run</dt><dd><code>{archive.evidence_id}</code></dd>
+      <dt>Implementation run</dt><dd><code>{archive.implementation_evidence_id}</code></dd>
+    </dl>
   </>;
 }
 
