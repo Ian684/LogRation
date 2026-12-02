@@ -84,7 +84,7 @@ def main():
             argv.append("--doctor-only")
         if args.overlay:
             argv.extend(("--overlay", str(args.overlay)))
-        phase_id, task, timeout, inputs = "P12", "P12.3", 60, []
+        phase_id, task, timeout, inputs = "P12", "P12.3", 60 if args.doctor_only else 240, []
     elif args.mode == "benchmark":
         if args.backend == "fpga":
             print("BLOCKED: verified overlay and same-board CPU comparison are unavailable", file=sys.stderr)

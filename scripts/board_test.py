@@ -10,6 +10,7 @@ import sys
 import tomllib
 
 from evidence import ROOT
+from board_transfer import transfer
 
 
 def doctor_arguments(board):
@@ -87,7 +88,13 @@ def main():
         )):
             blocker = "Board profile is incomplete or reprogramming is disabled"
         else:
-            blocker = "Remote deployment and evidence retrieval have not passed verification"
+            try:
+                remote_doctor(board)
+                result = transfer(doctor_arguments(board), board, args.overlay)
+                print(json.dumps({"status":"PASS", "board_smoke":result}))
+                return 0
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+                blocker = str(exc) if type(exc) is ValueError else type(exc).__name__
     print(json.dumps({"status":"BLOCKED", "reason":blocker}))
     return 2
 

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python",
+    "scripts/build_fpga.py",
+    "--probe",
+    "--vivado-root",
+    "D:/Xilinx/Vivado/2022.2",
+    "--timeout",
+    "45"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 90.0
+}

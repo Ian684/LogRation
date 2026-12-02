@@ -1,0 +1,2 @@
+ERROR: [Common 17-217] Failed to load feature 'core'.
+Vivado build blocked or failed: Command '['D:\\Xilinx\\Vivado\\2022.2\\bin\\unwrapped\\win64.o\\vivado.exe', '-mode', 'batch', '-log', 'E:\\Codex\\LogRation\\build\\fpga\\probe-k29zx1ps\\vivado.log', '-nojournal', '-source', WindowsPath('E:/Codex/LogRation/scripts/probe_part.tcl')]' returned non-zero exit status 1.

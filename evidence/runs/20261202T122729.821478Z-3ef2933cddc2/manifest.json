@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T122729.821478Z-3ef2933cddc2",
+  "phase": "P12",
+  "task": "P12.3-local-linux-stage-fixture",
+  "started_at": "2026-12-02T12:27:29.821478+00:00",
+  "ended_at": "2026-12-02T12:27:56.753126+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "33ba5c562a466d74d8442ec2852ce7c4415a97e6",
+  "dirty_diff_sha256": "518cfa2c5fed79347e8433e3f45b795b302bf3eea4400b71240893d01c97a106",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "5245a1b3c5885aeee823181688759fa0090115d94d1f6ca29b2942e999512d01",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -15,6 +15,7 @@ foreach source {
     stream/unpack.sv stream/pack.sv control/registers.sv top/logration_top.sv
 } {add_files -norecurse [file join $source_dir $source]}
 add_files -norecurse [file join $source_dir abi_defs.svh]
+add_files -norecurse [file join $root fpga pynq-z2 tcl logration_module.v]
 update_compile_order -fileset sources_1
 create_bd_design overlay
 set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps]
@@ -27,7 +28,7 @@ set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma dma]
 set_property -dict {CONFIG.c_include_sg 0 CONFIG.c_sg_length_width 23
     CONFIG.c_m_axis_mm2s_tdata_width 64 CONFIG.c_s_axis_s2mm_tdata_width 64
     CONFIG.c_m_axi_mm2s_data_width 64 CONFIG.c_m_axi_s2mm_data_width 64} $dma
-set engine [create_bd_cell -type module -reference logration_top engine]
+set engine [create_bd_cell -type module -reference logration_module engine]
 set_property -dict [list CONFIG.P $p CONFIG.G $groups CONFIG.KMAX $kmax \
     CONFIG.BUILD_ID 0x$build_id] $engine
 set ctl [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect control]

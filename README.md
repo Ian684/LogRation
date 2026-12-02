@@ -66,7 +66,8 @@ offer JSON, CSV and Markdown exports. See [docs/api.md](docs/api.md).
 - [Requirement status and evidence](docs/spec/REQUIREMENTS_TRACEABILITY.md)
 
 FPGA builds target Vivado 2022.2 and its installed PYNQ-Z2 board preset.
-The local current status is documented with actual vendor tool receipts.
+See [the Vivado results](docs/results/fpga.md) for routed timing, utilization,
+warnings and the local overlay hashes.
 No tested overlay is bundled. See [docs/board.md](docs/board.md) for
 preconditions and supported analysis boundaries.
 

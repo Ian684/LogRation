@@ -48,14 +48,13 @@ and [the expanded formal job](https://github.com/Ian684/LogRation/actions/runs/4
 The locally retained logs, coverage files and waveforms are hashed in
 `20261202T115738.265716Z-565243d7675f`.
 
-The official Windows Vivado launcher resolves the direct-executable failure
-to load `librdi_tcltasks.dll` and finds the target part. The full build still
-fails while IP Integrator initializes. The connected board responds to SSH
-and HTTP, but rejects the configured workstation key. Rust and Python
-prepared 1,096 matching input and expected
-output records for a future authorized PYNQ-Z2 smoke run. This receipt
-covers host preparation. See `20261202T121729.336651Z-5d0a2653ac89`,
-`20261202T121644.326373Z-d17c52af487d` and `20261202T114721.821570Z-e4770df4538c`.
+The P32/G64/K8 overlay routed at 100 MHz. Setup WNS was +0.108 ns and
+hold WHS was +0.021 ns, with zero failing timing endpoints. The matching
+bitstream and HWH and their digests are in [the Vivado results](fpga.md).
+The connected board responds to SSH and HTTP and still rejects the
+configured workstation key. Rust and Python prepared 1,096 matching
+input and expected-output records under the real overlay receipt
+(`20261202T122841.966059Z-e5d7d1d39c91`).
 
 Sixteen real Edge scenarios passed, including local import, selected
 rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
@@ -85,7 +84,7 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 |---|---|
 | SOFTWARE_READY | PASS: CPU gates verified and MIT original-code license recorded |
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
-| IMPLEMENTED | BLOCKED: complete overlay and timing receipt unavailable |
-| BOARD_CORRECT | BLOCKED: verified overlay and authorized board session unavailable |
+| IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
+| BOARD_CORRECT | BLOCKED: connected board has not accepted the configured SSH login |
 | ACCELERATION_DEMONSTRATED | NOT_RUN |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

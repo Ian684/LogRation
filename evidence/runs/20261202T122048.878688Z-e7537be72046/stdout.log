@@ -1,0 +1,969 @@
+Build evidence directory: build\fpga\p32_g64_k8_100mhz-npcngcdv
+Vivado v2022.2 (64-bit)
+SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+Tool Version Limit: 2022.10
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source {E:\Codex\LogRation\fpga\pynq-z2\tcl\build_overlay.tcl}
+# if {[llength $argv] != 7} {error "expected source_dir out_dir P G KMAX clock_mhz build_id"}
+# lassign $argv root out p groups kmax clock_mhz build_id
+# set part xc7z020clg400-1
+# set board tul.com.tw:pynq-z2:part0:1.0
+# if {[llength [get_parts -quiet $part]] != 1} {error "part $part not installed"}
+# if {[llength [get_board_parts -quiet $board]] != 1} {error "PYNQ-Z2 board preset not installed"}
+# create_project logration $out -part $part
+# set_property board_part $board [current_project]
+# set source_dir [file join $root rtl]
+# set_property include_dirs $source_dir [get_filesets sources_1]
+# foreach source {
+#     core/state_bank.sv core/event_count_lane.sv core/policy_engine.sv
+#     stream/unpack.sv stream/pack.sv control/registers.sv top/logration_top.sv
+# } {add_files -norecurse [file join $source_dir $source]}
+# add_files -norecurse [file join $source_dir abi_defs.svh]
+# add_files -norecurse [file join $root fpga pynq-z2 tcl logration_module.v]
+# update_compile_order -fileset sources_1
+# create_bd_design overlay
+Wrote  : <E:\Codex\LogRation\build\fpga\p32_g64_k8_100mhz-npcngcdv\logration.srcs\sources_1\bd\overlay\overlay.bd> 
+# set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps]
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {
+#     apply_board_preset 1 make_external {FIXED_IO, DDR} Master Disable Slave Disable
+# } $ps
+# set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_USE_S_AXI_HP0 1 \
+#     CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $clock_mhz] $ps
+CRITICAL WARNING: [PSU-1]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_0 has negative value -0.051 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-2]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_1 has negative value -0.006 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-3]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_2 has negative value -0.009 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-4]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_3 has negative value -0.033 . PS DDR interfaces might fail when entering negative DQS skew values. 
+# set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma dma]
+# set_property -dict {CONFIG.c_include_sg 0 CONFIG.c_sg_length_width 23
+#     CONFIG.c_m_axis_mm2s_tdata_width 64 CONFIG.c_s_axis_s2mm_tdata_width 64
+#     CONFIG.c_m_axi_mm2s_data_width 64 CONFIG.c_m_axi_s2mm_data_width 64} $dma
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+# set engine [create_bd_cell -type module -reference logration_module engine]
+# set_property -dict [list CONFIG.P $p CONFIG.G $groups CONFIG.KMAX $kmax \
+#     CONFIG.BUILD_ID 0x$build_id] $engine
+# set ctl [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect control]
+# set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 2} $ctl
+# set mem [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect memory]
+# set_property -dict {CONFIG.NUM_SI 2 CONFIG.NUM_MI 1} $mem
+INFO: [Ipptcl 7-1463] No Compatible Board Interface found. Board Tab not created in customize GUI
+# set reset [create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset reset]
+# set_property CONFIG.C_EXT_RESET_HIGH 0 $reset
+CRITICAL WARNING: [BD 41-737] Cannot set the parameter C_EXT_RESET_HIGH on /reset. It is read-only.
+# set constant [create_bd_cell -type ip -vlnv xilinx.com:ip:xlconstant locked]
+# set_property CONFIG.CONST_VAL 1 $constant
+# foreach {master slave} {
+#     ps/M_AXI_GP0 control/S00_AXI
+#     control/M00_AXI dma/S_AXI_LITE
+#     control/M01_AXI engine/s_axi
+#     dma/M_AXI_MM2S memory/S00_AXI
+#     dma/M_AXI_S2MM memory/S01_AXI
+#     memory/M00_AXI ps/S_AXI_HP0
+#     dma/M_AXIS_MM2S engine/s_axis
+#     engine/m_axis dma/S_AXIS_S2MM
+# } {connect_bd_intf_net [get_bd_intf_pins $master] [get_bd_intf_pins $slave]}
+# set clock [get_bd_pins ps/FCLK_CLK0]
+# foreach endpoint {
+#     ps/M_AXI_GP0_ACLK ps/S_AXI_HP0_ACLK dma/s_axi_lite_aclk dma/m_axi_mm2s_aclk
+#     dma/m_axi_s2mm_aclk engine/aclk reset/slowest_sync_clk
+#     control/ACLK control/S00_ACLK control/M00_ACLK control/M01_ACLK
+#     memory/ACLK memory/S00_ACLK memory/S01_ACLK memory/M00_ACLK
+# } {connect_bd_net $clock [get_bd_pins $endpoint]}
+# connect_bd_net [get_bd_pins ps/FCLK_RESET0_N] [get_bd_pins reset/ext_reset_in]
+# connect_bd_net [get_bd_pins locked/dout] [get_bd_pins reset/dcm_locked]
+# set peripheral_reset [get_bd_pins reset/peripheral_aresetn]
+# foreach endpoint {dma/axi_resetn engine/aresetn control/S00_ARESETN control/M00_ARESETN
+#     control/M01_ARESETN memory/S00_ARESETN memory/S01_ARESETN memory/M00_ARESETN
+# } {connect_bd_net $peripheral_reset [get_bd_pins $endpoint]}
+# connect_bd_net [get_bd_pins reset/interconnect_aresetn] \
+#     [get_bd_pins control/ARESETN] [get_bd_pins memory/ARESETN]
+# assign_bd_address
+Slave segment '/ps/S_AXI_HP0/HP0_DDR_LOWOCM' is being assigned into address space '/dma/Data_MM2S' at <0x0000_0000 [ 512M ]>.
+Slave segment '/ps/S_AXI_HP0/HP0_DDR_LOWOCM' is being assigned into address space '/dma/Data_S2MM' at <0x0000_0000 [ 512M ]>.
+Slave segment '/engine/s_axi/reg0' is being assigned into address space '/ps/Data' at <0x4000_0000 [ 4K ]>.
+Slave segment '/dma/S_AXI_LITE/Reg' is being assigned into address space '/ps/Data' at <0x4040_0000 [ 64K ]>.
+# validate_bd_design
+WARNING: [BD 41-702] Propagation TCL tries to overwrite USER strength parameter PCW_M_AXI_GP0_FREQMHZ(10) on '/ps' with propagated value(100). Command ignored
+WARNING: [BD 41-702] Propagation TCL tries to overwrite USER strength parameter PCW_S_AXI_HP0_FREQMHZ(10) on '/ps' with propagated value(100). Command ignored
+# save_bd_design
+Wrote  : <E:\Codex\LogRation\build\fpga\p32_g64_k8_100mhz-npcngcdv\logration.srcs\sources_1\bd\overlay\overlay.bd> 
+# set bd [get_files overlay.bd]
+# generate_target all $bd
+INFO: [BD 41-1662] The design 'overlay.bd' is already validated. Therefore parameter propagation will not be re-run.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/memory/m00_couplers/auto_pc/m_axi_rid'(1) to pin: '/memory/m00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/memory/m00_couplers/auto_pc/m_axi_bid'(1) to pin: '/memory/m00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_WID'(6) to pin: '/memory/M00_AXI_wid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_ARID'(6) to pin: '/memory/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_AWID'(6) to pin: '/memory/M00_AXI_awid'(1) - Only lower order bits will be connected.
+Verilog Output written to : E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/synth/overlay.v
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/memory/m00_couplers/auto_pc/m_axi_rid'(1) to pin: '/memory/m00_couplers/M_AXI_rid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/memory/m00_couplers/auto_pc/m_axi_bid'(1) to pin: '/memory/m00_couplers/M_AXI_bid'(6) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_WID'(6) to pin: '/memory/M00_AXI_wid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_ARID'(6) to pin: '/memory/M00_AXI_arid'(1) - Only lower order bits will be connected.
+WARNING: [BD 41-2384] Width mismatch when connecting pin: '/ps/S_AXI_HP0_AWID'(6) to pin: '/memory/M00_AXI_awid'(1) - Only lower order bits will be connected.
+Verilog Output written to : E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/sim/overlay.v
+Verilog Output written to : E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/hdl/overlay_wrapper.v
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'M_AXI_GP0'. A default connection has been created.
+INFO: [IP_Flow 19-5611] Unable to find an associated reset port for the interface 'S_AXI_HP0'. A default connection has been created.
+INFO: [BD 41-1029] Generation completed for the IP Integrator block ps .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block dma .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block engine .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block control/xbar .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_auto_pc_0/overlay_auto_pc_0_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block control/s00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block memory/xbar .
+WARNING: [IP_Flow 19-4994] Overwriting existing constraint file 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_auto_pc_1/overlay_auto_pc_1_ooc.xdc'
+INFO: [BD 41-1029] Generation completed for the IP Integrator block memory/m00_couplers/auto_pc .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block reset .
+INFO: [BD 41-1029] Generation completed for the IP Integrator block locked .
+Exporting to file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/hw_handoff/overlay.hwh
+Generated Hardware Definition File E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/synth/overlay.hwdef
+generate_target: Time (s): cpu = 00:00:13 ; elapsed = 00:00:21 . Memory (MB): peak = 853.945 ; gain = 283.754
+# set wrapper [make_wrapper -files $bd -top]
+# add_files -norecurse $wrapper
+# set_property top overlay_wrapper [get_filesets sources_1]
+# update_compile_order -fileset sources_1
+# launch_runs impl_1 -to_step write_bitstream -jobs 4
+INFO: [IP_Flow 19-6930] IPCACHE: runCacheChecks() number of threads = 8
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_auto_pc_0
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_auto_pc_1
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_dma_0
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_engine_0
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_reset_0
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_xbar_0
+INFO: [IP_Flow 19-6921] IPCACHE: Adding cache check func to thread queue for IP overlay_xbar_1
+INFO: [IP_Flow 19-8020] IPCACHE: runCacheChecks() calling threadPool finishWork()
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_auto_pc_0
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_auto_pc_1
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_dma_0
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_engine_0
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_reset_0
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_xbar_0
+INFO: [IP_Flow 19-6924] IPCACHE: Running cache check for IP inst: overlay_xbar_1
+
+[Wed Dec  2 20:21:37 2026] Launched overlay_xbar_0_synth_1, overlay_auto_pc_0_synth_1, overlay_dma_0_synth_1, overlay_reset_0_synth_1, overlay_ps_0_synth_1, overlay_engine_0_synth_1, overlay_auto_pc_1_synth_1, overlay_xbar_1_synth_1, synth_1...
+Run output will be captured here:
+overlay_xbar_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_xbar_0_synth_1/runme.log
+overlay_auto_pc_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_auto_pc_0_synth_1/runme.log
+overlay_dma_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_dma_0_synth_1/runme.log
+overlay_reset_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_reset_0_synth_1/runme.log
+overlay_ps_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_ps_0_synth_1/runme.log
+overlay_engine_0_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_engine_0_synth_1/runme.log
+overlay_auto_pc_1_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_auto_pc_1_synth_1/runme.log
+overlay_xbar_1_synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/overlay_xbar_1_synth_1/runme.log
+synth_1: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/synth_1/runme.log
+[Wed Dec  2 20:21:37 2026] Launched impl_1...
+Run output will be captured here: E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/runme.log
+launch_runs: Time (s): cpu = 00:00:01 ; elapsed = 00:00:08 . Memory (MB): peak = 854.980 ; gain = 1.035
+# wait_on_run impl_1
+[Wed Dec  2 20:21:37 2026] Waiting for impl_1 to finish...
+
+*** Running vivado
+    with args -log overlay_wrapper.vdi -applog -m64 -product Vivado -messageDb vivado.pb -mode batch -source overlay_wrapper.tcl -notrace
+
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source overlay_wrapper.tcl -notrace
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'D:/Xilinx/Vivado/2022.2/data/ip'.
+Command: link_design -top overlay_wrapper -part xc7z020clg400-1
+Design is defaulting to srcset: sources_1
+Design is defaulting to constrset: constrs_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.dcp' for cell 'overlay_i/dma'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_engine_0/overlay_engine_0.dcp' for cell 'overlay_i/engine'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_ps_0/overlay_ps_0.dcp' for cell 'overlay_i/ps'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_reset_0/overlay_reset_0.dcp' for cell 'overlay_i/reset'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_xbar_0/overlay_xbar_0.dcp' for cell 'overlay_i/control/xbar'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_auto_pc_0/overlay_auto_pc_0.dcp' for cell 'overlay_i/control/s00_couplers/auto_pc'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_xbar_1/overlay_xbar_1.dcp' for cell 'overlay_i/memory/xbar'
+INFO: [Project 1-454] Reading design checkpoint 'e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_auto_pc_1/overlay_auto_pc_1.dcp' for cell 'overlay_i/memory/m00_couplers/auto_pc'
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.273 . Memory (MB): peak = 919.324 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1337 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_ps_0/overlay_ps_0.xdc] for cell 'overlay_i/ps/inst'
+Finished Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_ps_0/overlay_ps_0.xdc] for cell 'overlay_i/ps/inst'
+Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.xdc] for cell 'overlay_i/dma/U0'
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.xdc:52]
+WARNING: [Vivado_Tcl 4-921] Waiver ID 'CDC-1' -to list should not be empty. [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.xdc:56]
+WARNING: [Vivado_Tcl 4-919] Waiver ID 'CDC-1' -from list should not be empty. [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.xdc:61]
+Finished Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0.xdc] for cell 'overlay_i/dma/U0'
+Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_reset_0/overlay_reset_0_board.xdc] for cell 'overlay_i/reset/U0'
+Finished Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_reset_0/overlay_reset_0_board.xdc] for cell 'overlay_i/reset/U0'
+Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_reset_0/overlay_reset_0.xdc] for cell 'overlay_i/reset/U0'
+Finished Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_reset_0/overlay_reset_0.xdc] for cell 'overlay_i/reset/U0'
+Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0_clocks.xdc] for cell 'overlay_i/dma/U0'
+Finished Parsing XDC File [e:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.gen/sources_1/bd/overlay/ip/overlay_dma_0/overlay_dma_0_clocks.xdc] for cell 'overlay_i/dma/U0'
+INFO: [Project 1-1714] 6 XPM XDC files have been applied to the design.
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1084.273 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 101 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 4 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 1 instance 
+  RAM64M => RAM64M (RAMD64E(x4)): 64 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 32 instances
+
+19 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+link_design completed successfully
+link_design: Time (s): cpu = 00:00:08 ; elapsed = 00:00:14 . Memory (MB): peak = 1084.273 ; gain = 643.613
+Command: opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command opt_design
+
+Starting DRC Task
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Project 1-461] DRC finished with 0 Errors
+INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.700 . Memory (MB): peak = 1109.207 ; gain = 24.934
+
+Starting Cache Timing Information Task
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Ending Cache Timing Information Task | Checksum: b966f04f
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1662.180 ; gain = 552.973
+
+Starting Logic Optimization Task
+
+Phase 1 Retarget
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/sig_realign_cmd_cmplt_reg_i_1 into driver instance overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/sig_realigner_btt2[22]_i_2, which resulted in an inversion of 19 pins
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/sig_last_mmap_dbeat_reg_i_1__0 into driver instance overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/sig_next_calc_error_reg_i_3, which resulted in an inversion of 5 pins
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst_i_2__0 into driver instance overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst_i_4__0, which resulted in an inversion of 6 pins
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/split_ongoing_i_1__0 into driver instance overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/S_AXI_AREADY_I_i_3__0, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/split_ongoing_i_1 into driver instance overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/S_AXI_AREADY_I_i_4, which resulted in an inversion of 3 pins
+INFO: [Opt 31-1287] Pulled Inverter overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst_i_1 into driver instance overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst_i_3__0, which resulted in an inversion of 8 pins
+INFO: [Opt 31-138] Pushed 3 inverter(s) to 7 load pin(s).
+INFO: [Opt 31-49] Retargeted 0 cell(s).
+Phase 1 Retarget | Checksum: 169507e8e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.556 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-389] Phase Retarget created 17 cells and removed 98 cells
+INFO: [Opt 31-1021] In phase Retarget, 27 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 2 Constant propagation
+INFO: [Opt 31-138] Pushed 1 inverter(s) to 1 load pin(s).
+Phase 2 Constant propagation | Checksum: 20a7056e8
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.658 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-389] Phase Constant propagation created 42 cells and removed 260 cells
+INFO: [Opt 31-1021] In phase Constant propagation, 27 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 3 Sweep
+Phase 3 Sweep | Checksum: 1e4a11358
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.940 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 162 cells
+INFO: [Opt 31-1021] In phase Sweep, 97 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+
+Phase 4 BUFG optimization
+Phase 4 BUFG optimization | Checksum: 1e4a11358
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
+
+Phase 5 Shift Register Optimization
+INFO: [Opt 31-1064] SRL Remap converted 0 SRLs to 0 registers and converted 0 registers of register chains to 0 SRLs
+Phase 5 Shift Register Optimization | Checksum: 1e4a11358
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
+
+Phase 6 Post Processing Netlist
+Phase 6 Post Processing Netlist | Checksum: 1947f956f
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2000.887 ; gain = 0.000
+INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
+INFO: [Opt 31-1021] In phase Post Processing Netlist, 33 netlist objects are constrained preventing optimization. Please run opt_design with -debug_log to get more detail. 
+Opt_design Change Summary
+=========================
+
+
+-------------------------------------------------------------------------------------------------------------------------
+|  Phase                        |  #Cells created  |  #Cells Removed  |  #Constrained objects preventing optimizations  |
+-------------------------------------------------------------------------------------------------------------------------
+|  Retarget                     |              17  |              98  |                                             27  |
+|  Constant propagation         |              42  |             260  |                                             27  |
+|  Sweep                        |               0  |             162  |                                             97  |
+|  BUFG optimization            |               0  |               0  |                                              0  |
+|  Shift Register Optimization  |               0  |               0  |                                              0  |
+|  Post Processing Netlist      |               0  |               0  |                                             33  |
+-------------------------------------------------------------------------------------------------------------------------
+
+
+
+Starting Connectivity Check Task
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 2000.887 ; gain = 0.000
+Ending Logic Optimization Task | Checksum: 1b9f7c32a
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 2000.887 ; gain = 0.000
+
+Starting Power Optimization Task
+INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+INFO: [Pwropt 34-9] Applying IDT optimizations ...
+INFO: [Pwropt 34-10] Applying ODC optimizations ...
+
+Finished Running Vector-less Activity Propagation
+
+
+Starting PowerOpt Patch Enables Task
+INFO: [Pwropt 34-162] WRITE_MODE attribute of 0 BRAM(s) out of a total of 36 has been updated to save power. Run report_power_opt to get a complete listing of the BRAMs updated.
+INFO: [Pwropt 34-201] Structural ODC has moved 2 WE to EN ports
+Number of BRAM Ports augmented: 6 newly gated: 2 Total Ports: 72
+Ending PowerOpt Patch Enables Task | Checksum: 11818f3bf
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.194 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Ending Power Optimization Task | Checksum: 11818f3bf
+
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:15 . Memory (MB): peak = 2166.672 ; gain = 165.785
+
+Starting Final Cleanup Task
+Ending Final Cleanup Task | Checksum: 11818f3bf
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Starting Netlist Obfuscation Task
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Ending Netlist Obfuscation Task | Checksum: 1b92bce54
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.022 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+51 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+opt_design completed successfully
+opt_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:23 . Memory (MB): peak = 2166.672 ; gain = 1082.398
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.068 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_opt.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_drc -file overlay_wrapper_drc_opted.rpt -pb overlay_wrapper_drc_opted.pb -rpx overlay_wrapper_drc_opted.rpx
+Command: report_drc -file overlay_wrapper_drc_opted.rpt -pb overlay_wrapper_drc_opted.pb -rpx overlay_wrapper_drc_opted.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_drc_opted.rpt.
+report_drc completed successfully
+Command: place_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+Running DRC as a precondition to command place_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+Starting Placer Task
+INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 2 CPUs
+
+Phase 1 Placer Initialization
+
+Phase 1.1 Placer Initialization Netlist Sorting
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 106a51341
+
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 87298a4e
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 1.3 Build Placer Netlist Model
+Phase 1.3 Build Placer Netlist Model | Checksum: b7f3ebed
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 1.4 Constrain Clocks/Macros
+Phase 1.4 Constrain Clocks/Macros | Checksum: b7f3ebed
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:03 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 1 Placer Initialization | Checksum: b7f3ebed
+
+Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 2 Global Placement
+
+Phase 2.1 Floorplanning
+Phase 2.1 Floorplanning | Checksum: 13e184f37
+
+Time (s): cpu = 00:00:06 ; elapsed = 00:00:04 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 2.2 Update Timing before SLR Path Opt
+Phase 2.2 Update Timing before SLR Path Opt | Checksum: c2907e2f
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 2.3 Post-Processing in Floorplanning
+Phase 2.3 Post-Processing in Floorplanning | Checksum: c2907e2f
+
+Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 2.4 Global Placement Core
+
+Phase 2.4.1 UpdateTiming Before Physical Synthesis
+Phase 2.4.1 UpdateTiming Before Physical Synthesis | Checksum: d489e604
+
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:12 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 2.4.2 Physical Synthesis In Placer
+INFO: [Physopt 32-1035] Found 16 LUTNM shape to break, 594 LUT instances to create LUTNM shape
+INFO: [Physopt 32-1044] Break lutnm for timing: one critical 14, two critical 2, total 16, new lutff created 0
+INFO: [Physopt 32-1138] End 1 Pass. Optimized 260 nets or LUTs. Breaked 16 LUTs, combined 244 existing LUTs and moved 0 existing LUT
+INFO: [Physopt 32-65] No nets found for high-fanout optimization.
+INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-456] No candidate cells for DSP register optimization found in the design.
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-1123] No candidate cells found for Shift Register to Pipeline optimization
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-677] No candidate cells for Shift Register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-526] No candidate cells for BRAM register optimization found in the design
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-846] No candidate cells for URAM register optimization found in the design
+INFO: [Physopt 32-775] End 2 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+INFO: [Physopt 32-949] No candidate nets found for dynamic/static region interface net replication
+INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Summary of Physical Synthesis Optimizations
+============================================
+
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  Optimization                                     |  Added Cells  |  Removed Cells  |  Optimized Cells/Nets  |  Dont Touch  |  Iterations  |  Elapsed   |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+|  LUT Combining                                    |           16  |            244  |                   260  |           0  |           1  |  00:00:00  |
+|  Retime                                           |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Very High Fanout                                 |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  DSP Register                                     |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register to Pipeline                       |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Shift Register                                   |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  BRAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  URAM Register                                    |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Dynamic/Static Region Interface Net Replication  |            0  |              0  |                     0  |           0  |           1  |  00:00:00  |
+|  Total                                            |           16  |            244  |                   260  |           0  |           9  |  00:00:00  |
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Phase 2.4.2 Physical Synthesis In Placer | Checksum: 12f69f876
+
+Time (s): cpu = 00:00:19 ; elapsed = 00:00:13 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 2.4 Global Placement Core | Checksum: 10aa7c9ef
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:14 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 2 Global Placement | Checksum: 10aa7c9ef
+
+Time (s): cpu = 00:00:20 ; elapsed = 00:00:14 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3 Detail Placement
+
+Phase 3.1 Commit Multi Column Macros
+Phase 3.1 Commit Multi Column Macros | Checksum: 13b9f947a
+
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:15 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.2 Commit Most Macros & LUTRAMs
+Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 23775acde
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:16 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.3 Area Swap Optimization
+Phase 3.3 Area Swap Optimization | Checksum: 1ea889f13
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:17 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.4 Pipeline Register Optimization
+Phase 3.4 Pipeline Register Optimization | Checksum: 23f0fa749
+
+Time (s): cpu = 00:00:23 ; elapsed = 00:00:17 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.5 Fast Optimization
+Phase 3.5 Fast Optimization | Checksum: 1908769cf
+
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.6 Small Shape Detail Placement
+Phase 3.6 Small Shape Detail Placement | Checksum: 16e42930c
+
+Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.7 Re-assign LUT pins
+Phase 3.7 Re-assign LUT pins | Checksum: 2157a50db
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:22 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.8 Pipeline Register Optimization
+Phase 3.8 Pipeline Register Optimization | Checksum: 23f89c763
+
+Time (s): cpu = 00:00:29 ; elapsed = 00:00:22 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 3.9 Fast Optimization
+Phase 3.9 Fast Optimization | Checksum: 101400f57
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:25 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 3 Detail Placement | Checksum: 101400f57
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:25 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 4 Post Placement Optimization and Clean-Up
+
+Phase 4.1 Post Commit Optimization
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+
+Phase 4.1.1 Post Placement Optimization
+Post Placement Optimization Initialization | Checksum: 18d5899d1
+
+Phase 4.1.1.1 BUFG Insertion
+
+Starting Physical Synthesis Task
+
+Phase 1 Physical Synthesis Initialization
+INFO: [Physopt 32-721] Multithreading enabled for phys_opt_design using a maximum of 2 CPUs
+INFO: [Physopt 32-619] Estimated Timing Summary | WNS=-0.331 | TNS=-3.250 |
+Phase 1 Physical Synthesis Initialization | Checksum: 1d56ae4a6
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.400 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Place 46-56] BUFG insertion identified 0 candidate nets. Inserted BUFG: 0, Replicated BUFG Driver: 0, Skipped due to Placement/Routing Conflicts: 0, Skipped due to Timing Degradation: 0, Skipped due to Illegal Netlist: 0.
+Ending Physical Synthesis Task | Checksum: 154f6cabc
+
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.523 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 4.1.1.1 BUFG Insertion | Checksum: 18d5899d1
+
+Time (s): cpu = 00:00:37 ; elapsed = 00:00:28 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 4.1.1.2 Post Placement Timing Optimization
+INFO: [Place 30-746] Post Placement Timing Summary WNS=0.506. For the most accurate timing information please run report_timing.
+Phase 4.1.1.2 Post Placement Timing Optimization | Checksum: da2c92bd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 4.1 Post Commit Optimization | Checksum: da2c92bd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 4.2 Post Placement Cleanup
+Phase 4.2 Post Placement Cleanup | Checksum: da2c92bd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 4.3 Placer Reporting
+
+Phase 4.3.1 Print Estimated Congestion
+INFO: [Place 30-612] Post-Placement Estimated Congestion 
+ ____________________________________________________
+|           | Global Congestion | Short Congestion  |
+| Direction | Region Size       | Region Size       |
+|___________|___________________|___________________|
+|      North|                1x1|                4x4|
+|___________|___________________|___________________|
+|      South|                1x1|                4x4|
+|___________|___________________|___________________|
+|       East|                1x1|                1x1|
+|___________|___________________|___________________|
+|       West|                1x1|                1x1|
+|___________|___________________|___________________|
+
+Phase 4.3.1 Print Estimated Congestion | Checksum: da2c92bd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 4.3 Placer Reporting | Checksum: da2c92bd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Phase 4.4 Final Placement Cleanup
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 2166.672 ; gain = 0.000
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:32 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Phase 4 Post Placement Optimization and Clean-Up | Checksum: e1040980
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:33 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Ending Placer Task | Checksum: 640e54cd
+
+Time (s): cpu = 00:00:41 ; elapsed = 00:00:33 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-83] Releasing license: Implementation
+91 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+place_design completed successfully
+place_design: Time (s): cpu = 00:00:43 ; elapsed = 00:00:34 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_placed.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_io -file overlay_wrapper_io_placed.rpt
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.050 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [runtcl-4] Executing : report_utilization -file overlay_wrapper_utilization_placed.rpt -pb overlay_wrapper_utilization_placed.pb
+INFO: [runtcl-4] Executing : report_control_sets -verbose -file overlay_wrapper_control_sets_placed.rpt
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 2166.672 ; gain = 0.000
+Command: phys_opt_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+
+Starting Initial Update Timing Task
+
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Vivado_Tcl 4-383] Design worst setup slack (WNS) is greater than or equal to 0.000 ns. Skipping all physical synthesis optimizations.
+INFO: [Vivado_Tcl 4-232] No setup violation found. The netlist was not modified.
+INFO: [Common 17-83] Releasing license: Implementation
+100 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+phys_opt_design completed successfully
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:03 ; elapsed = 00:00:01 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_physopt.dcp' has been generated.
+Command: route_design
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command route_design
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 4-198] DRC finished with 0 Errors
+INFO: [Vivado_Tcl 4-199] Please refer to the DRC report (report_drc) for more information.
+
+
+Starting Routing Task
+INFO: [Route 35-254] Multithreading enabled for route_design using a maximum of 2 CPUs
+
+Phase 1 Build RT Design
+Checksum: PlaceDB: 253b3e9f ConstDB: 0 ShapeSum: 3ed3162e RouteDB: 0
+Post Restoration Checksum: NetGraph: b2223f67 NumContArr: 3ca5f9db Constraints: 0 Timing: 0
+Phase 1 Build RT Design | Checksum: eec83942
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:20 . Memory (MB): peak = 2193.789 ; gain = 27.117
+
+Phase 2 Router Initialization
+
+Phase 2.1 Fix Topology Constraints
+Phase 2.1 Fix Topology Constraints | Checksum: eec83942
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:20 . Memory (MB): peak = 2199.641 ; gain = 32.969
+
+Phase 2.2 Pre Route Cleanup
+Phase 2.2 Pre Route Cleanup | Checksum: eec83942
+
+Time (s): cpu = 00:00:24 ; elapsed = 00:00:20 . Memory (MB): peak = 2199.641 ; gain = 32.969
+ Number of Nodes with overlaps = 0
+
+Phase 2.3 Update Timing
+Phase 2.3 Update Timing | Checksum: 1dda77d46
+
+Time (s): cpu = 00:00:27 ; elapsed = 00:00:23 . Memory (MB): peak = 2230.820 ; gain = 64.148
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.421  | TNS=0.000  | WHS=-0.349 | THS=-126.118|
+
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 0 %
+  Global Horizontal Routing Utilization  = 0 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 14038
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 14038
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 2 Router Initialization | Checksum: 25ec5d239
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:24 . Memory (MB): peak = 2254.461 ; gain = 87.789
+
+Phase 3 Initial Routing
+
+Phase 3.1 Global Routing
+Phase 3.1 Global Routing | Checksum: 25ec5d239
+
+Time (s): cpu = 00:00:30 ; elapsed = 00:00:24 . Memory (MB): peak = 2254.461 ; gain = 87.789
+Phase 3 Initial Routing | Checksum: 213ac0e2c
+
+Time (s): cpu = 00:00:33 ; elapsed = 00:00:26 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 4 Rip-up And Reroute
+
+Phase 4.1 Global Iteration 0
+ Number of Nodes with overlaps = 1818
+ Number of Nodes with overlaps = 395
+ Number of Nodes with overlaps = 91
+ Number of Nodes with overlaps = 46
+ Number of Nodes with overlaps = 14
+ Number of Nodes with overlaps = 9
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 2
+ Number of Nodes with overlaps = 1
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.080  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.1 Global Iteration 0 | Checksum: 189819ee2
+
+Time (s): cpu = 00:00:49 ; elapsed = 00:00:38 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 4.2 Global Iteration 1
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 3
+ Number of Nodes with overlaps = 0
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.077  | TNS=0.000  | WHS=N/A    | THS=N/A    |
+
+Phase 4.2 Global Iteration 1 | Checksum: 1bc014ca9
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:39 . Memory (MB): peak = 2259.262 ; gain = 92.590
+Phase 4 Rip-up And Reroute | Checksum: 1bc014ca9
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:39 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 5 Delay and Skew Optimization
+
+Phase 5.1 Delay CleanUp
+Phase 5.1 Delay CleanUp | Checksum: 1bc014ca9
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:39 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 5.2 Clock Skew Optimization
+Phase 5.2 Clock Skew Optimization | Checksum: 1bc014ca9
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:39 . Memory (MB): peak = 2259.262 ; gain = 92.590
+Phase 5 Delay and Skew Optimization | Checksum: 1bc014ca9
+
+Time (s): cpu = 00:00:51 ; elapsed = 00:00:39 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 6 Post Hold Fix
+
+Phase 6.1 Hold Fix Iter
+
+Phase 6.1.1 Update Timing
+Phase 6.1.1 Update Timing | Checksum: 12d004725
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:40 . Memory (MB): peak = 2259.262 ; gain = 92.590
+INFO: [Route 35-416] Intermediate Timing Summary | WNS=0.108  | TNS=0.000  | WHS=0.021  | THS=0.000  |
+
+Phase 6.1 Hold Fix Iter | Checksum: 1b4c00126
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:40 . Memory (MB): peak = 2259.262 ; gain = 92.590
+Phase 6 Post Hold Fix | Checksum: 1b4c00126
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:40 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 7 Route finalize
+
+Router Utilization Summary
+  Global Vertical Routing Utilization    = 6.04448 %
+  Global Horizontal Routing Utilization  = 7.30612 %
+  Routable Net Status*
+  *Does not include unroutable nets such as driverless and loadless.
+  Run report_route_status for detailed report.
+  Number of Failed Nets               = 0
+    (Failed Nets is the sum of unrouted and partially routed nets)
+  Number of Unrouted Nets             = 0
+  Number of Partially Routed Nets     = 0
+  Number of Node Overlaps             = 0
+
+Phase 7 Route finalize | Checksum: 13f610bcc
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:40 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 8 Verifying routed nets
+
+ Verification completed successfully
+Phase 8 Verifying routed nets | Checksum: 13f610bcc
+
+Time (s): cpu = 00:00:52 ; elapsed = 00:00:40 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 9 Depositing Routes
+Phase 9 Depositing Routes | Checksum: bed7fabf
+
+Time (s): cpu = 00:00:53 ; elapsed = 00:00:41 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Phase 10 Post Router Timing
+INFO: [Route 35-57] Estimated Timing Summary | WNS=0.108  | TNS=0.000  | WHS=0.021  | THS=0.000  |
+
+INFO: [Route 35-327] The final timing numbers are based on the router estimated timing analysis. For a complete and accurate timing signoff, please run report_timing_summary.
+Phase 10 Post Router Timing | Checksum: bed7fabf
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:42 . Memory (MB): peak = 2259.262 ; gain = 92.590
+INFO: [Route 35-16] Router Completed Successfully
+
+Time (s): cpu = 00:00:54 ; elapsed = 00:00:42 . Memory (MB): peak = 2259.262 ; gain = 92.590
+
+Routing Is Done.
+INFO: [Common 17-83] Releasing license: Implementation
+115 Infos, 3 Warnings, 0 Critical Warnings and 0 Errors encountered.
+route_design completed successfully
+route_design: Time (s): cpu = 00:00:56 ; elapsed = 00:00:43 . Memory (MB): peak = 2259.262 ; gain = 92.590
+INFO: [Timing 38-480] Writing timing data to binary archive.
+Writing XDEF routing.
+Writing XDEF routing logical nets.
+Writing XDEF routing special nets.
+Write XDEF Complete: Time (s): cpu = 00:00:04 ; elapsed = 00:00:02 . Memory (MB): peak = 2270.664 ; gain = 11.402
+INFO: [Common 17-1381] The checkpoint 'E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_routed.dcp' has been generated.
+INFO: [runtcl-4] Executing : report_drc -file overlay_wrapper_drc_routed.rpt -pb overlay_wrapper_drc_routed.pb -rpx overlay_wrapper_drc_routed.rpx
+Command: report_drc -file overlay_wrapper_drc_routed.rpt -pb overlay_wrapper_drc_routed.pb -rpx overlay_wrapper_drc_routed.rpx
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_drc_routed.rpt.
+report_drc completed successfully
+INFO: [runtcl-4] Executing : report_methodology -file overlay_wrapper_methodology_drc_routed.rpt -pb overlay_wrapper_methodology_drc_routed.pb -rpx overlay_wrapper_methodology_drc_routed.rpx
+Command: report_methodology -file overlay_wrapper_methodology_drc_routed.rpt -pb overlay_wrapper_methodology_drc_routed.pb -rpx overlay_wrapper_methodology_drc_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/logration.runs/impl_1/overlay_wrapper_methodology_drc_routed.rpt.
+report_methodology completed successfully
+INFO: [runtcl-4] Executing : report_power -file overlay_wrapper_power_routed.rpt -pb overlay_wrapper_power_summary_routed.pb -rpx overlay_wrapper_power_routed.rpx
+Command: report_power -file overlay_wrapper_power_routed.rpt -pb overlay_wrapper_power_summary_routed.pb -rpx overlay_wrapper_power_routed.rpx
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+127 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+INFO: [runtcl-4] Executing : report_route_status -file overlay_wrapper_route_status.rpt -pb overlay_wrapper_route_status.pb
+INFO: [runtcl-4] Executing : report_timing_summary -max_paths 10 -report_unconstrained -file overlay_wrapper_timing_summary_routed.rpt -pb overlay_wrapper_timing_summary_routed.pb -rpx overlay_wrapper_timing_summary_routed.rpx -warn_on_violation 
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [runtcl-4] Executing : report_incremental_reuse -file overlay_wrapper_incremental_reuse_routed.rpt
+INFO: [Vivado_Tcl 4-1062] Incremental flow is disabled. No incremental reuse Info to report.
+INFO: [runtcl-4] Executing : report_clock_utilization -file overlay_wrapper_clock_utilization_routed.rpt
+INFO: [runtcl-4] Executing : report_bus_skew -warn_on_violation -file overlay_wrapper_bus_skew_routed.rpt -pb overlay_wrapper_bus_skew_routed.pb -rpx overlay_wrapper_bus_skew_routed.rpx
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+INFO: [Memdata 28-167] Found XPM memory block overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_XD_FIFO/NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst with a P_MEMORY_PRIMITIVE property set to auto. A value of block is required. You will not be able to use the updatemem program to update the bitstream with new data for the overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_XD_FIFO/NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst block.
+INFO: [Memdata 28-208] The XPM instance: <overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst> is part of IP: <overlay_i/dma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+INFO: [Memdata 28-208] The XPM instance: <overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst> is part of IP: <overlay_i/dma>. This XPM instance will be excluded from the .mmi because updatemem is prohibited from making changes to an XPM that is part of an IP.
+Command: write_bitstream -force overlay_wrapper.bit
+Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
+Running DRC as a precondition to command write_bitstream
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A3' of cell overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A5)+((~A5)*(~A6)*A4)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A4' of cell overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A2)+((~A2)*(~A3)*A6)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC PDCN-1569] LUT equation term check: Used physical LUT pin 'A6' of cell overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1 (pin overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/gpregsm1.user_valid_i_1/I1) is not included in the LUT equation: 'O6=(A2)+((~A2)*(~A5)*A3)'. If this cell is a user instantiated LUT in the design, please remove connectivity to the pin or change the equation and/or INIT string of the LUT to prevent this issue. If the cell is inferred or IP created LUT, please regenerate the IP and/or resynthesize the design to attempt to correct the issue.
+WARNING: [DRC RTSTAT-10] No routable loads: 33 net(s) have no routable loads. The problem bus(es) and/or net(s) are overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.rd/gr1.gr1_int.rfwft/aempty_fwft_i, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.rd_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/rstblk/ngwrdrst.grst.wr_rst_reg[2:0], overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_fb, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_READ.USE_SPLIT_R.read_addr_inst/USE_R_CHANNEL.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_i, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_BURSTS.cmd_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_i, overlay_i/memory/m00_couplers/auto_pc/inst/gen_axi4_axi3.axi3_conv_inst/USE_WRITE.write_addr_inst/USE_B_CHANNEL.cmd_b_queue/inst/fifo_gen_inst/inst_fifo_gen/gconvfifo.rf/grf.rf/gntv_or_sync_fifo.gl0.wr/gwss.wsts/ram_afull_i... and (the first 15 of 21 listed).
+INFO: [DRC REQP-165] writefirst: Synchronous clocking is detected for BRAM (overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_1) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-165] writefirst: Synchronous clocking is detected for BRAM (overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_1) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-181] writefirst: Synchronous clocking is detected for BRAM (overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_MM2S_FULL.I_MM2S_FULL_WRAPPER/GEN_INCLUDE_MM2S_SF.I_RD_SF/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [DRC REQP-181] writefirst: Synchronous clocking is detected for BRAM (overlay_i/dma/U0/I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT/I_DATA_FIFO/BLK_MEM.I_SYNC_FIFOGEN_FIFO/xpm_fifo_instance.xpm_fifo_sync_inst/xpm_fifo_base_inst/gen_sdpram.xpm_memory_base_inst/gen_wr_a.gen_word_narrow.mem_reg_0) in SDP mode with WRITE_FIRST write-mode. This is the preferred mode for best power characteristics, however it may exhibit address collisions if the same address appears on both read and write ports resulting in unknown or corrupted read data. It is suggested to confirm via simulation that an address collision never occurs and if so it is suggested to try and avoid this situation. If address collisions cannot be avoided, the write-mode may be set to READ_FIRST which guarantees that the read data is the prior contents of the memory at the cost of additional power in the design. See the FPGA Memory Resources User Guide for additional information.
+INFO: [Vivado 12-3199] DRC finished with 0 Errors, 4 Warnings, 4 Advisories
+INFO: [Vivado 12-3200] Please refer to the DRC report (report_drc) for more information.
+INFO: [Designutils 20-2272] Running write_bitstream with 2 threads.
+Loading data files...
+Loading site data...
+Loading route data...
+Processing options...
+Creating bitmap...
+Creating bitstream...
+Writing bitstream ./overlay_wrapper.bit...
+INFO: [Vivado 12-1842] Bitgen Completed Successfully.
+INFO: [Project 1-1876] WebTalk data collection is mandatory when using a ULT device. To see the specific WebTalk data collected for your design, open the usage_statistics_webtalk.html or usage_statistics_webtalk.xml file in the implementation directory.
+INFO: [Common 17-83] Releasing license: Implementation
+19 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+write_bitstream completed successfully
+write_bitstream: Time (s): cpu = 00:00:20 ; elapsed = 00:00:17 . Memory (MB): peak = 2779.121 ; gain = 469.637
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 20:26:59 2026...
+[Wed Dec  2 20:27:04 2026] impl_1 finished
+wait_on_runs: Time (s): cpu = 00:00:00 ; elapsed = 00:05:27 . Memory (MB): peak = 854.980 ; gain = 0.000
+# set implementation [get_runs impl_1]
+# if {[get_property PROGRESS $implementation] ne "100%" ||
+#     ![string match "*Complete*" [get_property STATUS $implementation]]} {error "implementation did not complete"}
+# open_run impl_1
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.252 . Memory (MB): peak = 1054.648 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 1329 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-479] Netlist was created with Vivado 2022.2
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Timing 38-478] Restoring timing data from binary archive.
+INFO: [Timing 38-479] Binary timing data restore complete.
+INFO: [Project 1-856] Restoring constraints from binary archive.
+INFO: [Project 1-853] Binary constraint restore complete.
+Reading XDEF placement.
+Reading placer database...
+Reading XDEF routing.
+Read XDEF Files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1818.770 ; gain = 1.977
+Restored from archive | CPU: 1.000000 secs | Memory: 0.000000 MB |
+Finished XDEF File Restore: Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 1818.770 ; gain = 1.977
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1818.770 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+  A total of 104 instances were transformed.
+  RAM32M => RAM32M (RAMD32(x6), RAMS32(x2)): 4 instances
+  RAM32X1D => RAM32X1D (RAMD32(x2)): 1 instance 
+  RAM64M => RAM64M (RAMD64E(x4)): 64 instances
+  RAM64X1D => RAM64X1D (RAMD64E(x2)): 32 instances
+  SRLC32E => SRL16E: 3 instances
+
+open_run: Time (s): cpu = 00:00:12 ; elapsed = 00:00:16 . Memory (MB): peak = 1818.770 ; gain = 963.789
+# report_utilization -hierarchical -file [file join $out utilization.rpt]
+# report_timing_summary -check_timing_verbose -report_unconstrained -file [file join $out timing.rpt]
+INFO: [Timing 38-91] UpdateTimingParams: Speed grade: -1, Delay Type: min_max.
+INFO: [Timing 38-191] Multithreading enabled for timing update using a maximum of 2 CPUs
+# report_drc -file [file join $out drc.rpt]
+Command: report_drc -file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/drc.rpt
+INFO: [IP_Flow 19-1839] IP Catalog is up to date.
+INFO: [DRC 23-27] Running DRC with 2 threads
+INFO: [Vivado_Tcl 2-168] The results of DRC are in file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/drc.rpt.
+report_drc completed successfully
+# report_clock_utilization -file [file join $out clocks.rpt]
+# report_methodology -file [file join $out methodology.rpt]
+Command: report_methodology -file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/methodology.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+INFO: [DRC 23-133] Running Methodology with 2 threads
+INFO: [Vivado_Tcl 2-1520] The results of Report Methodology are in file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/methodology.rpt.
+report_methodology completed successfully
+# report_power -file [file join $out power_estimate.rpt]
+Command: report_power -file E:/Codex/LogRation/build/fpga/p32_g64_k8_100mhz-npcngcdv/power_estimate.rpt
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+Running Vector-less Activity Propagation...
+
+Finished Running Vector-less Activity Propagation
+WARNING: [Power 33-332] Found switching activity that implies high-fanout reset nets being asserted for excessive periods of time which may result in inaccurate power analysis.
+Resolution: To review and fix problems, please run Power Constraints Advisor in the GUI from Tools > Power Constraints Advisor or run report_power with the -advisory option to generate a text report.
+1 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
+report_power completed successfully
+# set setup [get_timing_paths -delay_type max -max_paths 1 -quiet]
+# set hold [get_timing_paths -delay_type min -max_paths 1 -quiet]
+# if {[llength $setup] != 1 || [llength $hold] != 1} {error "timing endpoints were not found"}
+# set timing [open [file join $out timing_summary.tsv] w]
+# puts $timing "setup_wns_ns\t[get_property SLACK $setup]"
+# puts $timing "hold_whs_ns\t[get_property SLACK $hold]"
+# close $timing
+# set bit [file join [get_property DIRECTORY $implementation] overlay_wrapper.bit]
+# set hwh_candidates [glob -nocomplain [file join $out logration.gen sources_1 bd overlay hw_handoff *.hwh]]
+# if {![file exists $bit] || [llength $hwh_candidates] != 1} {error "expected bitstream and a unique matching HWH"}
+# file copy $bit [file join $out logration.bit]
+# file copy [lindex $hwh_candidates 0] [file join $out logration.hwh]
+# if {[get_property SLACK $setup] < 0 || [get_property SLACK $hold] < 0} {error "negative implementation slack"}
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 20:27:30 2026...

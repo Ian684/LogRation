@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-22.04",
+    "--",
+    "python3",
+    "/mnt/e/Codex/LogRation/build/verify_board_stage.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 90.0
+}

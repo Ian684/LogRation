@@ -1,0 +1,40 @@
+Build evidence directory: build\fpga\p32_g64_k8_100mhz-dky5f047
+Vivado v2022.2 (64-bit)
+SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+Tool Version Limit: 2022.10
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source {E:\Codex\LogRation\fpga\pynq-z2\tcl\build_overlay.tcl}
+# if {[llength $argv] != 7} {error "expected source_dir out_dir P G KMAX clock_mhz build_id"}
+# lassign $argv root out p groups kmax clock_mhz build_id
+# set part xc7z020clg400-1
+# set board tul.com.tw:pynq-z2:part0:1.0
+# if {[llength [get_parts -quiet $part]] != 1} {error "part $part not installed"}
+# if {[llength [get_board_parts -quiet $board]] != 1} {error "PYNQ-Z2 board preset not installed"}
+# create_project logration $out -part $part
+# set_property board_part $board [current_project]
+# set source_dir [file join $root rtl]
+# set_property include_dirs $source_dir [get_filesets sources_1]
+# foreach source {
+#     core/state_bank.sv core/event_count_lane.sv core/policy_engine.sv
+#     stream/unpack.sv stream/pack.sv control/registers.sv top/logration_top.sv
+# } {add_files -norecurse [file join $source_dir $source]}
+# add_files -norecurse [file join $source_dir abi_defs.svh]
+# update_compile_order -fileset sources_1
+# create_bd_design overlay
+couldn't read file "D:/Xilinx/Vivado/2022.2/data/rsb/busdef/interrupt_signal/busdef.tcl": no such file or directory
+couldn't read file "gt_utils.tcl": no such file or directory
+Wrote  : <E:\Codex\LogRation\build\fpga\p32_g64_k8_100mhz-dky5f047\logration.srcs\sources_1\bd\overlay\overlay.bd> 
+ERROR: [Common 17-39] 'create_bd_design' failed due to earlier errors.
+
+    while executing
+"create_bd_design overlay"
+    (file "E:\Codex\LogRation\fpga\pynq-z2\tcl\build_overlay.tcl" line 19)
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 20:17:41 2026...

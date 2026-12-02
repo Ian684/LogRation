@@ -11,10 +11,31 @@ import sys
 import tempfile
 
 from evidence import ROOT, digest, write_json
-from run_rtl import SOURCES, xilinx_environment
+from run_rtl import SOURCES
 from collect_vivado_reports import collect
 
 FPGA = ROOT / "fpga" / "pynq-z2"
+WINDOWS_LAUNCH = (
+    "$arguments = @(ConvertFrom-Json $env:LOGRATION_VIVADO_ARGS); "
+    "& $env:LOGRATION_VIVADO_LAUNCHER @arguments; exit $LASTEXITCODE"
+)
+
+
+def launch(executable, args, *, cwd, **options):
+    values = [str(executable), *(str(arg) for arg in args)]
+    if os.name == "nt":
+        # The vendor launcher calls nested batch files that expand their arguments.
+        if any(any(char in value for char in '"%!?^&|<>()\r\n') for value in values):
+            raise ValueError("Vivado batch arguments contain unsupported command characters")
+        shell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+        if not shell.is_file():
+            raise FileNotFoundError("PowerShell is required to invoke the Windows Vivado launcher")
+        options["env"] = dict(os.environ, LOGRATION_VIVADO_LAUNCHER=values[0],
+                              LOGRATION_VIVADO_ARGS=json.dumps(values[1:]))
+        command = [str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-Command", WINDOWS_LAUNCH]
+    else:
+        command = values
+    return subprocess.run(command, cwd=cwd, **options)
 
 
 def main():
@@ -36,40 +57,47 @@ def main():
     executable = shutil.which("vivado")
     if os.name == "nt" and (args.vivado_root or executable):
         vendor = args.vivado_root or Path(executable).parent.parent
-        bin_dir, env = xilinx_environment(vendor)
-        executable = str(bin_dir / "vivado.exe")
-    else:
-        env = os.environ.copy()
-    if not executable:
-        raise FileNotFoundError("Vivado executable unavailable")
-    env["RDI_CWD"] = str(scratch)
-    version = subprocess.run([executable, "-version"], cwd=scratch, env=env, timeout=45, check=True,
-                             capture_output=True, text=True, errors="replace").stdout
+        executable = vendor / "bin" / "vivado.bat"
+    if not executable or not Path(executable).is_file():
+        raise FileNotFoundError("Vivado launcher unavailable")
+    version_result = launch(executable, ["-version"], cwd=scratch, timeout=45,
+                            capture_output=True, text=True, errors="replace")
+    if version_result.returncode:
+        print(version_result.stdout + version_result.stderr, file=sys.stderr, end="")
+        raise ValueError("Vivado launcher did not report its version")
+    version = version_result.stdout
     print(version, flush=True)
     if "v2022.2" not in version:
         raise ValueError("this overlay targets the Vivado 2022.2 board and IP toolchain")
-    command = [executable, "-mode", "batch", "-log", str(scratch / "vivado.log"), "-nojournal", "-source"]
+    command = ["-mode", "batch", "-log", scratch / "vivado.log", "-nojournal", "-source"]
     if args.probe:
-        subprocess.run([*command, ROOT / "scripts" / "probe_part.tcl"], cwd=scratch, env=env,
-                       timeout=args.timeout, check=True)
+        result = launch(executable, [*command, ROOT / "scripts" / "probe_part.tcl"], cwd=scratch,
+                        timeout=args.timeout, stdout=subprocess.PIPE, text=True, errors="replace")
+        print(result.stdout, end="", flush=True)
+        if result.returncode or "LOGRATION_PART=xc7z020clg400-1" not in result.stdout:
+            raise ValueError("Vivado did not confirm the required part")
         return
     profile = profiles[args.profile]
     tcl = FPGA / "tcl" / "build_overlay.tcl"
     source_hash = sha256()
-    for path in sorted([*SOURCES, tcl, ROOT/"rtl/abi_defs.svh", FPGA/"abi.json"]):
+    for path in sorted([*SOURCES, tcl, FPGA/"tcl/logration_module.v", ROOT/"rtl/abi_defs.svh", FPGA/"abi.json"]):
         source_hash.update(str(path.relative_to(ROOT)).encode())
         source_hash.update(path.read_bytes())
     source_hash.update(json.dumps(profile, sort_keys=True).encode())
     build_id = source_hash.hexdigest()[:16]
     dimensions = [str(profile[key]) for key in ("policies", "groups", "kmax", "clock_mhz")]
-    outcome = subprocess.run([*command, tcl, "-tclargs", ROOT, scratch, *dimensions, build_id],
-                             cwd=scratch, env=env, timeout=args.timeout, check=False)
+    outcome = launch(executable, [*command, tcl, "-tclargs", ROOT, scratch, *dimensions, build_id],
+                     cwd=scratch, timeout=args.timeout)
     artifacts = {item.name: {"bytes": item.stat().st_size, "sha256": digest(item)}
                  for item in sorted(scratch.iterdir()) if item.is_file()}
+    code = outcome.returncode
+    if code == 0 and not all(artifacts.get(item, {}).get("bytes") for item in ("logration.bit", "logration.hwh")):
+        print("Vivado did not produce a complete bitstream/HWH pair", file=sys.stderr)
+        code = 1
     write_json(scratch / "build.json", {"profile": profile, "tool_version": version, "build_id": build_id,
-                                       "exit_code": outcome.returncode, "artifacts": artifacts,
+                                       "exit_code": code, "artifacts": artifacts,
                                        "parsed_reports": collect(scratch)})
-    sys.exit(outcome.returncode)
+    sys.exit(code)
 
 
 if __name__ == "__main__":

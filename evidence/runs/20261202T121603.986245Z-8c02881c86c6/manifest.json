@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T121603.986245Z-8c02881c86c6",
+  "phase": "P11",
+  "task": "P11.1-reprobe-with-board-connected",
+  "started_at": "2026-12-02T12:16:03.986245+00:00",
+  "ended_at": "2026-12-02T12:16:05.663860+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "a2da4bf1c01256fa52cd199975e07a2903cf829d",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "a504f43c0368cc7360b35addf41bc9f45522e54619a0adf00ba77122f96f7a66",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

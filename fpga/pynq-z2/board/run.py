@@ -71,7 +71,8 @@ def run(directory, configuration, timeout):
     for item in ("engine", "dma"):
         if ips[item]["phys_addr"] != configuration["addresses"][item]:
             raise ValueError("unexpected hardware handoff address")
-    hardware_width = int(ips["dma"]["parameters"]["c_sg_length_width"])
+    dma_parameters = {key.lower(): value for key, value in ips["dma"]["parameters"].items()}
+    hardware_width = int(dma_parameters["c_sg_length_width"])
     if hardware_width != configuration["dma_length_width"]:
         raise ValueError("unexpected DMA length width")
     overlay.download()

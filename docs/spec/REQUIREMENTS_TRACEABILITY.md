@@ -16,7 +16,7 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G08 | ABI, vectors and partitions | `20261202T080714.291706Z-a5a0c77e917a`; 1,607 records, 32 seeds, 8 negative cases | PASS |
 | G09 | Complete HDL simulation across four profiles | Hosted Verilator passed four profiles and the P32 AXI top testbench. [GitHub Actions job](https://github.com/Ian684/LogRation/actions/runs/46868453100/job/143415970711) | PASS |
 | G10 | 100k RTL events, mutation and bounded proof/cover | Hosted Rust, Python and Verilator matched 100,104 outputs. Four seeded AXI batch sizes and all three mutations passed. Both 64-cycle BMC harnesses and seven covers passed. Raw coverage and ten waveforms verified locally. `20261202T115738.265716Z-565243d7675f` | PASS |
-| G11 | Full overlay, measured timing and capacity | The official Windows launcher passes part discovery. P32 fails at IP Integrator initialization. `20261202T121718.303472Z-6b63c93502c2`, `20261202T121729.336651Z-5d0a2653ac89` | BLOCKED |
+| G11 | Full overlay, measured timing and capacity | P32/G64/K8 routed at 100 MHz and emitted matching bitstream and HWH. Setup +0.108 ns, hold +0.021 ns, zero failing endpoints or DRC critical warnings. `20261202T122048.878688Z-e7537be72046` | PASS |
 | G12 | Authorized physical smoke run | The board responds on SSH and HTTP. The known host is recognized, but the service rejected the configured workstation key. `20261202T121644.326373Z-d17c52af487d` | BLOCKED |
 | G13a | Same-board ≥1M event stress, exact results | Depends on G12 | BLOCKED |
 | G13b | Same-board ARM/FPGA kernel and E2E comparisons | Depends on G12/G13a; no hardware timings | NOT_RUN |

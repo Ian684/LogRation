@@ -1337,6 +1337,153 @@
       "task": "P16.2-packaged-studio-edge",
       "status": "PASS",
       "sha256": "9710803eec098311945e1cdca7b59d07122b78b538d02c0114be5127ad957490"
+    },
+    {
+      "run_id": "20261202T121603.986245Z-8c02881c86c6",
+      "phase": "P11",
+      "task": "P11.1-reprobe-with-board-connected",
+      "status": "FAIL",
+      "sha256": "d577d0cd3bf58de55bdd1985c66d6644608fb1c5662708a6a426c696d44416f5"
+    },
+    {
+      "run_id": "20261202T121644.326373Z-d17c52af487d",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "376151a26148cc150a9032c2e6fce7fc97246bca9a5c93417b6e3acb7ebd131d"
+    },
+    {
+      "run_id": "20261202T121718.303472Z-6b63c93502c2",
+      "phase": "P11",
+      "task": "P11.1-official-vivado-launcher",
+      "status": "PASS",
+      "sha256": "349389fcd6a5dbdab3404ef8d7ba1905cf78496245ca9882d17a0bb3b6d901e6"
+    },
+    {
+      "run_id": "20261202T121729.336651Z-5d0a2653ac89",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "FAIL",
+      "sha256": "3a2ed18453145848f552687e7ed9ac43650c8365a97c7930a13f74873e82ea88"
+    },
+    {
+      "run_id": "20261202T122003.330848Z-fbf39ace8eb5",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "FAIL",
+      "sha256": "40cda3ecf41e9af316842597ed8139f8dfffdf2c98d58f1b82a92232735a7f36"
+    },
+    {
+      "run_id": "20261202T122006.881564Z-aab0e5df6ebc",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "2532c167f87004b2a56ace613d665ec64875b84460a57a74b6182950bd6efc2a"
+    },
+    {
+      "run_id": "20261202T122037.973266Z-dd354846d556",
+      "phase": "P11",
+      "task": "P11.1-windows-vivado-launch",
+      "status": "PASS",
+      "sha256": "b39a555f082589e3f2795dce28118eed0c969f178586ebfcb078d1c5ecbf3230"
+    },
+    {
+      "run_id": "20261202T122048.878688Z-e7537be72046",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "PASS",
+      "sha256": "11d3ae521775af1fe94bb9fe7184d1e21a7d92161a512d319b4fa3eae92c8e2b"
+    },
+    {
+      "run_id": "20261202T122203.920962Z-576f333c9a6a",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "FAIL",
+      "sha256": "9d185ba3b6949fd2243fdf5bc5ee1c618005e212adf9ee0b5e77fe14bd148ec5"
+    },
+    {
+      "run_id": "20261202T122205.400299Z-076e3108e3f7",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "PASS",
+      "sha256": "c6f89ca6168ad931ed91e092a694422310db13ba5f65d77c5e61d6e9374c001b"
+    },
+    {
+      "run_id": "20261202T122237.289287Z-420e6a88a936",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "05919ebca7f6c49ecd570bb6e6d23649c7868d313ee26de7948728ce289346a1"
+    },
+    {
+      "run_id": "20261202T122257.254583Z-a8b174148806",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "1e6fef1a8982ae28ebf3d90b1ba19f0c412543ed223ac60dbb9cca5d04f2f802"
+    },
+    {
+      "run_id": "20261202T122608.006354Z-2341aab4f927",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "77d51412301471b9057f2726527a7785ae53219b4bb1a09e879a76cfa1610ea2"
+    },
+    {
+      "run_id": "20261202T122622.411430Z-fc7f79bf68c7",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "db314bcf6955f5463e899ac6c903c4ca0bb1430189cf7d5104c8670fcd39ddc2"
+    },
+    {
+      "run_id": "20261202T122729.821478Z-3ef2933cddc2",
+      "phase": "P12",
+      "task": "P12.3-local-linux-stage-fixture",
+      "status": "PASS",
+      "sha256": "daa60edbf3656b5ec6e2a664f65cf3bcc2b539a3eae0cb5421f8aebd87835e70"
+    },
+    {
+      "run_id": "20261202T122730.582046Z-b8bbf2ab3389",
+      "phase": "P11",
+      "task": "P11.3",
+      "status": "PASS",
+      "sha256": "428b92ab4cb96d4ff2a940c8f5793c21c9945b4e37e0bee5635bcc3d0ef76a4a"
+    },
+    {
+      "run_id": "20261202T122841.966059Z-e5d7d1d39c91",
+      "phase": "P12",
+      "task": "P12.3-stage-real-overlay-and-smoke",
+      "status": "PASS",
+      "sha256": "573f6906781892c3f7c289572c4dd3b169158c15e6f73c8a1dd2c20602be1331"
+    },
+    {
+      "run_id": "20261202T122905.323997Z-115b3037bef0",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "1667fea8184096ba126514fb5f6c754163074068f0830e45b7a9cce93ad69122"
+    },
+    {
+      "run_id": "20261202T123108.438922Z-9078e8c65d53",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "d981029458addcddd5d2e5ae93cc954dd0c97f6ed1239ba59f4564c9423fa891"
+    },
+    {
+      "run_id": "20261202T123112.652249Z-65ba8a466144",
+      "phase": "P12",
+      "task": "P12.3-verify-timing-and-stage-board-bundle",
+      "status": "PASS",
+      "sha256": "b509b802c52f5d692d57f223b93dd17e4b58e750276f8208996037d30846d238"
+    },
+    {
+      "run_id": "20261202T123216.062508Z-50544181b957",
+      "phase": "P12",
+      "task": "P12.3",
+      "status": "FAIL",
+      "sha256": "10420bbe1c898f81b590d903f60e0aaf49d3813060a0ed0b6dc98d526fabf2e8"
     }
   ]
 }

@@ -1,0 +1,88 @@
+Build evidence directory: build\fpga\p8_g64_k8_100mhz-9f2pnaml
+Vivado v2022.2 (64-bit)
+SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+Tool Version Limit: 2022.10
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+
+****** Vivado v2022.2 (64-bit)
+  **** SW Build 3671981 on Fri Oct 14 05:00:03 MDT 2022
+  **** IP Build 3669848 on Fri Oct 14 08:30:02 MDT 2022
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+
+source {E:\Codex\LogRation\fpga\pynq-z2\tcl\build_overlay.tcl}
+# if {[llength $argv] != 7} {error "expected source_dir out_dir P G KMAX clock_mhz build_id"}
+# lassign $argv root out p groups kmax clock_mhz build_id
+# set part xc7z020clg400-1
+# set board tul.com.tw:pynq-z2:part0:1.0
+# if {[llength [get_parts -quiet $part]] != 1} {error "part $part not installed"}
+# if {[llength [get_board_parts -quiet $board]] != 1} {error "PYNQ-Z2 board preset not installed"}
+# create_project logration $out -part $part
+# set_property board_part $board [current_project]
+# set source_dir [file join $root rtl]
+# set_property include_dirs $source_dir [get_filesets sources_1]
+# foreach source {
+#     core/state_bank.sv core/event_count_lane.sv core/policy_engine.sv
+#     stream/unpack.sv stream/pack.sv control/registers.sv top/logration_top.sv
+# } {add_files -norecurse [file join $source_dir $source]}
+# add_files -norecurse [file join $source_dir abi_defs.svh]
+# add_files -norecurse [file join $root fpga pynq-z2 tcl logration_module.v]
+# update_compile_order -fileset sources_1
+# create_bd_design overlay
+Wrote  : <E:\Codex\LogRation\build\fpga\p8_g64_k8_100mhz-9f2pnaml\logration.srcs\sources_1\bd\overlay\overlay.bd> 
+# set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps]
+# apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {
+#     apply_board_preset 1 make_external {FIXED_IO, DDR} Master Disable Slave Disable
+# } $ps
+# set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_USE_S_AXI_HP0 1 \
+#     CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $clock_mhz] $ps
+CRITICAL WARNING: [PSU-1]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_0 has negative value -0.051 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-2]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_1 has negative value -0.006 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-3]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_2 has negative value -0.009 . PS DDR interfaces might fail when entering negative DQS skew values. 
+CRITICAL WARNING: [PSU-4]  Parameter : PCW_UIPARAM_DDR_DQS_TO_CLK_DELAY_3 has negative value -0.033 . PS DDR interfaces might fail when entering negative DQS skew values. 
+# set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma dma]
+# set_property -dict {CONFIG.c_include_sg 0 CONFIG.c_sg_length_width 23
+#     CONFIG.c_m_axis_mm2s_tdata_width 64 CONFIG.c_s_axis_s2mm_tdata_width 64
+#     CONFIG.c_m_axi_mm2s_data_width 64 CONFIG.c_m_axi_s2mm_data_width 64} $dma
+INFO: [IP_Flow 19-5107] Inferred bus interface 'm_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axis' of definition 'xilinx.com:interface:axis:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 's_axi' of definition 'xilinx.com:interface:aximm:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aresetn' of definition 'xilinx.com:signal:reset:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-5107] Inferred bus interface 'aclk' of definition 'xilinx.com:signal:clock:1.0' (from Xilinx Repository).
+INFO: [IP_Flow 19-4728] Bus Interface 'aresetn': Added interface parameter 'POLARITY' with value 'ACTIVE_LOW'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_BUSIF' with value 'm_axis'.
+INFO: [IP_Flow 19-4728] Bus Interface 'aclk': Added interface parameter 'ASSOCIATED_RESET' with value 'aresetn'.
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+# set engine [create_bd_cell -type module -reference logration_module engine]
+# set_property -dict [list CONFIG.P $p CONFIG.G $groups CONFIG.KMAX $kmax \
+#     CONFIG.BUILD_ID 0x$build_id] $engine
+couldn't read file "d:/Xilinx/Vivado/2022.2/data/ip/xilinx/ifx_util_v1_1//bd/ifx_common_debug_util.tcl": no such file or directory
+
+    while executing
+"source [::bd::get_vlnv_dir xilinx.com:ip:ifx_util:1.1]/bd/ifx_common_debug_util.tcl"
+    (file "d:/Xilinx/Vivado/2022.2/data/ip/xilinx/axi_crossbar_v2_1/bd/bd.tcl" line 50)
+ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors.
+ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors.
+
+    while executing
+"create_bd_cell -vlnv xilinx.com:ip:axi_crossbar:2.1 -type ip -name xbar"
+    invoked from within
+"if {[llength $crossbar] == 0} {
+      set crossbar [create_bd_cell -vlnv xilinx.com:ip:axi_crossbar:2.1 -type ip -name xbar]
+      for {set i 0} {$i <..."
+    invoked from within
+"if {$num_mi > 1 || $num_si > 1} {
+#    set crossbar [create_bd_cell -vlnv xilinx.com:ip:axi_crossbar:2.1 -type ip -name xbar]
+
+    if {[llength $cross..."
+    (procedure "::xilinx.com_ip_axi_interconnect_2.1::update_contents" line 105)
+    invoked from within
+"::xilinx.com_ip_axi_interconnect_2.1::update_contents /control {}"
+    invoked from within
+"create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect control"
+    invoked from within
+"set ctl [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect control]"
+    (file "E:\Codex\LogRation\fpga\pynq-z2\tcl\build_overlay.tcl" line 34)
+INFO: [Common 17-206] Exiting Vivado at Wed Dec  2 20:22:21 2026...

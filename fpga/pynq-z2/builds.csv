@@ -1,6 +1,10 @@
-profile,requested_clock_mhz,status,bitstream_sha256,setup_wns_ns,hold_whs_ns,reason,evidence_id
-p8_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
-p16_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
-p32_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
-p32_g64_k8_75mhz,75,NOT_RUN,,,,Alternate frequency is contingent on a result at 100 MHz,
-p32_g64_k8_50mhz,50,NOT_RUN,,,,Alternate frequency is contingent on a result at 100 MHz,
+profile,requested_clock_mhz,status,bitstream_sha256,setup_wns_ns,hold_whs_ns,reason,evidence_id,build_directory,luts,ffs,bram36_equivalent,dsp
+p8_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization failed before part enumeration,20261202T112718.594369Z-765f75e9193f,,,,,
+p16_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization failed before part enumeration,20261202T112720.416256Z-a3c1c96f38bd,,,,,
+p32_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization failed before part enumeration,20261202T112722.118615Z-73ac2bdd5389,,,,,
+p8_g64_k8_100mhz,100,FAIL,,,,Vivado could not load a crossbar Tcl dependency,20261202T122203.920962Z-576f333c9a6a,build/fpga/p8_g64_k8_100mhz-9f2pnaml,,,,
+p8_g64_k8_100mhz,100,PASS,71257aa6383cef8ef6497be70a038762714dea01d7013a169636b33963b7316f,0.414,0.010,Full Vivado overlay on retry,20261202T122730.582046Z-b8bbf2ab3389,build/fpga/p8_g64_k8_100mhz-qsk_l1yr,4555,4847,11,0
+p16_g64_k8_100mhz,100,PASS,2defe1eda9a0ecc4238ff4da27c3ee06753b1b4268b4742455521080422259a2,0.270,0.035,Full Vivado overlay,20261202T122205.400299Z-076e3108e3f7,build/fpga/p16_g64_k8_100mhz-r71iunkp,5936,4965,19,0
+p32_g64_k8_100mhz,100,PASS,eb4a5fb145a822fcef357ed86a6cd895cfa608bd1dae8f34476e3ff57a815dd5,0.108,0.021,Full Vivado overlay,20261202T122048.878688Z-e7537be72046,build/fpga/p32_g64_k8_100mhz-npcngcdv,8645,5266,35,0
+p32_g64_k8_75mhz,75,NOT_RUN,,,,P32 met timing at 100 MHz,,,,,,
+p32_g64_k8_50mhz,50,NOT_RUN,,,,P32 met timing at 100 MHz,,,,,,

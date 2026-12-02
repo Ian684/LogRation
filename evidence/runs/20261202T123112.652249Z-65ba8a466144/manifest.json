@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T123112.652249Z-65ba8a466144",
+  "phase": "P12",
+  "task": "P12.3-verify-timing-and-stage-board-bundle",
+  "started_at": "2026-12-02T12:31:12.652249+00:00",
+  "ended_at": "2026-12-02T12:31:15.469919+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "33ba5c562a466d74d8442ec2852ce7c4415a97e6",
+  "dirty_diff_sha256": "de85532bd48974396f62d7c8ed4b8700161fc708065475050ccc969ace22e0f6",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "a33c829f0effe223a14c6754cba6619acc2820cf85975c913e0cd7bf9eb4079d",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

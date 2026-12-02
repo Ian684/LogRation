@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import sys,json; from pathlib import Path; from zipfile import ZipFile,ZIP_DEFLATED; sys.path.insert(0,'scripts'); from board_transfer import prepare; from evidence import digest; work,job,items=prepare(Path('build/fpga/p32_g64_k8_100mhz-npcngcdv')); target=Path('build/deliverables') / ('LogRation-P32-board-smoke-'+job['build_id']+'.zip'); archive=ZipFile(target,'x',compression=ZIP_DEFLATED); [archive.write(path,name) for name,path in items.items()]; archive.close(); archive=ZipFile(target); assert archive.testzip() is None; assert set(archive.namelist())==set(items); assert all(archive.read(name)==path.read_bytes() for name,path in items.items()); archive.close(); print(json.dumps({'bundle':str(target),'sha256':digest(target),'events':job['events'],'files':len(items),'hardware_run':False}))"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

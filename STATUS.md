@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T12:21:00Z.
+- Last update (UTC): 2026-12-02T12:33:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -67,3 +67,5 @@
 - The owner selected MIT for original code. The MIT LICENSE and separate third-party terms complete G15. CPU software reached SOFTWARE_READY.
 - The connected PYNQ-Z2 responds on local SSH and Jupyter. Existing host trust succeeded, but the configured login rejects the workstation key. The read-only doctor is blocked until an authorized key is available (20261202T121644.326373Z-d17c52af487d).
 - Native Windows Vivado's direct executable reproduced the Tcl-core load failure (20261202T121603.986245Z-8c02881c86c6); the official launcher invoked from built-in PowerShell found xc7z020clg400-1 (20261202T122037.973266Z-dd354846d556). Initial direct batch invocation had IP Integrator resource lookup failures even though the files exist. The PowerShell invocation progressed and exposed that Vivado 2022.2 requires a Verilog boundary for module references. With that boundary, real block design validation and target generation reached implementation preparation for P32. A routed timing report and overlay are still pending.
+- G11 passed. P8, P16 and P32 all passed routed timing at 100 MHz. The P32/G64/K8 build reported WNS +0.108 ns, WHS +0.021 ns, zero failing endpoints, zero DRC critical warnings and matching bit/HWH files. The first P8 attempt failed due to a vendor Tcl lookup. See `fpga/pynq-z2/builds.csv`, `docs/results/fpga.md` and P32 run `20261202T122048.878688Z-e7537be72046`.
+- The user authorized reprogramming. Host staging verified the real P32 handoff and 1,096 expected masks, and Linux staging passed with an isolated synthetic driver. The physical SSH login still returns `Permission denied` even after the user showed matching key fingerprint and file ownership. No overlay has been loaded. Resume with `python scripts/run.py board-test --profile local --doctor-only` after resolving the device's SSH authentication (20261202T122905.323997Z-115b3037bef0).

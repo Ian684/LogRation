@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import sys,json; from pathlib import Path; sys.path.insert(0,'scripts'); from board_transfer import prepare; location,config,files=prepare(Path('build/fpga/p32_g64_k8_100mhz-npcngcdv')); print(json.dumps({'directory':location.name,'build_id':config['build_id'],'events':config['events'],'addresses':config['addresses'],'files':sorted(files),'hardware_run':False}))"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}
