@@ -2,9 +2,9 @@
 
 | Task | Dependencies | Status | Artifact | Evidence | Next action |
 |---|---|---|---|---|---|
-| P00.1 | — | PASS | Repository 安全初始化 | — | See EXECUTION_PLAN.md |
-| P00.2 | —, P00.1 | TODO | Doctor 與版本盤點 | — | See EXECUTION_PLAN.md |
-| P00.3 | —, P00.2 | TODO | Runner 與 evidence 基礎 | — | See EXECUTION_PLAN.md |
+| P00.1 | — | PASS | Local worktree, state, ledger and config template | Git `409b521` | `git worktree list` |
+| P00.2 | P00.1 | PASS | Environment doctor and part probe | `20261202T074156.210972Z-01f11e627f2e` | `python scripts/doctor.py --json` |
+| P00.3 | P00.2 | PASS | Command runner, evidence verifier and regression tests | `20261202T074158.193167Z-393e3c3cdb3c` | `python scripts/run.py phase P00` |
 | P01.1 | P00 | TODO | 需求/競品實證 | — | See EXECUTION_PLAN.md |
 | P01.2 | P00, P01.1 | TODO | 規格與研究假設 | — | See EXECUTION_PLAN.md |
 | P02.1 | P00/P01 | TODO | Rust workspace 與 schemas | — | See EXECUTION_PLAN.md |

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "run_id": "20261202T074156.210972Z-01f11e627f2e",
+      "phase": "P00",
+      "task": "P00.2",
+      "status": "PASS",
+      "sha256": "161a023d2f3b632fc546fbf8e914396dca3ffcd003a90260329d0e88cb51140a"
+    },
+    {
+      "run_id": "20261202T074158.193167Z-393e3c3cdb3c",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "624f71a03122f74ccaea5ed15b40869853fbee90efe21c16ee2af79525c24b13"
+    },
+    {
+      "run_id": "20261202T074242.099327Z-8f2d65db8ae0",
+      "phase": "P00",
+      "task": "P00.2",
+      "status": "FAIL",
+      "sha256": "d716c450e55fbc53e816e1115ede94a25bcc3a2f1c15d97857eff984a883f103"
+    },
+    {
+      "run_id": "20261202T074242.722212Z-94522adc4427",
+      "phase": "P00",
+      "task": "P00.2",
+      "status": "FAIL",
+      "sha256": "edeca49a1e391722294b2c18370d08d7a7fd3c3d276e033f4cbedb3134dc0f87"
+    }
+  ]
+}

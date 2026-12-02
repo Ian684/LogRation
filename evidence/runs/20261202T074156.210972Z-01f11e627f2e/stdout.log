@@ -1,0 +1,178 @@
+{
+  "os": "Windows",
+  "arch": "AMD64",
+  "cpu_cores": 16,
+  "memory_bytes": 33397133312,
+  "disk_free_bytes": 1072730603520,
+  "tools": {
+    "git": {
+      "available": true,
+      "path": "C:\\Program Files\\Git\\cmd\\git.EXE",
+      "version": "git version 2.56.1.windows.1",
+      "status": "PASS",
+      "required_for": "P00",
+      "reason": null
+    },
+    "python": {
+      "available": true,
+      "path": "<home>\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+      "version": "Python 3.12.10",
+      "status": "PASS",
+      "required_for": "P00\u2013P16",
+      "reason": null
+    },
+    "rustup": {
+      "available": true,
+      "path": "<home>\\.cargo\\bin\\rustup.EXE",
+      "version": "rustup 1.29.3 (edbc831ce 2026-11-02)",
+      "status": "PASS",
+      "required_for": "P02",
+      "reason": null
+    },
+    "rustc": {
+      "available": true,
+      "path": "<home>\\.cargo\\bin\\rustc.EXE",
+      "version": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+      "status": "PASS",
+      "required_for": "P02\u2013P08/P14",
+      "reason": null
+    },
+    "cargo": {
+      "available": true,
+      "path": "<home>\\.cargo\\bin\\cargo.EXE",
+      "version": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+      "status": "PASS",
+      "required_for": "P02\u2013P08/P14",
+      "reason": null
+    },
+    "node": {
+      "available": true,
+      "path": "C:\\Program Files\\nodejs\\node.EXE",
+      "version": "v26.13.1",
+      "status": "PASS",
+      "required_for": "P14",
+      "reason": null
+    },
+    "npm": {
+      "available": true,
+      "path": "C:\\Program Files\\nodejs\\npm.CMD",
+      "version": "11.20.0",
+      "status": "PASS",
+      "required_for": "P14",
+      "reason": null
+    },
+    "vivado": {
+      "available": true,
+      "path": "D:\\Xilinx\\Vivado\\2022.2\\bin\\vivado.BAT",
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "P11",
+      "reason": "Access is denied.\r\n'\"<repo>\\build\\doctor-dbglkrz7/setupEnv.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'\"/setupEnv.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'\"/loader.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file."
+    },
+    "vitis_hls": {
+      "available": true,
+      "path": "D:\\Xilinx\\Vitis_HLS\\2022.2\\bin\\vitis_hls.BAT",
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "optional tooling",
+      "reason": "The system cannot execute the specified program."
+    },
+    "verilator": {
+      "available": false,
+      "path": null,
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "P09/P10",
+      "reason": "Executable not found or path rejected"
+    },
+    "yosys": {
+      "available": false,
+      "path": null,
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "P10",
+      "reason": "Executable not found or path rejected"
+    },
+    "sby": {
+      "available": false,
+      "path": null,
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "P10",
+      "reason": "Executable not found or path rejected"
+    },
+    "z3": {
+      "available": false,
+      "path": null,
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "P10",
+      "reason": "Executable not found or path rejected"
+    },
+    "ssh": {
+      "available": true,
+      "path": "C:\\WINDOWS\\System32\\OpenSSH\\ssh.EXE",
+      "version": "OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2",
+      "status": "PASS",
+      "required_for": "P12/P13",
+      "reason": null
+    },
+    "scp": {
+      "available": true,
+      "path": "C:\\WINDOWS\\System32\\OpenSSH\\scp.EXE",
+      "version": null,
+      "status": "PASS",
+      "required_for": "P12/P13",
+      "reason": null
+    },
+    "wsl": {
+      "available": true,
+      "path": "C:\\WINDOWS\\system32\\wsl.EXE",
+      "version": null,
+      "status": "BLOCKED",
+      "required_for": "optional Linux runtime",
+      "reason": "\u5b58\u53d6\u88ab\u62d2\u3002 \r\n\u932f\u8aa4\u78bc: Wsl/E_ACCESSDENIED"
+    }
+  },
+  "checks": {
+    "python_compile": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": ""
+    },
+    "node": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": ""
+    },
+    "rustc": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "warn: could not canonicalize path <repo>\\build\\doctor-dbglkrz7\nwarn: could not canonicalize path <repo>\\build\nwarn: could not canonicalize path <repo>\nwarn: could not canonicalize path E:\\Codex\nwarn: could not canonicalize path E:\\"
+    },
+    "vivado": {
+      "status": "BLOCKED",
+      "exit_code": 1,
+      "output": "Access is denied.\r\n'\"<repo>\\build\\doctor-dbglkrz7/setupEnv.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'\"/setupEnv.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n'\"/loader.bat\"' is not recognized as an internal or external command,\r\noperable program or batch file."
+    },
+    "rust_smoke": {
+      "status": "PASS",
+      "exit_code": 0,
+      "output": "42"
+    }
+  },
+  "network": {
+    "https://index.crates.io/config.json": {
+      "status": "BLOCKED",
+      "reason": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    "https://registry.npmjs.org/-/ping": {
+      "status": "BLOCKED",
+      "reason": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    }
+  },
+  "board": {
+    "status": "NOT_RUN",
+    "reason": "Board connection and overlay ownership require a separate authorized profile"
+  }
+}
