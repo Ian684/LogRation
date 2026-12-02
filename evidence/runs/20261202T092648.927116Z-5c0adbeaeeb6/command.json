@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "from pathlib import Path; import shlex; text=Path(\".github/workflows/verify.yml\").read_text(); line=next(x.strip() for x in text.splitlines() if x.strip().startswith(\"curl --fail\")); args=shlex.split(line); assert len(args)==8 and args[-1].startswith(\"https://github.com/YosysHQ/oss-cad-suite-build/releases/download/\"); assert \"python3 scripts/run_rtl.py --mutations\" in text; script=text.split(\"run: |\",1)[1].split(\"      - run:\",1)[0]; import textwrap; Path(\"build/formal-install-check.sh\").write_text(textwrap.dedent(script)); print(\"Formal download has exactly one URL and one output path. RTL mutation job registered.\")"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

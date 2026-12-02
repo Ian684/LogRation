@@ -41,6 +41,7 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y verilator
       - run: python3 scripts/run_rtl.py --syntax-only
       - run: python3 scripts/run_rtl.py
+      - run: python3 scripts/run_rtl.py --mutations
   formal:
     runs-on: ubuntu-24.04
     steps:
@@ -55,7 +56,7 @@ jobs:
           url=https://api.github.com/repos/YosysHQ/oss-cad-suite-build/releases/tags/2026-11-15
           manifest=$(curl --fail --silent --show-error "$url")
           digest=$(jq -er --arg name "$name" '.assets[] | select(.name == $name) | .digest | select(startswith("sha256:")) | split(":")[1]' <<<"$manifest")
-          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/$name" +            "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-15/$name"
+          curl --fail --silent --show-error --location -o "$RUNNER_TEMP/$name" "https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-11-15/$name"
           printf '%s  %s\n' "$digest" "$RUNNER_TEMP/$name" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/$name" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"

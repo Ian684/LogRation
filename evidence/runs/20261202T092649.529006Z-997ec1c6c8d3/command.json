@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "C:\\Program Files\\Git\\bin\\bash.exe",
+    "-n",
+    "build/formal-install-check.sh"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

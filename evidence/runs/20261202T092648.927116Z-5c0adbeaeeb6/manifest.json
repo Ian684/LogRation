@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T092648.927116Z-5c0adbeaeeb6",
+  "phase": "P15",
+  "task": "P15.1-formal-download-arguments",
+  "started_at": "2026-12-02T09:26:48.927116+00:00",
+  "ended_at": "2026-12-02T09:26:49.399581+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "8e14c2509d69353afa52e646d14a63f4cd325cf1",
+  "dirty_diff_sha256": "6211890e469b352c5b3b51379be3742499f52991e973b86b0931c2aa16122ceb",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": ".github/workflows/verify.yml",
+      "sha256": "9755a2240c4a4ec7d2bb954602b60f9608fc7d17a966061f8e107f87bde69507",
+      "bytes": 2695
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "eabd23b528ef1ffd60d197095bc87b2b03fcff7e116aea806f9c1e1eab3c2905",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

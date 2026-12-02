@@ -616,6 +616,27 @@
       "task": "P16.2-studio-budget-preview",
       "status": "PASS",
       "sha256": "0119702907bee3c15d946dd50ee0a78f3528b9080dec30906504e622c625f8b0"
+    },
+    {
+      "run_id": "20261202T092648.927116Z-5c0adbeaeeb6",
+      "phase": "P15",
+      "task": "P15.1-formal-download-arguments",
+      "status": "PASS",
+      "sha256": "77624bfc1dbaba58ebcec64b32bea487347e5d8ff1ee20a75d9d49c25cf5fa07"
+    },
+    {
+      "run_id": "20261202T092649.529006Z-997ec1c6c8d3",
+      "phase": "P15",
+      "task": "P15.1-formal-shell-syntax",
+      "status": "FAIL",
+      "sha256": "d84f6a542d2f32776fe8e7cd84656135a7e9790afa6be5905686a6572b5ce775"
+    },
+    {
+      "run_id": "20261202T092649.914551Z-555c4c9354a9",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "a0570f183bf2dfef59d5a1ecb2b8cfefda160cc5df9e5486e31215bd326ac0f1"
     }
   ]
 }
