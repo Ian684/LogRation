@@ -49,6 +49,7 @@ struct App {
 struct Request {
     dataset: String,
     rules: String,
+    rule_ids: Option<Vec<String>>,
     #[serde(default)]
     policies: Option<Value>,
     #[serde(default)]
@@ -299,6 +300,28 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
         ));
     }
     let dataset = dataset.ok_or_else(absent)?;
+    let demo_rules_path = app.root.join(DEMO_RULES);
+    let selected_rules = if let Some(ids) = &request.rule_ids {
+        let Json(catalog) = read(&demo_rules_path)?;
+        let catalog = catalog.as_array().ok_or_else(internal)?;
+        let selected: Vec<_> = catalog
+            .iter()
+            .filter(|rule| {
+                rule["rule_id"]
+                    .as_str()
+                    .is_some_and(|id| ids.iter().any(|value| value == id))
+            })
+            .collect();
+        if selected.is_empty() || selected.len() != ids.len() {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "select distinct configured rule IDs",
+            ));
+        }
+        Some(json!(selected))
+    } else {
+        None
+    };
     if request
         .backend
         .as_ref()
@@ -328,6 +351,13 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
     let input = private.join("input.json");
     write(&input, &payload)?;
     write(&private.join("dataset.json"), &json!(request.dataset))?;
+    let rules_path = if let Some(selected) = selected_rules {
+        let path = private.join("rules.json");
+        write(&path, &selected)?;
+        path
+    } else {
+        demo_rules_path
+    };
     let run = private.join(&id);
     let executable = app.executable.clone();
     let (cancel, mut canceled) = watch::channel(false);
@@ -351,7 +381,8 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
             .arg(command)
             .arg("--dataset")
             .arg(dataset)
-            .args(["--rules", DEMO_RULES]);
+            .arg("--rules")
+            .arg(rules_path);
         if command == "replay" {
             child.args(["--backend", request.backend.as_deref().unwrap_or("cpu")]);
         }
@@ -504,6 +535,12 @@ async fn create_witness(
         }
     };
     let policies = read(&app.state.join(&id).join("input.json"))?;
+    let saved_rules = app.state.join(&id).join("rules.json");
+    let rules_path = match fs::symlink_metadata(&saved_rules) {
+        Ok(metadata) if metadata.is_file() => saved_rules,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => app.root.join(DEMO_RULES),
+        _ => return Err(absent()),
+    };
     let candidate = policies
         .0
         .as_array()
@@ -535,7 +572,9 @@ async fn create_witness(
         .current_dir(&app.root)
         .args(["explain", "--dataset"])
         .arg(dataset)
-        .args(["--rules", DEMO_RULES, "--policy"])
+        .arg("--rules")
+        .arg(rules_path)
+        .arg("--policy")
         .arg(chosen)
         .args(["--rule", &request.key.rule_id, "--alert-key", &key, "--out"])
         .arg(&output)

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T112130.855097Z-8e6a0b23ea03",
+  "phase": "P14",
+  "task": "P14.4-browser-rule-selection",
+  "started_at": "2026-12-02T11:21:30.855097+00:00",
+  "ended_at": "2026-12-02T11:21:33.631949+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "142fc53379cc8d68d8e38644bc0bbe780cb9b726",
+  "dirty_diff_sha256": "b00c32de04d8a33a1da466f4205929083bb1408f5b00914a62c1c4057953b95f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "fe54f6b538afb99a09c8d65931ff213323bbe113ae708cf09ff079719b686f7b",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

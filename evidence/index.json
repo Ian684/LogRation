@@ -910,6 +910,34 @@
       "task": "P10.2-formal-harness-syntax",
       "status": "PASS",
       "sha256": "74d29983e034c1346fab23110ab05b18e90984269c1c28909895fce101cafe80"
+    },
+    {
+      "run_id": "20261202T111949.454587Z-3658ce3bc3d6",
+      "phase": "P14",
+      "task": "P14.3-rule-selection-build",
+      "status": "PASS",
+      "sha256": "453dff869a829eef7096a7cf591fbb27a681203216f4895aae309637cd4aebde"
+    },
+    {
+      "run_id": "20261202T111949.703669Z-9955ab1be2dc",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "f122c5c424fd6f77c71279550b0f112de61aa9ccf9f68ec25053d9c4d34c2269"
+    },
+    {
+      "run_id": "20261202T112057.845382Z-42308f573812",
+      "phase": "P06",
+      "task": "P06.1-loghub-openssh-archive",
+      "status": "PASS",
+      "sha256": "a95555b187c2c1aaf889a6ba75ee026c6f6eb5ba8dc33815040746f3fff5519f"
+    },
+    {
+      "run_id": "20261202T112130.855097Z-8e6a0b23ea03",
+      "phase": "P14",
+      "task": "P14.4-browser-rule-selection",
+      "status": "PASS",
+      "sha256": "e84eadfefbb7a29c3d4ed998249ee77c788fb00a926ece1d159c68962b96b492"
     }
   ]
 }

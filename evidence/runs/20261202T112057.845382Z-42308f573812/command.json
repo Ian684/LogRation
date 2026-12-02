@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "curl.exe",
+    "--fail",
+    "--show-error",
+    "--silent",
+    "--max-time",
+    "65",
+    "--max-filesize",
+    "8388608",
+    "--output",
+    "datasets/cache/loghub-ssh-v8.tar.gz",
+    "https://zenodo.org/records/8196385/files/SSH.tar.gz"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 80.0
+}

@@ -46,6 +46,12 @@ def main():
             dataset_id = page.get_by_label("Dataset", exact=True).input_value()
             assert dataset_id.startswith("local-")
             checks.append("local fixture import and provenance")
+            page.get_by_role("checkbox", name="two_failed_logons", exact=True).uncheck()
+            invalid = page.request.post(endpoint + "/api/replays", data={
+                "dataset": dataset_id, "rules": "demo", "rule_ids": ["unconfigured"], "policies": [],
+            })
+            assert invalid.status == 400
+            checks.append("unconfigured rule is explicitly rejected")
 
             page.get_by_role("button", name="Replay", exact=True).click()
             page.get_by_label("Drop failed Windows logons").check()
@@ -55,6 +61,9 @@ def main():
             run_id = page.locator(".notice code").inner_text()
             impact = page.request.get(endpoint + f"/api/runs/{run_id}/export").json()
             row = impact["impacts"]["policies"][1]["impact"]
+            assert set(impact["impacts"]["policies"][1]["per_rule"]) == {"failed_logon"}
+            expect(page.get_by_role("rowheader", name="two_failed_logons", exact=True)).to_have_count(0)
+            checks.append("selected rule set is used by the real replay")
             expect(page.locator(".metrics > div").nth(0).locator("strong")).to_have_text(str(row["baseline"]))
             expect(page.locator(".metrics > div").nth(2).locator("strong")).to_have_text(str(len(row["lost"])))
             assert row["lost"]

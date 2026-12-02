@@ -4,6 +4,10 @@ The server prints its HTTP address after binding to 127.0.0.1. Requests
 use the matching local Host and, when present, same-origin Origin.
 JSON job bodies have a 128 KiB limit. Dataset and rule requests use IDs.
 The server runs at most two jobs or imports at a time.
+Replay and optimization requests may include a nonempty array of distinct
+`rule_ids` from the configured catalog. Omit the field to use the complete
+set. The server saves the selected rules with the job and reuses them for
+witness generation.
 
 | Method and endpoint | Purpose |
 |---|---|

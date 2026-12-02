@@ -44,15 +44,16 @@ function Studio() {
   const [file, setFile] = useState<File>();
   const [importing, setImporting] = useState(false);
   const [rules, setRules] = useState<Rule[]>([]);
+  const [selectedRules, setSelectedRules] = useState<string[]>([]);
   const [tab, setTab] = useState("Replay");
   const [capability, setCapability] = useState("Checking");
   const [error, setError] = useState("");
   const [job, setJob] = useState<Job>();
-  const [jobDataset, setJobDataset] = useState<string>();
+  const [jobInputs, setJobInputs] = useState<{dataset: string; ruleIds: string[]}>();
   const [result, setResult] = useState<Export>();
   const [resultRun, setResultRun] = useState("");
   const [plans, setPlans] = useState<Pareto>();
-  const [plansDataset, setPlansDataset] = useState<string>();
+  const [planInputs, setPlanInputs] = useState<typeof jobInputs>();
   const [planDraft, setPlanDraft] = useState<unknown>();
   const [drop, setDrop] = useState(false);
   const [project, setProject] = useState(true);
@@ -74,7 +75,9 @@ function Studio() {
         setData(datasets.items[0]);
         setDatasets(datasets.items);
         setNextOffset(datasets.next_offset);
-        setRules(ruleSet.items[0]?.rules ?? []);
+        const configured = ruleSet.items[0]?.rules ?? [];
+        setRules(configured);
+        setSelectedRules(configured.map(rule => rule.rule_id));
         setCapability(health.fpga);
       }).catch(reason => setError(String(reason.message)));
   }, []);
@@ -90,7 +93,7 @@ function Studio() {
           const result = await request<Export | Pareto>(`/api/runs/${job.id}/export`);
           if (ignored) return;
           if ("result" in result) {
-            setPlans(result); setPlansDataset(jobDataset); setPlanDraft(undefined); setTab("Optimizer");
+            setPlans(result); setPlanInputs(jobInputs); setPlanDraft(undefined); setTab("Optimizer");
           } else {
             setResult(result); setResultRun(job.id); setRuleFilter("");
             setVisiblePolicy(result.impacts.policies[1]?.policy_id ?? "keep_all"); setTab("Impact");
@@ -104,7 +107,7 @@ function Studio() {
       }
     }, 150);
     return () => {ignored = true; clearTimeout(timer);};
-  }, [job, jobDataset, active]);
+  }, [job, jobInputs, active]);
 
   async function moreDatasets() {
     if (nextOffset === null) return;
@@ -131,8 +134,9 @@ function Studio() {
   const hotLimit = maximumBytes === "" ? undefined : Number(maximumBytes);
   const validBudget = hotLimit === undefined || (Number.isSafeInteger(hotLimit) && hotLimit >= 0);
 
-  async function submit(kind: "replay" | "optimization", policy?: unknown, dataset = data?.id) {
-    if (!dataset || (kind === "optimization" && !validBudget)) return;
+  async function submit(kind: "replay" | "optimization", policy?: unknown,
+      dataset = data?.id, ruleIds = selectedRules) {
+    if (!dataset || !ruleIds.length || (kind === "optimization" && !validBudget)) return;
     setError("");
     setSelected(undefined);
     setWitness(undefined);
@@ -148,8 +152,8 @@ function Studio() {
         max_new: 0, max_evaluations: 16, timeout_ms: 15000}};
     const endpoint = kind === "replay" ? "replays" : "optimizations";
     try {
-      const created = await request<Job>(`/api/${endpoint}`, post({dataset, rules: "demo", ...body}));
-      setJobDataset(dataset);
+      const created = await request<Job>(`/api/${endpoint}`, post({dataset, rules: "demo", rule_ids: ruleIds, ...body}));
+      setJobInputs({dataset, ruleIds});
       setJob(created);
     }
     catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
@@ -209,10 +213,10 @@ function Studio() {
             <label><input type="checkbox" checked={drop} onChange={e => setDrop(e.target.checked)}/> Drop failed Windows logons</label>
             <label><input type="checkbox" checked={project} onChange={e => setProject(e.target.checked)}/> Remove source IP field</label>
             <label><input type="checkbox" checked={protect} onChange={e => setProtect(e.target.checked)}/> Protect failed logon events</label>
-          </fieldset><button className="primary" disabled={active || !data} onClick={() => submit("replay")}>Run replay</button>
+          </fieldset><button className="primary" disabled={active || !data || !selectedRules.length} onClick={() => submit("replay")}>Run replay</button>
         </section><section><h2>Inputs</h2><dl><dt>Dataset</dt><dd>{data?.id ?? "Loading"}</dd>
           <dt>Events</dt><dd>{data ? pretty(data.records) : "—"}</dd>
-          <dt>Rules</dt><dd>{rules.length || "—"}</dd><dt>Baseline</dt><dd>Keep all events and fields</dd></dl>
+          <dt>Selected rules</dt><dd>{selectedRules.length}</dd><dt>Baseline</dt><dd>Keep all events and fields</dd></dl>
         </section>
       </div>}
       {tab === "Dataset & rules" && <div className="columns">
@@ -244,9 +248,14 @@ function Studio() {
             <dt>Mapping</dt><dd>{data.mapping}</dd>
             <dt>Source SHA-256</dt><dd style={{overflowWrap: "anywhere"}}><code>{data.source_sha256}</code></dd></>}
         </dl></section>
-        <section><h2>Configured rules</h2>{rules.map(rule => <details key={rule.rule_id}><summary>{rule.rule_id}</summary>
+        <section><h2>Configured rules</h2>{rules.map(rule => <div key={rule.rule_id}>
+          <label><input type="checkbox" checked={selectedRules.includes(rule.rule_id)} onChange={event => {
+            const checked = event.currentTarget.checked;
+            setSelectedRules(current => checked ? [...current, rule.rule_id] : current.filter(id => id !== rule.rule_id));
+          }}/>{rule.rule_id}</label>
+          <details><summary>Rule details</summary>
           {rule.correlation && <p>At least {rule.correlation.threshold} matches in {rule.correlation.window_ms} ms</p>}
-          <pre>{JSON.stringify(rule.predicate, null, 2)}</pre></details>)}</section>
+          <pre>{JSON.stringify(rule.predicate, null, 2)}</pre></details></div>)}</section>
       </div>}
       {tab === "Impact" && <section><h2>Detection impact</h2>
         {!result ? <p>Run a replay to see detection changes.</p> : <>
@@ -287,15 +296,15 @@ function Studio() {
           value={minimum} onChange={event => setMinimum(event.currentTarget.valueAsNumber)}/></label>
           <label>Maximum hot bytes <input type="number" min={0} step={1} placeholder="No limit"
             value={maximumBytes} onChange={event => setMaximumBytes(event.target.value)}/></label>
-          <button className="primary" disabled={active || !data || !validBudget || !(minimum >= 0 && minimum <= 100)}
+          <button className="primary" disabled={active || !data || !selectedRules.length || !validBudget || !(minimum >= 0 && minimum <= 100)}
             onClick={() => submit("optimization")}>Find policies</button></div>
-        {plans && <><p>{plansDataset} · {plans.result.evaluated} evaluated · {plans.result.outcome}</p>
+        {plans && <><p>{planInputs?.dataset} · {plans.result.evaluated} evaluated · {plans.result.outcome}</p>
           {plans.result.pareto.length === 0 ? <p>No feasible policy in the evaluated set.</p> :
             <table><thead><tr><th>Hot bytes</th><th>Retained alerts</th><th>New alerts</th><th>Policy</th></tr></thead>
               <tbody>{plans.result.pareto.map(plan => <tr key={plan.mask}><td>{pretty(plan.hot_bytes)}</td>
                 <td>{plan.retained}</td><td>{plan.new_alerts}</td><td><button onClick={() => setPlanDraft(plan.policy)}>Inspect</button>
-                  <button disabled={active || !plansDataset}
-                    onClick={() => submit("replay", plan.policy, plansDataset)}>Replay</button></td></tr>)}</tbody></table>}
+                  <button disabled={active || !planInputs}
+                    onClick={() => planInputs && submit("replay", plan.policy, planInputs.dataset, planInputs.ruleIds)}>Replay</button></td></tr>)}</tbody></table>}
           {planDraft != null && <pre>{JSON.stringify(planDraft, null, 2)}</pre>}</>}
       </section>}
       {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {capability}</p>
