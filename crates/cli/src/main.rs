@@ -7,9 +7,14 @@ use std::fs::{File, OpenOptions};
 use std::io::{self, BufWriter, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
+mod analysis;
+mod server;
 
 #[derive(Parser)]
-#[command(version, about = "Audit historical security telemetry and normalize datasets offline")]
+#[command(
+    version,
+    about = "Audit historical security telemetry and normalize datasets offline"
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -17,6 +22,29 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Compile and inspect Sigma rule support.
+    Rules {
+        #[command(subcommand)]
+        command: analysis::RuleCommand,
+    },
+    /// Compare one or more retention policies with a keep-all baseline.
+    Replay(analysis::ReplayArgs),
+    /// Find feasible candidate retention policies.
+    Optimize(analysis::OptimizeArgs),
+    /// Minimize a replayable counterexample for a specific lost alert.
+    Explain(analysis::ExplainArgs),
+    /// Replay a previously saved counterexample.
+    Reproduce {
+        #[arg(long)]
+        witness: PathBuf,
+    },
+    /// Serve the local Studio and API.
+    Serve {
+        #[arg(long, default_value_t = 8765)]
+        port: u16,
+        #[arg(long, default_value = "build/studio")]
+        state: PathBuf,
+    },
     /// Check source hashes, parse records and report errors.
     Validate { manifest: PathBuf },
     /// Write normalized JSONL into a new file.
@@ -37,10 +65,30 @@ enum Command {
 
 fn run() -> Result<ExitCode, Box<dyn Error>> {
     let (manifest, out, allow_rejected, limits) = match Cli::parse().command {
-        Command::Validate { manifest } | Command::Inspect { manifest } => (manifest, None, false, Limits::default()),
-        Command::Normalize { manifest, out, allow_rejected, max_record_bytes, max_events } => {
-            (manifest, Some(out), allow_rejected, Limits { max_record_bytes, max_events })
+        Command::Rules { command } => return analysis::rules(command),
+        Command::Replay(args) => return analysis::replay(args),
+        Command::Optimize(args) => return analysis::optimize(args),
+        Command::Explain(args) => return analysis::explain(args),
+        Command::Reproduce { witness } => return analysis::reproduce(&witness),
+        Command::Serve { port, state } => return server::serve(port, state),
+        Command::Validate { manifest } | Command::Inspect { manifest } => {
+            (manifest, None, false, Limits::default())
         }
+        Command::Normalize {
+            manifest,
+            out,
+            allow_rejected,
+            max_record_bytes,
+            max_events,
+        } => (
+            manifest,
+            Some(out),
+            allow_rejected,
+            Limits {
+                max_record_bytes,
+                max_events,
+            },
+        ),
     };
     let normalized = normalize(&manifest, limits)?;
     let rejected = normalized.report.rejected != 0;

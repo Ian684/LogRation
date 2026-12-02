@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_cpu.py",
+    "evidence/runs/20261202T080857.809230Z-f5b3bb4f525d/stdout.log"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

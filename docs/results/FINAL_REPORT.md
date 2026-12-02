@@ -1,0 +1,47 @@
+# LogRation local preview report
+
+The implementation estimates the effects of offline telemetry retention
+by keeping event identity, evaluation semantics and raw provenance
+stable across candidate policies. Keep-all replay is the reference.
+The alert key contains the rule, typed group and triggering event.
+Witness changes are separate from lost, retained and newly emitted keys.
+
+The Rust workspace covers data normalization, safe restricted Sigma
+compilation, sliding event_count and ordered correlation, shared CPU
+replay, projection-aware impact, bounded Pareto search and witness
+reproduction. Python reference programs independently enumerate event
+windows and small optimization problems. React Studio uses local API
+results. The current HTTP catalog exposes the checked-in demo.
+
+Bare-log acquisition, board access and simulator results remain distinct
+from software correctness. The data report describes the LANL
+documentation sample separately from authored fixtures. The CPU
+benchmark reports real development-host prepared-input timings only.
+Timing of a full overlay, hardware counters, physical power and FPGA
+acceleration remain unmeasured.
+
+## Verified boundaries
+
+See [CLAIMS.md](CLAIMS.md) and
+[the traceability matrix](../spec/REQUIREMENTS_TRACEABILITY.md) for run IDs.
+The hardware design uses fixed-format stream records and per-policy
+timestamp rings. Vivado syntax analysis ran locally. The bundled
+C compiler failed during simulation elaboration. Vivado's batch
+initialization failed on a separate Tcl library dependency. Formal
+executables were unavailable. The local board profile is unconfigured.
+
+The Windows network sandbox denied socket connections to the local
+HTTP server. The in-app browser timed out. The same Rust router was
+verified in-process against the same CLI subprocess and a persisted
+run. Browser visual QA, screenshots and browser E2E remain pending.
+
+## Release labels
+
+| Label | State |
+|---|---|
+| SOFTWARE_READY | BLOCKED: representative data, browser acceptance and release checks pending |
+| RTL_VERIFIED | BLOCKED: end-to-end RTL simulation and bounded formal checks pending |
+| IMPLEMENTED | BLOCKED: complete overlay and timing receipt unavailable |
+| BOARD_CORRECT | BLOCKED: verified overlay and authorized board session unavailable |
+| ACCELERATION_DEMONSTRATED | NOT_RUN |
+| RELEASE_CANDIDATE | BLOCKED: acceptance gates and original-code licensing unresolved |

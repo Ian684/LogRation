@@ -1,0 +1,6 @@
+[
+  {"schema_version":1,"policy_id":"drop-windows-failures",
+   "filters":[{"action":"drop","when":{"and":[{"eq":["source","windows_security"]},{"eq":["event_type","logon_failed"]}]}}]},
+  {"schema_version":1,"policy_id":"project-ip",
+   "projection":{"remove_fields":["fields.IpAddress"]}}
+]

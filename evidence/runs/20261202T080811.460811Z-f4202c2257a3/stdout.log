@@ -1,0 +1,1 @@
+CRITICAL WARNING: [Common 17-183] Failed to open handle win64.o\xvlog.log. Please check access permission of directory 'win64.o'. You should restart the application from a writable working directory.

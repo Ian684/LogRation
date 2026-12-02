@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_board_protocol.py",
+    "-v"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

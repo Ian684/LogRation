@@ -1,0 +1,8 @@
+
+running 1 test
+real run 18ed62707bb3f8a4-0 produced 21 lost alerts and persisted witness 4fe451d68eba46a4393da05a
+catalog, hardware status, rules, replay, export, witness, infeasible, path rejection, FPGA rejection, Host validation and cancellation exercised
+test local_routes_and_cli_integration ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+

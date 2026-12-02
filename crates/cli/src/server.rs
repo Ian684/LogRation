@@ -1,0 +1,474 @@
+use axum::{
+    Json, Router,
+    extract::{DefaultBodyLimit, Path, Request as HttpRequest, State},
+    http::{HeaderMap, StatusCode},
+    middleware::{self, Next},
+    response::{Html, IntoResponse, Response},
+    routing::{get, post},
+};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+use std::error::Error;
+use std::fs;
+use std::io::Write;
+use std::path::{Path as FsPath, PathBuf};
+use std::process::{ExitCode, Stdio};
+use std::sync::{
+    Arc, Mutex,
+    atomic::{AtomicU64, Ordering},
+};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use tokio::{
+    process::Command,
+    sync::{Semaphore, watch},
+};
+
+type Api = Result<Json<Value>, (StatusCode, Json<Value>)>;
+struct Job {
+    status: &'static str,
+    cancel: watch::Sender<bool>,
+}
+struct App {
+    state: PathBuf,
+    root: PathBuf,
+    executable: PathBuf,
+    jobs: Mutex<BTreeMap<String, Job>>,
+    workers: Arc<Semaphore>,
+    serial: AtomicU64,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Request {
+    dataset: String,
+    rules: String,
+    #[serde(default)]
+    policies: Option<Value>,
+    #[serde(default)]
+    search: Option<Value>,
+    #[serde(default)]
+    backend: Option<String>,
+}
+
+fn error(status: StatusCode, message: &str) -> (StatusCode, Json<Value>) {
+    (status, Json(json!({"error":message})))
+}
+fn internal() -> (StatusCode, Json<Value>) {
+    error(
+        StatusCode::INTERNAL_SERVER_ERROR,
+        "local job storage failed",
+    )
+}
+fn absent() -> (StatusCode, Json<Value>) {
+    error(StatusCode::NOT_FOUND, "run or resource is unavailable")
+}
+
+fn read(path: &FsPath) -> Api {
+    let size = fs::symlink_metadata(path).map_err(|_| absent())?;
+    if !size.is_file() || size.len() > 128 << 20 {
+        return Err(absent());
+    }
+    let bytes = fs::read(path).map_err(|_| absent())?;
+    Ok(Json(
+        serde_json::from_slice(&bytes).map_err(|_| internal())?,
+    ))
+}
+
+fn write(path: &FsPath, value: &Value) -> Result<(), (StatusCode, Json<Value>)> {
+    let mut file = fs::OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(path)
+        .map_err(|_| internal())?;
+    serde_json::to_writer(&mut file, value).map_err(|_| internal())?;
+    file.flush().map_err(|_| internal())
+}
+
+fn token(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() <= 64
+        && name.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
+}
+
+fn same_host(headers: &HeaderMap) -> bool {
+    let host = headers
+        .get("host")
+        .and_then(|value| value.to_str().ok())
+        .unwrap_or("");
+    let binding = host.split(':').next().unwrap_or("");
+    matches!(binding, "127.0.0.1" | "localhost")
+        && headers.get("origin").is_none_or(|value| {
+            value
+                .to_str()
+                .is_ok_and(|origin| origin == format!("http://{host}"))
+        })
+}
+
+async fn loopback(request: HttpRequest, next: Next) -> Response {
+    if same_host(request.headers()) {
+        next.run(request).await
+    } else {
+        error(StatusCode::FORBIDDEN, "loopback origin required").into_response()
+    }
+}
+
+async fn health() -> Json<Value> {
+    Json(json!({"status":"ready","fpga":"blocked"}))
+}
+
+async fn catalog() -> Json<Value> {
+    Json(
+        json!({"items":[{"id":"synthetic","kind":"synthetic","records":40,
+                          "provenance":"checked-in authored JSONL and CSV","license":"original fixture"}]}),
+    )
+}
+
+async fn rule_catalog(State(app): State<Arc<App>>) -> Api {
+    let raw = read(&app.root.join("rules/examples/demo.json"))?;
+    Ok(Json(json!({"items":[{"id":"demo","rules":raw.0}]})))
+}
+
+async fn replay_job(
+    State(app): State<Arc<App>>,
+    headers: HeaderMap,
+    request: Json<Request>,
+) -> Api {
+    start(app, headers, request.0, "replay").await
+}
+async fn optimize_job(
+    State(app): State<Arc<App>>,
+    headers: HeaderMap,
+    request: Json<Request>,
+) -> Api {
+    start(app, headers, request.0, "optimize").await
+}
+
+async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'static str) -> Api {
+    if !same_host(&headers) {
+        return Err(error(StatusCode::FORBIDDEN, "loopback origin required"));
+    }
+    if request.dataset != "synthetic" || request.rules != "demo" {
+        return Err(error(
+            StatusCode::BAD_REQUEST,
+            "unrecognized dataset or rule-set ID",
+        ));
+    }
+    if request
+        .backend
+        .as_ref()
+        .is_some_and(|name| name != "cpu" && name != "auto")
+    {
+        return Err(error(
+            StatusCode::CONFLICT,
+            "verified FPGA runtime unavailable",
+        ));
+    }
+    let payload = match (command, request.policies, request.search) {
+        ("replay", Some(policies), None) if policies.is_array() => policies,
+        ("optimize", None, Some(search)) if search.is_object() => search,
+        _ => {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "request does not match the job schema",
+            ));
+        }
+    };
+    let permit = Arc::clone(&app.workers)
+        .try_acquire_owned()
+        .map_err(|_| error(StatusCode::TOO_MANY_REQUESTS, "local job capacity reached"))?;
+    let clock = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| internal())?
+        .as_nanos();
+    let id = format!("{clock:x}-{:x}", app.serial.fetch_add(1, Ordering::Relaxed));
+    let private = app.state.join(&id);
+    fs::create_dir(&private).map_err(|_| internal())?;
+    let input = private.join("input.json");
+    write(&input, &payload)?;
+    let run = private.join(&id);
+    let executable = app.executable.clone();
+    let (cancel, mut canceled) = watch::channel(false);
+    let mut jobs = app.jobs.lock().map_err(|_| internal())?;
+    if jobs.len() >= 1024 {
+        jobs.retain(|_, job| job.status == "running");
+    }
+    jobs.insert(
+        id.clone(),
+        Job {
+            status: "running",
+            cancel,
+        },
+    );
+    drop(jobs);
+    let task_id = id.clone();
+    tokio::spawn(async move {
+        let mut child = Command::new(executable);
+        child.current_dir(&app.root).arg(command).args([
+            "--dataset",
+            "datasets/fixtures/synthetic/manifest.json",
+            "--rules",
+            "rules/examples/demo.json",
+        ]);
+        child
+            .arg(if command == "replay" {
+                "--policies"
+            } else {
+                "--search"
+            })
+            .arg(input);
+        child
+            .arg("--out")
+            .arg(&run)
+            .kill_on_drop(true)
+            .stdout(Stdio::null())
+            .stderr(Stdio::null());
+        let result = tokio::select! {
+            _ = canceled.changed() => "canceled",
+            outcome = tokio::time::timeout(Duration::from_secs(30), child.status()) => {
+                match outcome {
+                    Ok(Ok(exit)) if exit.success() => "completed",
+                    _ => "failed",
+                }
+            }
+        };
+        if let Ok(mut jobs) = app.jobs.lock() {
+            if let Some(job) = jobs.get_mut(&task_id) {
+                let final_result = if *job.cancel.borrow() {
+                    "canceled"
+                } else {
+                    result
+                };
+                job.status = final_result;
+                let _ = write(
+                    &private.join("job.json"),
+                    &json!({"id":task_id,"status":final_result}),
+                );
+            }
+        }
+        drop(permit);
+    });
+    Ok(Json(json!({"id":id,"status":"running"})))
+}
+
+async fn job(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
+    if !token(&id) {
+        return Err(absent());
+    }
+    if let Some(job) = app.jobs.lock().map_err(|_| internal())?.get(&id) {
+        return Ok(Json(json!({"id":id,"status":job.status})));
+    }
+    read(&app.state.join(id).join("job.json"))
+}
+
+async fn cancel(State(app): State<Arc<App>>, Path(id): Path<String>, headers: HeaderMap) -> Api {
+    if !same_host(&headers) {
+        return Err(error(StatusCode::FORBIDDEN, "loopback origin required"));
+    }
+    let jobs = app.jobs.lock().map_err(|_| internal())?;
+    let job = jobs.get(&id).ok_or_else(absent)?;
+    if job.status != "running" {
+        return Err(error(StatusCode::CONFLICT, "job already terminal"));
+    }
+    job.cancel
+        .send(true)
+        .map_err(|_| error(StatusCode::CONFLICT, "job already terminal"))?;
+    Ok(Json(json!({"id":id,"status":"canceling"})))
+}
+
+fn run_path(app: &App, id: &str) -> Result<PathBuf, (StatusCode, Json<Value>)> {
+    if !token(id) {
+        return Err(absent());
+    }
+    let private = app.state.join(id);
+    let record = read(&private.join("job.json"))?;
+    if record.0["status"] != "completed" {
+        return Err(absent());
+    }
+    Ok(private.join(id))
+}
+
+async fn run(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
+    let path = run_path(&app, &id)?;
+    read(&path.join("run.json")).or_else(|_| read(&path.join("pareto.json")))
+}
+
+async fn impacts(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
+    read(&run_path(&app, &id)?.join("impacts.json"))
+}
+
+async fn export(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
+    let path = run_path(&app, &id)?;
+    match read(&path.join("pareto.json")) {
+        Ok(result) => Ok(result),
+        Err(_) => Ok(Json(json!({"impacts":read(&path.join("impacts.json"))?.0,
+                                  "cost":read(&path.join("policy-cost.json"))?.0}))),
+    }
+}
+
+async fn witness(State(app): State<Arc<App>>, Path((id, witness)): Path<(String, String)>) -> Api {
+    if !token(&witness) {
+        return Err(absent());
+    }
+    read(
+        &run_path(&app, &id)?
+            .join("witnesses")
+            .join(witness)
+            .join("witness.json"),
+    )
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WitnessRequest {
+    policy_id: String,
+    key: logration_ir::AlertKey,
+}
+
+async fn create_witness(
+    State(app): State<Arc<App>>,
+    Path(id): Path<String>,
+    Json(request): Json<WitnessRequest>,
+) -> Api {
+    let run = run_path(&app, &id)?;
+    let policies = read(&app.state.join(&id).join("input.json"))?;
+    let candidate = policies
+        .0
+        .as_array()
+        .and_then(|policies| {
+            policies
+                .iter()
+                .find(|item| item["policy_id"] == request.policy_id)
+        })
+        .ok_or_else(absent)?;
+    let key = serde_json::to_string(&request.key).map_err(|_| internal())?;
+    let hash = format!(
+        "{:x}",
+        Sha256::digest(format!("{}\n{key}", request.policy_id))
+    );
+    let witness_id = &hash[..24];
+    let dir = run.join("witnesses");
+    let output = dir.join(witness_id);
+    if let Ok(existing) = read(&output.join("witness.json")) {
+        return Ok(Json(json!({"id": witness_id, "witness": existing.0})));
+    }
+    let _permit = Arc::clone(&app.workers)
+        .try_acquire_owned()
+        .map_err(|_| error(StatusCode::TOO_MANY_REQUESTS, "local job capacity reached"))?;
+    fs::create_dir_all(&dir).map_err(|_| internal())?;
+    let chosen = dir.join(format!("{witness_id}-policy.json"));
+    write(&chosen, candidate)?;
+    let mut child = Command::new(&app.executable);
+    child
+        .current_dir(&app.root)
+        .args([
+            "explain",
+            "--dataset",
+            "datasets/fixtures/synthetic/manifest.json",
+            "--rules",
+            "rules/examples/demo.json",
+            "--policy",
+        ])
+        .arg(chosen)
+        .args(["--rule", &request.key.rule_id, "--alert-key", &key, "--out"])
+        .arg(&output)
+        .kill_on_drop(true)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null());
+    match tokio::time::timeout(Duration::from_secs(15), child.status()).await {
+        Ok(Ok(status)) if status.success() => Ok(Json(
+            json!({"id":witness_id,"witness":read(&output.join("witness.json"))?.0}),
+        )),
+        _ => Err(error(
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "key does not yield a witness for this policy",
+        )),
+    }
+}
+
+async fn index(State(app): State<Arc<App>>) -> Response {
+    match fs::read_to_string(app.root.join("apps/studio/dist/index.html")) {
+        Ok(html) => Html(html).into_response(),
+        Err(_) => (
+            StatusCode::NOT_FOUND,
+            "Studio assets have not been built. The API is available.",
+        )
+            .into_response(),
+    }
+}
+
+async fn asset(State(app): State<Arc<App>>, Path(name): Path<String>) -> Response {
+    let (base, suffix) = name.rsplit_once('.').unwrap_or(("", ""));
+    if base.is_empty()
+        || base.len() > 128
+        || !base
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
+    {
+        return StatusCode::NOT_FOUND.into_response();
+    }
+    let mime = match suffix {
+        "js" => "application/javascript",
+        "css" => "text/css",
+        _ => return StatusCode::NOT_FOUND.into_response(),
+    };
+    match fs::read(app.root.join("apps/studio/dist/assets").join(&name)) {
+        Ok(data) => (
+            [
+                ("content-type", mime),
+                ("x-content-type-options", "nosniff"),
+            ],
+            data,
+        )
+            .into_response(),
+        Err(_) => StatusCode::NOT_FOUND.into_response(),
+    }
+}
+
+pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
+    let app = Arc::new(App {
+        state,
+        root,
+        executable,
+        jobs: Mutex::default(),
+        workers: Arc::new(Semaphore::new(2)),
+        serial: AtomicU64::new(0),
+    });
+    Router::new()
+        .route("/", get(index))
+        .route("/assets/{name}", get(asset))
+        .route("/api/health", get(health))
+        .route("/api/datasets", get(catalog))
+        .route("/api/rules", get(rule_catalog))
+        .route("/api/replays", post(replay_job))
+        .route("/api/optimizations", post(optimize_job))
+        .route("/api/jobs/{id}", get(job).delete(cancel))
+        .route("/api/runs/{id}", get(run))
+        .route("/api/runs/{id}/impacts", get(impacts))
+        .route("/api/runs/{id}/export", get(export))
+        .route("/api/runs/{id}/witnesses", post(create_witness))
+        .route("/api/runs/{id}/witnesses/{witness}", get(witness))
+        .layer(DefaultBodyLimit::max(128 << 10))
+        .layer(middleware::from_fn(loopback))
+        .with_state(app)
+}
+
+pub fn serve(port: u16, state: PathBuf) -> Result<ExitCode, Box<dyn Error>> {
+    fs::create_dir_all(&state)?;
+    let router = router(
+        std::path::absolute(state)?,
+        std::env::current_dir()?,
+        std::env::current_exe()?,
+    );
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()?;
+    runtime.block_on(async {
+        let listener = tokio::net::TcpListener::bind(("127.0.0.1", port)).await?;
+        println!("http://{}", listener.local_addr()?);
+        std::io::stdout().flush()?;
+        axum::serve(listener, router).await?;
+        Ok(ExitCode::SUCCESS)
+    })
+}

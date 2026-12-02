@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/run_rtl.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

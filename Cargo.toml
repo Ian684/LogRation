@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ir", "crates/ingest", "crates/cli"]
+members = ["crates/ir", "crates/ingest", "crates/cli", "crates/replay", "crates/hw-protocol"]
 resolver = "3"
 
 [workspace.package]
@@ -12,5 +12,8 @@ serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = { version = "=1.0.154", features = ["float_roundtrip", "arbitrary_precision"] }
 sha2 = "=0.10.9"
 clap = { version = "=4.6.10", features = ["derive"] }
+axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
+tokio = { version = "=1.54.1", features = ["rt", "macros", "net", "process", "time", "sync"] }
 logration-ir = { path = "crates/ir" }
 logration-ingest = { path = "crates/ingest" }
+logration-replay = { path = "crates/replay" }

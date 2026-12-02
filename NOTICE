@@ -1,0 +1,9 @@
+LogRation local engineering snapshot
+
+The LANL authentication format preview in datasets/fixtures/lanl-doc
+comes from Alexander D. Kent, Comprehensive, Multi-Source
+Cyber-Security Events (2015), doi:10.17021/1179829.
+See https://csr.lanl.gov/data/cyber1/ for attribution and the source waiver.
+
+No vendor FPGA IP, third-party datasets beyond that preview, SigmaHQ
+rule pack, or board configuration is bundled.

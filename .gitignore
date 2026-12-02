@@ -4,6 +4,7 @@
 /target/
 /build/
 /apps/studio/node_modules/
+/apps/studio/dist/
 __pycache__/
 *.pyc
 *.bit

@@ -49,7 +49,10 @@ impl Value {
             serde_json::Value::Bool(value) => Ok(Self::Bool(value)),
             serde_json::Value::String(value) => Ok(Self::String(value)),
             serde_json::Value::Array(items) => items
-                .into_iter().map(Self::from_json).collect::<Result<_, _>>().map(Self::List),
+                .into_iter()
+                .map(Self::from_json)
+                .collect::<Result<_, _>>()
+                .map(Self::List),
             serde_json::Value::Number(number) => {
                 if let Some(value) = number.as_i64() {
                     Ok(Self::I64(value))
@@ -59,8 +62,11 @@ impl Value {
                     if !number.to_string().contains(['.', 'e', 'E']) {
                         return Err(IrError::Invalid("integer outside 64-bit range"));
                     }
-                    number.as_f64().and_then(|value| Finite::try_from(value).ok())
-                        .map(Self::Float).ok_or(IrError::Invalid("nonfinite number"))
+                    number
+                        .as_f64()
+                        .and_then(|value| Finite::try_from(value).ok())
+                        .map(Self::Float)
+                        .ok_or(IrError::Invalid("nonfinite number"))
                 }
             }
             serde_json::Value::Object(_) => Err(IrError::Invalid("object in typed field value")),
@@ -110,13 +116,22 @@ pub enum Predicate {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Correlation {
-    EventCount { window_ms: u64, threshold: usize, comparator: Comparator },
-    TemporalOrdered { window_ms: u64, rule_ids: Vec<String> },
+    EventCount {
+        window_ms: u64,
+        threshold: usize,
+        comparator: Comparator,
+    },
+    TemporalOrdered {
+        window_ms: u64,
+        rule_ids: Vec<String>,
+    },
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum Comparator { Gte }
+pub enum Comparator {
+    Gte,
+}
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -124,6 +139,8 @@ pub struct Rule {
     pub schema_version: u32,
     pub rule_id: String,
     pub version: u32,
+    #[serde(default)]
+    pub severity: Option<String>,
     #[serde(default)]
     pub source_scope: Option<String>,
     pub predicate: Predicate,
@@ -135,7 +152,10 @@ pub struct Rule {
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-pub enum Action { Keep, Drop }
+pub enum Action {
+    Keep,
+    Drop,
+}
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -168,7 +188,10 @@ pub struct CostModel {
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
-pub enum ByteUnit { GB, GiB }
+pub enum ByteUnit {
+    GB,
+    GiB,
+}
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -222,25 +245,37 @@ impl fmt::Display for IrError {
 impl std::error::Error for IrError {}
 
 pub fn validate_version(version: u32) -> Result<(), IrError> {
-    if version == SCHEMA_VERSION { Ok(()) } else { Err(IrError::Schema(version)) }
+    if version == SCHEMA_VERSION {
+        Ok(())
+    } else {
+        Err(IrError::Schema(version))
+    }
 }
 
 impl Event {
     pub fn validate(&self) -> Result<(), IrError> {
         validate_version(self.schema_version)?;
         let provenance = &self.provenance;
-        if self.event_id == 0 || self.source.is_empty() || self.event_type.is_empty()
-            || provenance.dataset_id.is_empty() || provenance.mapping_version.is_empty()
+        if self.event_id == 0
+            || self.source.is_empty()
+            || self.event_type.is_empty()
+            || provenance.dataset_id.is_empty()
+            || provenance.mapping_version.is_empty()
             || provenance.raw_len_bytes == 0
             || provenance.source_file_sha256.len() != 64
-            || !provenance.source_file_sha256.bytes().all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
+            || !provenance
+                .source_file_sha256
+                .bytes()
+                .all(|byte| byte.is_ascii_hexdigit() && !byte.is_ascii_uppercase())
         {
             return Err(IrError::Invalid("invalid event identity or provenance"));
         }
         Ok(())
     }
 
-    pub fn order(&self) -> (i64, u64) { (self.ts_ms, self.event_id) }
+    pub fn order(&self) -> (i64, u64) {
+        (self.ts_ms, self.event_id)
+    }
 }
 
 pub fn canonical<T: Serialize>(value: &T) -> Result<Vec<u8>, serde_json::Error> {

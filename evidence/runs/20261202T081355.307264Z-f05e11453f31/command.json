@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/run_rtl.py",
+    "--profile",
+    "1"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

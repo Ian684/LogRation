@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "D:/Xilinx/Vivado/2022.2/bin/unwrapped/win64.o/vivado.exe",
+    "-version"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 20.0
+}

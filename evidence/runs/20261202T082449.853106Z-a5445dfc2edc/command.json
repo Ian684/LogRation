@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/preview_datasets.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

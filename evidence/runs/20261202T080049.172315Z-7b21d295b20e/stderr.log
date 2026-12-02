@@ -1,0 +1,11 @@
+warn: could not canonicalize path E:\Codex\LogRation
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.53s
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_replay.py", line 156, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\verify_replay.py", line 149, in main
+    check(binary, scratch / "gold", "appendix-b", *golden())
+  File "E:\Codex\LogRation\scripts\verify_replay.py", line 116, in check
+    assert {dump(key) for key in observed["lost"]} == baseline_keys.keys() - expected_keys.keys()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

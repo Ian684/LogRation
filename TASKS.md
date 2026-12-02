@@ -10,45 +10,45 @@
 | P02.1 | P00/P01 | PASS | Rust workspace, lockfile and v1 schemas | `20261202T075142.983444Z-f6e1e76ed4b4` | `cargo test --workspace --locked --offline` |
 | P02.2 | P00/P01, P02.1 | PASS | Windows JSONL, LANL CSV, strict/quarantine CLI | `20261202T075346.715837Z-3ed4e87ee2f2` | `python scripts/run.py phase P02` |
 | P02.3 | P00/P01, P02.2 | BLOCKED | 40 synthetic records and three LANL published rows verified; second real source not acquired | `20261202T075346.715837Z-3ed4e87ee2f2` | Obtain authorized Windows capture, then rerun normalization |
-| P03.1 | P02 | TODO | 規則 AST 與 Sigma 子集 | — | See EXECUTION_PLAN.md |
-| P03.2 | P02, P03.1 | TODO | event_count 與 temporal_ordered | — | See EXECUTION_PLAN.md |
-| P03.3 | P02, P03.2 | TODO | 獨立 oracle | — | See EXECUTION_PLAN.md |
-| P04.1 | P02/P03 | TODO | Policy DSL | — | See EXECUTION_PLAN.md |
-| P04.2 | P02/P03, P04.1 | TODO | Replay engine | — | See EXECUTION_PLAN.md |
-| P04.3 | P02/P03, P04.2 | TODO | 成本與 UI 前置輸出 | — | See EXECUTION_PLAN.md |
-| P05.1 | P04 | TODO | 可重播的 Witness | — | See EXECUTION_PLAN.md |
-| P05.2 | P04, P05.1 | TODO | 產生策略候選 | — | See EXECUTION_PLAN.md |
-| P05.3 | P04, P05.2 | TODO | 對照實驗 | — | See EXECUTION_PLAN.md |
-| P06.1 | P02/P03; P05 for P06.3 | TODO | 資料來源、下載與授權 | — | See EXECUTION_PLAN.md |
-| P06.2 | P02/P03; P05 for P06.3, P06.1 | TODO | Benchmark 資料分組 | — | See EXECUTION_PLAN.md |
-| P06.3 | P02/P03; P05 for P06.3, P06.2 | TODO | 真實資料實驗 | — | See EXECUTION_PLAN.md |
-| P07.1 | P04; P06 for real workloads | TODO | CPU implementations | — | See EXECUTION_PLAN.md |
-| P07.2 | P04; P06 for real workloads, P07.1 | TODO | Profiling / Baseline benchmark | — | See EXECUTION_PLAN.md |
-| P08.1 | P03/P04/P07.1 | TODO | 精確支援子集 | — | See EXECUTION_PLAN.md |
-| P08.2 | P03/P04/P07.1, P08.1 | TODO | ABI v1（必須產生 golden vectors 與程式生成常數） | — | See EXECUTION_PLAN.md |
-| P08.3 | P03/P04/P07.1, P08.2 | TODO | 架構與資源計算 | — | See EXECUTION_PLAN.md |
-| P09.1 | P08 | TODO | 單 lane 核心 | — | See EXECUTION_PLAN.md |
-| P09.2 | P08, P09.1 | TODO | 多 lane、共享 dispatcher 與結果合併 | — | See EXECUTION_PLAN.md |
-| P09.3 | P08, P09.2 | TODO | 綜合前測試與維護性 | — | See EXECUTION_PLAN.md |
-| P10.1 | P09 | TODO | Differential testing | — | See EXECUTION_PLAN.md |
-| P10.2 | P09, P10.1 | TODO | Formal verification | — | See EXECUTION_PLAN.md |
-| P10.3 | P09, P10.2 | TODO | 回歸自動化 | — | See EXECUTION_PLAN.md |
-| P11.1 | P09/P10 | TODO | Tcl 非互動建置 | — | See EXECUTION_PLAN.md |
-| P11.2 | P09/P10, P11.1 | TODO | Timing / resources | — | See EXECUTION_PLAN.md |
-| P11.3 | P09/P10, P11.2 | TODO | Build automation | — | See EXECUTION_PLAN.md |
-| P12.1 | P11 | TODO | 安全連線與板端環境 | — | See EXECUTION_PLAN.md |
-| P12.2 | P11, P12.1 | TODO | Board runtime / DMA | — | See EXECUTION_PLAN.md |
-| P12.3 | P11, P12.2 | TODO | Smoke tests | — | See EXECUTION_PLAN.md |
-| P13.1 | P06/P07/P12 | TODO | Board correctness / stress | — | See EXECUTION_PLAN.md |
-| P13.2 | P06/P07/P12, P13.1 | TODO | 公平 Benchmark | — | See EXECUTION_PLAN.md |
-| P13.3 | P06/P07/P12, P13.2 | TODO | DSE 與資源/成本 | — | See EXECUTION_PLAN.md |
-| P14.1 | P04/P05 | TODO | CLI 與錯誤設計 | — | See EXECUTION_PLAN.md |
-| P14.2 | P04/P05, P14.1 | TODO | Local API / persistence | — | See EXECUTION_PLAN.md |
-| P14.3 | P04/P05, P14.2 | TODO | Studio UI | — | See EXECUTION_PLAN.md |
-| P14.4 | P04/P05, P14.3 | TODO | E2E test | — | See EXECUTION_PLAN.md |
-| P15.1 | Relevant module gates | TODO | CI / Quality | — | See EXECUTION_PLAN.md |
-| P15.2 | Relevant module gates, P15.1 | TODO | Security / Privacy / Licensing | — | See EXECUTION_PLAN.md |
-| P15.3 | Relevant module gates, P15.2 | TODO | Reproducibility | — | See EXECUTION_PLAN.md |
-| P16.1 | P00–P15 | TODO | Final audit | — | See EXECUTION_PLAN.md |
-| P16.2 | P00–P15, P16.1 | TODO | 文檔與展示成果 | — | See EXECUTION_PLAN.md |
-| P16.3 | P00–P15, P16.2 | TODO | 最終使用者報告 | — | See EXECUTION_PLAN.md |
+| P03.1 | P02 | IN_PROGRESS | Restricted Sigma/YAML compiler, 50 profile tests; public rules and pySigma cross-check pending | 20261202T080150.322529Z-0dabfa35b3c3 | Compare pinned public rule pack with pySigma |
+| P03.2 | P02, P03.1 | PASS | Native event_count and temporal_ordered with typed groups | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
+| P03.3 | P02, P03.2 | PASS | Independent Python oracle, handwritten Appendix B, 100 seeds | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
+| P04.1 | P02/P03 | PASS | Offline typed keep, drop, protection and field projection | 20261202T080200.363128Z-018e11f76ed7 | python scripts/run.py phase P04 |
+| P04.2 | P02/P03, P04.1 | PASS | Rust scalar/shared and Python differential; 200 seeds plus golden | 20261202T080200.363128Z-018e11f76ed7 | python scripts/run.py phase P04 |
+| P04.3 | P02/P03, P04.2 | PASS | Actual canonical/hot bytes, coverage, per-rule/source/severity and impact exports | 20261202T083807.869337Z-9854498cd6fa | python scripts/run.py verify --tier software |
+| P05.1 | P04 | PASS | Witness output and independently verified 1-minimal/global checks | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
+| P05.2 | P04, P05.1 | PASS | Bounded exact and heuristic optimization with hard constraints | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
+| P05.3 | P04, P05.2 | BLOCKED | 50 synthetic exact cases, 20 witnesses; no eligible real optimization experiment | 20261202T080452.794721Z-4129f90a79b8 | Acquire and freeze P06 inputs |
+| P06.1 | P02/P03; P05 for P06.3 | BLOCKED | Public source manifests and verified documentation preview; DNS, form and archive-cap limits | 20261202T074502.207436Z-c497265106fa; 20261202T074502.473155Z-fc1de84d226b | Acquire authorized bounded public sources |
+| P06.2 | P02/P03; P05 for P06.3, P06.1 | IN_PROGRESS | Registered splits and synthetic/reference datasets; held-out manifests pending | 20261202T082449.853106Z-a5445dfc2edc | Pin complete eligible source partitions |
+| P06.3 | P02/P03; P05 for P06.3, P06.2 | BLOCKED | 3-row LANL documentation preview and 8 candidates per preview, representative runs pending | 20261202T082449.853106Z-a5445dfc2edc | Run frozen real-source experiments |
+| P07.1 | P04; P06 for real workloads | IN_PROGRESS | Three benchmarked prepared CPU kernels; rich replay optimization and ARM check incomplete | 20261202T080857.809230Z-f5b3bb4f525d | Validate end-to-end profiling and ARM build |
+| P07.2 | P04; P06 for real workloads, P07.1 | IN_PROGRESS | 720 actual measurements; 2 sizes and 4 policy counts; no representative or ARM measurements | 20261202T082903.251567Z-96b5af990659 | Measure full pipeline and representative workloads |
+| P08.1 | P03/P04/P07.1 | PASS | Validated event_count subset and partition merge equivalence | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
+| P08.2 | P03/P04/P07.1, P08.1 | PASS | Generated ABI constants, 1607 binary cases and 8 malformed checks | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
+| P08.3 | P03/P04/P07.1, P08.2 | PASS | Architecture and resource bounds, hazard and ABI ADR | 20261202T080714.291706Z-a5a0c77e917a | See docs/spec/HARDWARE.md |
+| P09.1 | P08 | BLOCKED | RTL lane and state bank elaborated; vendor GCC fails before simulation | 20261202T083318.274935Z-16e0a2e9edb1 | Use working Verilator or repair xsim GCC startup |
+| P09.2 | P08, P09.1 | BLOCKED | Dispatcher, AXI framing/control and directed testbench syntax analyzed | 20261202T083326.884762Z-4afcab03d479 | Run AXI testbench with working simulator |
+| P09.3 | P08, P09.2 | BLOCKED | Four profiles syntax checked; four simulation attempts blocked during C compile | 20261202T083318.274935Z-16e0a2e9edb1 | python scripts/run.py phase P09 |
+| P10.1 | P09 | BLOCKED | Seeded vectors and RTL engine harness prepared; no simulated comparisons | 20261202T083318.274935Z-16e0a2e9edb1 | Install or configure a usable simulator |
+| P10.2 | P09, P10.1 | BLOCKED | Bounded stream packing harness; SBY/Yosys/Z3 unavailable and property suite incomplete | 20261202T082255.304110Z-fab0c9496327 | Verify formal harness on installed tools |
+| P10.3 | P09, P10.2 | BLOCKED | RTL/formal runners; full regression and mutation receipts pending | 20261202T083318.274935Z-16e0a2e9edb1 | python scripts/run.py verify --tier rtl --full |
+| P11.1 | P09/P10 | BLOCKED | Overlay Tcl written; Vivado fails loading librdi_tcltasks.dll | 20261202T082252.851263Z-0667d69fbe51 | python scripts/build_fpga.py --probe |
+| P11.2 | P09/P10, P11.1 | BLOCKED | Profiles and report outputs defined; no timing, resources or bitstream | 20261202T082252.851263Z-0667d69fbe51 | Run original hardware design matrix |
+| P11.3 | P09/P10, P11.2 | BLOCKED | Python launcher and build-ID/hash receipts; complete build unverified | 20261202T082252.851263Z-0667d69fbe51 | python scripts/run.py fpga-build --profile p32_g64_k8_100mhz |
+| P12.1 | P11 | BLOCKED | Board doctor source; no approved LogRation host/profile | 20261202T082454.422642Z-95342e6a65d3 | Supply an authorized local profile and dedicated board |
+| P12.2 | P11, P12.1 | BLOCKED | DMA and ABI runtime drafts; six host protocol checks only | 20261202T082602.378953Z-34508178464f | Validate real driver, clock and DMA configuration |
+| P12.3 | P11, P12.2 | BLOCKED | Board prerequisites require matched .bit/.hwh and authorization | 20261202T082454.422642Z-95342e6a65d3 | Run real board smoke jobs |
+| P13.1 | P06/P07/P12 | BLOCKED | Board correctness and ≥1M-event stress pending | — | Complete P12 |
+| P13.2 | P06/P07/P12, P13.1 | BLOCKED | Same-board ARM/FPGA measurement unavailable | — | Complete P12 and freeze P06 workload |
+| P13.3 | P06/P07/P12, P13.2 | BLOCKED | Device timings, resources and hardware throughput unavailable | — | Complete P11/P12 |
+| P14.1 | P04/P05 | IN_PROGRESS | Working analysis CLI; remaining report, help and import scope | 20261202T082731.330466Z-e0182da0fbb9 | See README and API scope |
+| P14.2 | P04/P05, P14.1 | PASS | Axum local fixed demo catalog, real CLI jobs, run export and witness persistence | 20261202T082731.330466Z-e0182da0fbb9 | cargo test -p logration --test studio_routes |
+| P14.3 | P04/P05, P14.2 | BLOCKED | React/TypeScript build succeeded; browser loopback blocked, visual and full UX acceptance pending | 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
+| P14.4 | P04/P05, P14.3 | BLOCKED | 11 in-process API scenarios using actual CLI; live HTTP denied, browser timed out | 20261202T082731.330466Z-e0182da0fbb9; 20261202T082451.585347Z-7ca33769d648 | Rerun local HTTP and browser E2E |
+| P15.1 | Relevant module gates | IN_PROGRESS | Pinned workflow sources and local regressions; hosted Windows/Linux and formal CI pending | — | Run local checks and authorized CI |
+| P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
+| P15.3 | Relevant module gates, P15.2 | IN_PROGRESS | Traceability, evidence verifier and reproduction scripts | — | Run committed-source clean clone |
+| P16.1 | P00–P15 | IN_PROGRESS | Initial claims audit and traceability document | — | Review final run evidence |
+| P16.2 | P00–P15, P16.1 | IN_PROGRESS | README, demo, benchmark/report and notice | — | Build and hash local engineering preview |
+| P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |

@@ -1,0 +1,14 @@
+warn: could not canonicalize path E:\Codex\LogRation
+    Blocking waiting for file lock on build directory
+error: failed to remove file `E:\Codex\LogRation\target\debug\logration.exe`
+
+Caused by:
+  存取被拒。 (os error 5)
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_studio.py", line 111, in <module>
+    run()
+  File "E:\Codex\LogRation\scripts\verify_studio.py", line 16, in run
+    subprocess.run(["cargo", "build", "--workspace", "--locked", "--offline"], cwd=ROOT, check=True)
+  File "C:\Users\anton\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['cargo', 'build', '--workspace', '--locked', '--offline']' returned non-zero exit status 101.

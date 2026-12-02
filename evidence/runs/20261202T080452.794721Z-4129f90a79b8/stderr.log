@@ -1,0 +1,4 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-replay v0.1.0 (E:\Codex\LogRation\crates\replay)
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.33s

@@ -16,25 +16,41 @@ pub(super) fn parse(mapping: Mapping, raw: &[u8]) -> Result<Mapped, &'static str
 fn windows(text: &str) -> Result<Mapped, &'static str> {
     let json: Json = serde_json::from_str(text).map_err(|_| "invalid JSON record")?;
     let system = json.as_object().ok_or("expected a JSON object")?;
-    let channel = system.get("Channel").ok_or("missing Channel")?
-        .as_str().ok_or("invalid Channel")?;
+    let channel = system
+        .get("Channel")
+        .ok_or("missing Channel")?
+        .as_str()
+        .ok_or("invalid Channel")?;
     let source = match channel {
         "Security" => "windows_security",
         "Microsoft-Windows-Sysmon/Operational" => "windows_sysmon",
         _ => return Err("unsupported Windows channel"),
     };
     let code = system.get("EventID").ok_or("missing EventID")?;
-    let code = code.as_u64().or_else(|| code.as_str()?.parse().ok())
-        .filter(|&id| id > 0 && id <= u32::MAX.into()).ok_or("invalid EventID")?;
-    let time = system.get("TimeCreated").ok_or("missing TimeCreated")?
-        .as_str().ok_or("invalid TimeCreated")?;
+    let code = code
+        .as_u64()
+        .or_else(|| code.as_str()?.parse().ok())
+        .filter(|&id| id > 0 && id <= u32::MAX.into())
+        .ok_or("invalid EventID")?;
+    let time = system
+        .get("TimeCreated")
+        .ok_or("missing TimeCreated")?
+        .as_str()
+        .ok_or("invalid TimeCreated")?;
     let ts_ms = timestamp(time).ok_or("invalid RFC3339 timestamp or missing offset")?;
-    let host = system.get("Computer").ok_or("missing Computer")?.as_str()
-        .filter(|str| !str.is_empty()).ok_or("invalid Computer")?;
+    let host = system
+        .get("Computer")
+        .ok_or("missing Computer")?
+        .as_str()
+        .filter(|str| !str.is_empty())
+        .ok_or("invalid Computer")?;
     let mut fields = BTreeMap::new();
     if let Some(data) = system.get("EventData") {
         for (name, value) in data.as_object().ok_or("invalid EventData map")? {
-            fields.insert(name.clone(), Value::from_json(value.clone()).map_err(|_| "invalid field value")?);
+            fields.insert(
+                name.clone(),
+                Value::from_json(value.clone()).map_err(|_| "invalid field value")?,
+            );
         }
     }
     if let Some(user) = fields.get("TargetUserName").or_else(|| fields.get("User")) {
@@ -56,10 +72,19 @@ fn timestamp(text: &str) -> Option<i64> {
         return None;
     }
     let digits = |value: &str| -> Option<i64> {
-        if value.bytes().all(|byte| byte.is_ascii_digit()) { value.parse().ok() } else { None }
+        if value.bytes().all(|byte| byte.is_ascii_digit()) {
+            value.parse().ok()
+        } else {
+            None
+        }
     };
-    let separators = [text.as_bytes()[4], text.as_bytes()[7], text.as_bytes()[10],
-        text.as_bytes()[13], text.as_bytes()[16]];
+    let separators = [
+        text.as_bytes()[4],
+        text.as_bytes()[7],
+        text.as_bytes()[10],
+        text.as_bytes()[13],
+        text.as_bytes()[16],
+    ];
     if &separators != b"--T::" {
         return None;
     }
@@ -69,11 +94,25 @@ fn timestamp(text: &str) -> Option<i64> {
     let hour = digits(&text[11..13])?;
     let minute = digits(&text[14..16])?;
     let second = digits(&text[17..19])?;
-    if year < 1 || !(1..=12).contains(&month) || day < 1 || hour > 23 || minute > 59 || second > 59 {
+    if year < 1 || !(1..=12).contains(&month) || day < 1 || hour > 23 || minute > 59 || second > 59
+    {
         return None;
     }
     let leap = |year: i64| year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
-    let months = [31, if leap(year) { 29 } else { 28 }, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    let months = [
+        31,
+        if leap(year) { 29 } else { 28 },
+        31,
+        30,
+        31,
+        30,
+        31,
+        31,
+        30,
+        31,
+        30,
+        31,
+    ];
     if day > months[month - 1] {
         return None;
     }
@@ -81,7 +120,8 @@ fn timestamp(text: &str) -> Option<i64> {
         let previous = year - 1;
         previous * 365 + previous / 4 - previous / 100 + previous / 400
     };
-    let days = before_year(year) - before_year(1970) + months[..month - 1].iter().sum::<i64>() + day - 1;
+    let days =
+        before_year(year) - before_year(1970) + months[..month - 1].iter().sum::<i64>() + day - 1;
     let mut tail = &text[19..];
     let mut ms = 0;
     if let Some(fraction) = tail.strip_prefix('.') {
@@ -140,16 +180,34 @@ fn csv_record(mut input: &str) -> Result<Vec<String>, &'static str> {
         if input.is_empty() {
             return Ok(fields);
         }
-        input = input.strip_prefix(',').ok_or("unexpected text after CSV quote")?;
+        input = input
+            .strip_prefix(',')
+            .ok_or("unexpected text after CSV quote")?;
     }
 }
 
 fn lanl(text: &str) -> Result<Mapped, &'static str> {
     let parts = csv_record(text)?;
-    let [time, origin_user, user, origin_host, host, auth, logon, orientation, outcome] = parts.as_slice()
-    else { return Err("expected nine LANL authentication columns"); };
-    let ts_ms = time.parse::<i64>().ok().filter(|&value| value >= 1)
-        .and_then(|value| value.checked_mul(1000)).ok_or("invalid LANL relative seconds")?;
+    let [
+        time,
+        origin_user,
+        user,
+        origin_host,
+        host,
+        auth,
+        logon,
+        orientation,
+        outcome,
+    ] = parts.as_slice()
+    else {
+        return Err("expected nine LANL authentication columns");
+    };
+    let ts_ms = time
+        .parse::<i64>()
+        .ok()
+        .filter(|&value| value >= 1)
+        .and_then(|value| value.checked_mul(1000))
+        .ok_or("invalid LANL relative seconds")?;
     let event_type = match outcome.as_str() {
         "Success" => "logon_success",
         "Fail" => "logon_failed",
@@ -157,11 +215,19 @@ fn lanl(text: &str) -> Result<Mapped, &'static str> {
         _ => return Err("invalid LANL authentication outcome"),
     };
     let fields = [
-        ("source_user", origin_user), ("user", user), ("source_host", origin_host),
-        ("host", host), ("authentication_type", auth), ("logon_type", logon),
-        ("orientation", orientation), ("outcome", outcome),
-    ].into_iter().filter(|(_, value)| value.as_str() != "?" && !value.is_empty())
-        .map(|(name, value)| (name.into(), Value::String(value.clone()))).collect();
+        ("source_user", origin_user),
+        ("user", user),
+        ("source_host", origin_host),
+        ("host", host),
+        ("authentication_type", auth),
+        ("logon_type", logon),
+        ("orientation", orientation),
+        ("outcome", outcome),
+    ]
+    .into_iter()
+    .filter(|(_, value)| value.as_str() != "?" && !value.is_empty())
+    .map(|(name, value)| (name.into(), Value::String(value.clone())))
+    .collect();
     Ok((ts_ms, "lanl_auth", event_type.into(), fields))
 }
 
@@ -174,7 +240,9 @@ mod tests {
     macro_rules! datetime {
         ($name:ident, $text:literal, $result:expr) => {
             #[test]
-            fn $name() { assert_eq!(timestamp($text), $result); }
+            fn $name() {
+                assert_eq!(timestamp($text), $result);
+            }
         };
     }
     datetime!(epoch, "1970-01-01T00:00:00Z", Some(0));
@@ -195,37 +263,59 @@ mod tests {
 
     #[test]
     fn escaped_csv_fields() {
-        assert_eq!(csv_record(r#"a,"b,c","d""e","#).unwrap(), ["a", "b,c", "d\"e", ""]);
+        assert_eq!(
+            csv_record(r#"a,"b,c","d""e","#).unwrap(),
+            ["a", "b,c", "d\"e", ""]
+        );
     }
     #[test]
-    fn unclosed_csv() { assert!(csv_record("a,\"b").is_err()); }
+    fn unclosed_csv() {
+        assert!(csv_record("a,\"b").is_err());
+    }
     #[test]
-    fn invalid_csv_quote_placement() { assert!(csv_record("a,b\"c").is_err()); }
+    fn invalid_csv_quote_placement() {
+        assert!(csv_record("a,b\"c").is_err());
+    }
     #[test]
-    fn text_after_csv_quote() { assert!(csv_record("a,\"b\"c").is_err()); }
+    fn text_after_csv_quote() {
+        assert!(csv_record("a,\"b\"c").is_err());
+    }
     #[test]
     fn invalid_utf8() {
-        assert_eq!(parse(Mapping::WindowsJsonV1, &[0xff]).unwrap_err(), "invalid UTF-8");
+        assert_eq!(
+            parse(Mapping::WindowsJsonV1, &[0xff]).unwrap_err(),
+            "invalid UTF-8"
+        );
     }
     #[test]
     fn source_schema_rejects_unknown_channel() {
-        assert_eq!(parse(Mapping::WindowsJsonV1, br#"{"Channel":"Unsupported"}"#).unwrap_err(),
-                   "unsupported Windows channel");
+        assert_eq!(
+            parse(Mapping::WindowsJsonV1, br#"{"Channel":"Unsupported"}"#).unwrap_err(),
+            "unsupported Windows channel"
+        );
     }
     #[test]
     fn source_schema_reports_missing_field() {
-        assert_eq!(parse(Mapping::WindowsJsonV1, br#"{"Channel":"Security"}"#).unwrap_err(),
-                   "missing EventID");
+        assert_eq!(
+            parse(Mapping::WindowsJsonV1, br#"{"Channel":"Security"}"#).unwrap_err(),
+            "missing EventID"
+        );
     }
     #[test]
     fn invalid_lanl_timestamp() {
-        for input in [b"0,a,b,c,d,e,f,g,Fail".as_slice(), b"9223372036854775807,a,b,c,d,e,f,g,Fail"] {
-            assert_eq!(parse(Mapping::LanlAuthV1, input).unwrap_err(), "invalid LANL relative seconds");
+        for input in [
+            b"0,a,b,c,d,e,f,g,Fail".as_slice(),
+            b"9223372036854775807,a,b,c,d,e,f,g,Fail",
+        ] {
+            assert_eq!(
+                parse(Mapping::LanlAuthV1, input).unwrap_err(),
+                "invalid LANL relative seconds"
+            );
         }
     }
     #[test]
     fn lanl_unknown_is_not_null() {
-        let (_, _, _, fields) = parse(Mapping::LanlAuthV1,b"1,a,?,c,d,e,f,g,Success").unwrap();
+        let (_, _, _, fields) = parse(Mapping::LanlAuthV1, b"1,a,?,c,d,e,f,g,Success").unwrap();
         assert_eq!(fields.get("user"), None);
         assert_eq!(fields.get("host"), Some(&Value::String("d".into())));
     }

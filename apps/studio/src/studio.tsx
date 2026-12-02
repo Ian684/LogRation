@@ -1,0 +1,199 @@
+import {useEffect, useState} from "react";
+import {createRoot} from "react-dom/client";
+import "./studio.css";
+
+type AlertKey = {rule_id: string; trigger_event_id: number; group_key: unknown[]};
+type Impact = {baseline: number; retained: number; retention: number | null; lost: AlertKey[];
+  new: AlertKey[]; witness_drift: {key: AlertKey; baseline: number[]; candidate: number[]}[]};
+type ImpactRow = {policy_id: string; impact: Impact; backend_actual: string; per_rule: Record<string, Impact>};
+type Cost = {policy_id: string; raw_bytes: number; canonical_bytes: number; hot_bytes: number; kept_events: number};
+type Export = {impacts: {policies: ImpactRow[]}; cost: {policies: Cost[]}};
+type Plan = {mask: number; retained: number; new_alerts: number; hot_bytes: number; policy: unknown};
+type Pareto = {result: {outcome: string; evaluated: number; optimum_proven: boolean; timed_out: boolean;
+  budget_exhausted: boolean; pareto: Plan[]}};
+type Dataset = {id: string; kind: string; records: number; provenance: string; license: string};
+type Rule = {rule_id: string; predicate: object; group_by?: string[];
+  correlation?: {window_ms: number; threshold: number}};
+type Job = {id: string; status: string};
+
+async function request<T>(url: string, config?: RequestInit): Promise<T> {
+  const result = await fetch(url, config);
+  const value = await result.json();
+  if (!result.ok) throw Error(value.error || `HTTP ${result.status}`);
+  return value as T;
+}
+
+const pretty = (value: number) => new Intl.NumberFormat().format(value);
+const post = (data: unknown) => ({method: "POST", headers: {"Content-Type": "application/json"},
+  body: JSON.stringify(data)});
+
+function Studio() {
+  const [data, setData] = useState<Dataset>();
+  const [rules, setRules] = useState<Rule[]>([]);
+  const [tab, setTab] = useState("Replay");
+  const [capability, setCapability] = useState("Checking");
+  const [error, setError] = useState("");
+  const [job, setJob] = useState<Job>();
+  const [result, setResult] = useState<Export>();
+  const [resultRun, setResultRun] = useState("");
+  const [plans, setPlans] = useState<Pareto>();
+  const [planDraft, setPlanDraft] = useState<unknown>();
+  const [drop, setDrop] = useState(false);
+  const [project, setProject] = useState(true);
+  const [protect, setProtect] = useState(false);
+  const [minimum, setMinimum] = useState(90);
+  const [visiblePolicy, setVisiblePolicy] = useState("candidate");
+  const [selected, setSelected] = useState<AlertKey>();
+  const [witness, setWitness] = useState<{id: string; witness: {events: {event_id: number}[];
+    one_minimal: boolean; global_minimal: boolean}}>();
+  const active = job?.status === "running" || job?.status === "canceling";
+
+  useEffect(() => {
+    Promise.all([request<{items: Dataset[]}>("/api/datasets"),
+      request<{items: {rules: Rule[]}[]}>("/api/rules"), request<{fpga: string}>("/api/health")])
+      .then(([datasets, ruleSet, health]) => {
+        setData(datasets.items[0]);
+        setRules(ruleSet.items[0]?.rules ?? []);
+        setCapability(health.fpga);
+      }).catch(reason => setError(String(reason.message)));
+  }, []);
+
+  useEffect(() => {
+    if (!job || !active) return;
+    let ignored = false;
+    const timer = setTimeout(async () => {
+      try {
+        const state = await request<Job>(`/api/jobs/${job.id}`);
+        if (ignored) return;
+        if (state.status === "completed") {
+          const result = await request<Export | Pareto>(`/api/runs/${job.id}/export`);
+          if (ignored) return;
+          if ("result" in result) { setPlans(result); setTab("Optimizer"); }
+          else { setResult(result); setResultRun(job.id); setVisiblePolicy(result.impacts.policies[1]?.policy_id ?? "keep_all"); setTab("Impact"); }
+        } else if (state.status === "failed") {
+          setError("The local job failed before producing a complete run.");
+        }
+        setJob(state);
+      } catch (reason) {
+        if (!ignored) setError(reason instanceof Error ? reason.message : String(reason));
+      }
+    }, 150);
+    return () => {ignored = true; clearTimeout(timer);};
+  }, [job, active]);
+
+  async function submit(kind: "replay" | "optimization", policy?: unknown) {
+    setError("");
+    setSelected(undefined);
+    setWitness(undefined);
+    const filter = drop ? [{action: "drop", when: {and: [
+      {eq: ["source", "windows_security"]}, {eq: ["event_type", "logon_failed"]}]}}] : [];
+    const draft = policy ?? {schema_version: 1, policy_id: "candidate", filters: filter,
+      projection: {remove_fields: project ? ["fields.IpAddress"] : []},
+      protected_constraints: protect ? [{type: "event", when: {eq: ["event_type", "logon_failed"]}}] : []};
+    const body = kind === "replay" ? {policies: [draft]} :
+      {search: {actions: [{type: "remove_field", value: "fields.IpAddress"},
+        {type: "remove_field", value: "fields.host"}, {type: "drop_event_type", value: "logon_failed"}],
+        min_retention_bps: Math.round(minimum * 100), max_new: 0, max_evaluations: 16, timeout_ms: 15000}};
+    const endpoint = kind === "replay" ? "replays" : "optimizations";
+    try { setJob(await request<Job>(`/api/${endpoint}`, post({dataset: "synthetic", rules: "demo", ...body}))); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+  }
+
+  async function cancel() {
+    if (!job) return;
+    try { setJob(await request<Job>(`/api/jobs/${job.id}`, {method: "DELETE"})); }
+    catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+  }
+
+  async function inspectWitness() {
+    if (!resultRun || !selected) return;
+    setError("");
+    try {setWitness(await request(`/api/runs/${resultRun}/witnesses`,
+      post({policy_id: visiblePolicy, key: selected})));}
+    catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+  }
+
+  const impactRow = result?.impacts.policies.find(row => row.policy_id === visiblePolicy);
+  const costRow = result?.cost.policies.find(row => row.policy_id === visiblePolicy);
+  return <>
+    <header className="masthead"><div className="wordmark"><span className="mark" aria-hidden="true">LR</span>LogRation</div>
+      <div className="connection">Local CPU workspace</div>
+    </header>
+    <main>
+      <div className="page-title"><div><h1>Policy replay</h1><p>Compare how retention policies change historical detections.</p></div>
+        <span className="source-tag">Synthetic demo</span>
+      </div>
+      <nav aria-label="Studio sections">
+        {["Replay", "Dataset & rules", "Impact", "Optimizer", "Hardware"].map(name =>
+          <button key={name} aria-current={tab === name ? "page" : undefined} onClick={() => setTab(name)}>{name}</button>)}
+      </nav>
+      {error && <p role="alert" className="error">{error}</p>}
+      {job && <div className="notice" aria-live="polite"><span>Job <code>{job.id}</code> · {job.status}</span>
+        {active && <button onClick={cancel}>Cancel job</button>}
+        {job.status === "completed" && <a href={`/api/runs/${job.id}/export`} download={`logration-${job.id}.json`}>Export JSON</a>}
+      </div>}
+      {tab === "Replay" && <div className="columns">
+        <section><h2>Candidate policy</h2><p>LogRation runs keep-all on the same data and rules.</p>
+          <fieldset><legend>Event and field handling</legend>
+            <label><input type="checkbox" checked={drop} onChange={e => setDrop(e.target.checked)}/> Drop failed Windows logons</label>
+            <label><input type="checkbox" checked={project} onChange={e => setProject(e.target.checked)}/> Remove source IP field</label>
+            <label><input type="checkbox" checked={protect} onChange={e => setProtect(e.target.checked)}/> Protect failed logon events</label>
+          </fieldset><button className="primary" disabled={active || !data} onClick={() => submit("replay")}>Run replay</button>
+        </section><section><h2>Inputs</h2><dl><dt>Dataset</dt><dd>{data?.id ?? "Loading"}</dd>
+          <dt>Events</dt><dd>{data ? pretty(data.records) : "—"}</dd>
+          <dt>Rules</dt><dd>{rules.length || "—"}</dd><dt>Baseline</dt><dd>Keep all events and fields</dd></dl>
+        </section>
+      </div>}
+      {tab === "Dataset & rules" && <div className="columns">
+        <section><h2>Dataset provenance</h2><dl><dt>Dataset</dt><dd>{data?.id}</dd><dt>Type</dt><dd>{data?.kind}</dd>
+          <dt>Origin</dt><dd>{data?.provenance}</dd><dt>Terms</dt><dd>{data?.license}</dd></dl></section>
+        <section><h2>Configured rules</h2>{rules.map(rule => <details key={rule.rule_id}><summary>{rule.rule_id}</summary>
+          {rule.correlation && <p>At least {rule.correlation.threshold} matches in {rule.correlation.window_ms} ms</p>}
+          <pre>{JSON.stringify(rule.predicate, null, 2)}</pre></details>)}</section>
+      </div>}
+      {tab === "Impact" && <section><h2>Detection impact</h2>
+        {!result ? <p>Run a replay to see detection changes.</p> : <>
+          <label>Policy <select value={visiblePolicy} onChange={e => {setVisiblePolicy(e.target.value); setSelected(undefined); setWitness(undefined);}}>
+            {result.impacts.policies.map(row => <option key={row.policy_id}>{row.policy_id}</option>)}</select></label>
+          {impactRow && <><div className="metrics">
+            <div><span>Baseline alerts</span><strong>{pretty(impactRow.impact.baseline)}</strong></div>
+            <div><span>Retained</span><strong>{impactRow.impact.retention === null ? "N/A" : `${(impactRow.impact.retention * 100).toFixed(1)}%`}</strong></div>
+            <div><span>Lost alerts</span><strong>{pretty(impactRow.impact.lost.length)}</strong></div>
+            <div><span>Hot bytes</span><strong>{costRow ? pretty(costRow.hot_bytes) : "—"}</strong></div>
+          </div>
+          <table><thead><tr><th>Rule</th><th>Lost</th><th>Retained</th><th>New</th><th>Witness changes</th></tr></thead>
+            <tbody>{Object.entries(impactRow.per_rule).map(([name, value]) =>
+              <tr key={name}><th>{name}</th><td>{value.lost.length}</td><td>{value.retained}</td>
+                <td>{value.new.length}</td><td>{value.witness_drift.length}</td></tr>)}</tbody></table>
+          <h3>Lost alert evidence</h3>
+          {impactRow.impact.lost.length === 0 ? <p>No lost keys for this policy.</p> :
+            <div className="lost">{impactRow.impact.lost.map(key => <button key={JSON.stringify(key)}
+              onClick={() => {setSelected(key); setWitness(undefined);}}>{key.rule_id} · event {key.trigger_event_id}</button>)}</div>}
+          {selected && <><pre aria-label="Selected lost alert">{JSON.stringify(selected, null, 2)}</pre>
+            <button onClick={inspectWitness}>Minimize witness</button></>}
+          {witness && <><p>Events {witness.witness.events.map(item => item.event_id).join(", ")} ·
+            {witness.witness.global_minimal ? " global minimum" : witness.witness.one_minimal ? " single-event minimal" : " search bounded"}</p>
+            <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a></>}
+          </>}
+        </>}
+      </section>}
+      {tab === "Optimizer" && <section><h2>Policy budget search</h2>
+        <div className="inline"><label>Minimum retention (%) <input type="number" min={0} max={100}
+          value={minimum} onChange={event => setMinimum(event.currentTarget.valueAsNumber)}/></label>
+          <button className="primary" disabled={active || !(minimum >= 0 && minimum <= 100)}
+            onClick={() => submit("optimization")}>Find policies</button></div>
+        {plans && <><p>{plans.result.evaluated} evaluated · {plans.result.outcome}</p>
+          {plans.result.pareto.length === 0 ? <p>No feasible policy in the evaluated set.</p> :
+            <table><thead><tr><th>Hot bytes</th><th>Retained alerts</th><th>New alerts</th><th>Policy</th></tr></thead>
+              <tbody>{plans.result.pareto.map(plan => <tr key={plan.mask}><td>{pretty(plan.hot_bytes)}</td>
+                <td>{plan.retained}</td><td>{plan.new_alerts}</td><td><button onClick={() => setPlanDraft(plan.policy)}>Inspect</button>
+                  <button disabled={active} onClick={() => submit("replay", plan.policy)}>Replay</button></td></tr>)}</tbody></table>}
+          {planDraft != null && <pre>{JSON.stringify(planDraft, null, 2)}</pre>}</>}
+      </section>}
+      {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {capability}</p>
+        <p>Studio replays use the local CPU. No FPGA throughput or timing results are available in this session.</p></section>}
+    </main>
+  </>;
+}
+
+createRoot(document.getElementById("root")!).render(<Studio/>);

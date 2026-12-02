@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "D:/Xilinx/Vivado/2022.2/bin/unwrapped/win64.o/vivado.exe",
+    "-mode",
+    "batch",
+    "-nolog",
+    "-nojournal",
+    "-source",
+    "scripts/probe_part.tcl"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 30.0
+}

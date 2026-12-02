@@ -66,7 +66,7 @@ def capture(argv, phase, task, timeout, directory=EVIDENCE, inputs=(), backend_a
     write_json(staging / "command.json", command)
     write_json(staging / "running.json", {"run_id": run_id, "started_at": start.isoformat(),
                                         "phase": phase, "task": task})
-    input_hashes = [{"id": str(path.relative_to(ROOT)), "sha256": digest(path), "bytes": path.stat().st_size}
+    input_hashes = [{"id": path.relative_to(ROOT).as_posix(), "sha256": digest(path), "bytes": path.stat().st_size}
                     for path in inputs]
     elapsed_start = monotonic()
     reason = None
@@ -83,7 +83,8 @@ def capture(argv, phase, task, timeout, directory=EVIDENCE, inputs=(), backend_a
             except subprocess.TimeoutExpired:
                 status, reason, runner_code = "FAIL", "Timeout", 124
             except OSError as exc:
-                status, reason, runner_code = "BLOCKED", f"Failed to start executable (errno {exc.errno})", 126
+                platform_error = f", winerror {exc.winerror}" if getattr(exc, "winerror", None) else ""
+                status, reason, runner_code = "BLOCKED", f"Failed to start executable (errno {exc.errno}{platform_error})", 126
     results = {"status": status, "exit_code": code, "runner_exit_code": runner_code,
                "elapsed_seconds": monotonic() - elapsed_start, "reason": reason}
     manifest = {

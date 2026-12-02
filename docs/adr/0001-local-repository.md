@@ -1,3 +1,4 @@
 # 0001. Isolated local repository
 
-The original handoff refers to Fault-V. LogRation uses its own local repository under E:/Codex. Existing repositories, remotes and system configuration are outside this change.
+LogRation uses its own local repository at E:/Codex/LogRation. Its source,
+configuration, evidence and release artifacts belong to that repository.

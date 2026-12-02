@@ -1,0 +1,26 @@
+RTL profile P1/G4/K4 raw artifacts: build\rtl\p1-49wcwhu2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/unpack.sv" into library work
+INFO: [VRFC 10-311] analyzing module unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/control/registers.sv" into library work
+INFO: [VRFC 10-311] analyzing module registers
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/top/logration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module logration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_engine
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: D:\Xilinx\Vivado\2022.2\bin\unwrapped\win64.o\xelab.exe work.tb_engine --snapshot tb_engine --log E:\Codex\LogRation\build\rtl\p1-49wcwhu2\xelab.log 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+ERROR: [XSIM 43-4099] "E:/Codex/LogRation/rtl/core/policy_engine.sv" Line 1. Module policy_engine(P=1,G=4,KMAX=4) doesn't have a timescale but at least one module in design has a timescale.

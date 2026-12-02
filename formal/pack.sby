@@ -1,0 +1,19 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+cover: mode cover
+depth 64
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv pack.sv pack_formal.sv
+prep -top pack_formal
+
+[files]
+rtl/stream/pack.sv
+formal/pack_formal.sv

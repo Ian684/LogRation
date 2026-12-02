@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "-p",
+    "logration",
+    "--test",
+    "studio_routes",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "D:/Xilinx/Vivado/2022.2/tps/mingw/6.2.0/win64.o/nt/bin/gcc.exe",
+    "--version"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 25.0
+}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T081555.712670Z-87e6e5569084",
+  "phase": "P09",
+  "task": "P09.1",
+  "started_at": "2026-12-02T08:15:55.712670+00:00",
+  "ended_at": "2026-12-02T08:15:55.842182+00:00",
+  "status": "BLOCKED",
+  "exit_code": null,
+  "git_commit": "1e3995edfac783582e2bcfa8329c81cf9d0b24e9",
+  "dirty_diff_sha256": "9f3243ea918871c3fcf59d5937707903ebed7bcb052243db552011e80d0eeb87",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "ef8dcb37d11cf736fe4e260caa83d4575bc10747ada293f7e9ce9780cf40c463",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [
+    "Failed to start executable (errno 22)"
+  ],
+  "artifacts": []
+}

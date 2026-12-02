@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cargo",
+    "run",
+    "--release",
+    "--offline",
+    "--locked",
+    "-p",
+    "logration-hw-protocol",
+    "--example",
+    "kernel_bench"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

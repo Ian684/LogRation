@@ -1,0 +1,33 @@
+test_batch_bound_and_empty (test_board_protocol.BoardProtocolTests.test_batch_bound_and_empty) ... ok
+test_invalid_group_and_mask (test_board_protocol.BoardProtocolTests.test_invalid_group_and_mask) ... ok
+test_output_errors_are_not_success (test_board_protocol.BoardProtocolTests.test_output_errors_are_not_success) ... ok
+test_python36_syntax (test_board_protocol.BoardProtocolTests.test_python36_syntax) ... ok
+test_repeated_tag_across_batches (test_board_protocol.BoardProtocolTests.test_repeated_tag_across_batches) ... ok
+test_valid_input_output (test_board_protocol.BoardProtocolTests.test_valid_input_output) ... ok
+test_failed_command_keeps_exit_code_and_stderr (test_evidence.EvidenceTests.test_failed_command_keeps_exit_code_and_stderr) ... ok
+test_missing_tool (test_evidence.EvidenceTests.test_missing_tool) ... ok
+test_path_escape (test_evidence.EvidenceTests.test_path_escape) ... ok
+test_success_and_tampering (test_evidence.EvidenceTests.test_success_and_tampering) ... ok
+test_timeout (test_evidence.EvidenceTests.test_timeout) ... ok
+test_dry_run (test_fetch_datasets.FetchTests.test_dry_run) ... ok
+test_mismatch_retains_diagnostic (test_fetch_datasets.FetchTests.test_mismatch_retains_diagnostic) ... ok
+test_rejects_large_file (test_fetch_datasets.FetchTests.test_rejects_large_file) ... ok
+test_rejects_traversal (test_fetch_datasets.FetchTests.test_rejects_traversal) ... ok
+test_resumes_exact_range (test_fetch_datasets.FetchTests.test_resumes_exact_range) ... ERROR
+
+======================================================================
+ERROR: test_resumes_exact_range (test_fetch_datasets.FetchTests.test_resumes_exact_range)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\tests\test_fetch_datasets.py", line 46, in test_resumes_exact_range
+    fetch(self.manifest, self.directory, 6, True, False, lambda request, **kwargs: Reply(b"def"))
+  File "E:\Codex\LogRation\scripts\fetch_datasets.py", line 85, in fetch
+    target.hardlink_to(part)
+  File "C:\Users\anton\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1396, in hardlink_to
+    os.link(target, self)
+PermissionError: [WinError 5] ¦s¨ú³Q©Ú¡C: 'E:\\Codex\\LogRation\\build\\tmpgoe3mbhm\\sample.bin.part' -> 'E:\\Codex\\LogRation\\build\\tmpgoe3mbhm\\sample.bin'
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.410s
+
+FAILED (errors=1)

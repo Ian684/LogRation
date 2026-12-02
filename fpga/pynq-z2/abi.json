@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "data_width_bits": 64,
+  "input_beats": 4,
+  "output_beats": 2,
+  "endianness": "little",
+  "registers": {
+    "CTRL": 0, "STATUS": 4, "ABI_VERSION": 8, "BUILD_ID_LO": 12,
+    "BUILD_ID_HI": 16, "PARAM_P": 20, "PARAM_G": 24, "PARAM_KMAX": 28,
+    "W_LO": 32, "W_HI": 36, "K": 40, "ACTIVE_MASK": 44, "BATCH_EVENTS": 48,
+    "ERROR_CODE": 52, "IN_COUNT_LO": 56, "IN_COUNT_HI": 60, "OUT_COUNT_LO": 64,
+    "OUT_COUNT_HI": 68, "CYCLES_LO": 72, "CYCLES_HI": 76
+  },
+  "ctrl": {"START_JOB": 1, "CLEAR": 2, "ABORT": 4, "START_BATCH": 8},
+  "status": {"IDLE": 1, "BUSY": 2, "ERROR": 4, "DONE": 8, "JOB_READY": 16},
+  "errors": {"OK": 0, "BAD_GROUP": 1, "BAD_MASK": 2, "BAD_TIME": 3,
+             "BAD_FRAME": 4, "BAD_CONFIG": 5, "INTERNAL_ERROR": 6}
+}

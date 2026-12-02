@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_abi.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

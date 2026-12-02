@@ -1,0 +1,58 @@
+# LogRation
+
+LogRation compares offline security telemetry retention policies against
+the alerts produced from the same historical events and rules.
+
+The current local preview covers Windows JSONL and LANL authentication CSV
+normalization, restricted Sigma compilation, native count and ordered
+correlation, CPU replay, impact, Pareto search and replayable witnesses.
+The Studio serves the same CPU analysis pipeline on localhost. See
+[STATUS.md](STATUS.md) for the phase and hardware gates.
+
+## CPU quickstart
+
+Use Python 3.12, the pinned Rust toolchain, and Node/npm for Studio.
+From the repository root:
+
+```powershell
+cargo build --locked
+cargo run --locked -p logration -- inspect datasets/fixtures/synthetic/manifest.json
+New-Item -ItemType Directory -Force build | Out-Null
+cargo run --locked -p logration -- replay --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/first-replay
+python scripts/run.py verify --tier software
+python scripts/run.py evidence-verify
+```
+
+Use a fresh output path each time. The CLI writes alerts, impact, cost and
+run metadata to the selected run directory. The demo fixture is synthetic.
+The [LANL documentation preview](datasets/README.md) is a separate set of
+three published records.
+
+## Studio
+
+```powershell
+npm ci --prefix apps/studio --ignore-scripts
+npm run build --prefix apps/studio
+cargo run --locked -p logration -- serve --port 8765
+```
+
+Open http://127.0.0.1:8765 on the same machine. The current catalog includes
+the synthetic demo and two native rules. Choose a candidate retention
+policy, replay, inspect a lost key, minimize its witness or search for a
+Pareto plan. The API is described in [docs/api.md](docs/api.md).
+
+## Verification
+
+- [Semantics](docs/spec/SEMANTICS.md) and [acceptance](docs/spec/ACCEPTANCE.md)
+- [Hardware ABI and controls](docs/spec/HARDWARE.md)
+- [Benchmark boundaries and results](docs/results/benchmark.md)
+- [Related work](RELATED_WORK.md) and [third-party terms](docs/third-party.md)
+- [Requirement status and evidence](docs/spec/REQUIREMENTS_TRACEABILITY.md)
+
+FPGA builds target Vivado 2022.2 and its installed PYNQ-Z2 board preset.
+The local current status is documented with actual vendor tool receipts.
+No tested overlay is bundled. See [docs/board.md](docs/board.md) for
+preconditions and supported analysis boundaries.
+
+This is a local engineering preview. Original-code licensing is awaiting
+the user's decision. See [NOTICE](NOTICE) for the included source material.

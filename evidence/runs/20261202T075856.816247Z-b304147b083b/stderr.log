@@ -1,0 +1,52 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-replay v0.1.0 (E:\Codex\LogRation\crates\replay)
+error[E0308]: mismatched types
+  --> crates\replay\src\predicate.rs:35:73
+   |
+35 |         Contains(path, needle) => text(event, path, needle, ascii_fold, str::contains),
+   |                                   ----                                  ^^^^^^^^^^^^^ one type is more general than the other
+   |                                   |
+   |                                   arguments to this function are incorrect
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a _, &'b str) -> _`
+                 found fn item `for<'a> fn(&'a _, _) -> _ {core::str::<impl str>::contains::<_>}`
+note: function defined here
+  --> crates\replay\src\predicate.rs:86:4
+   |
+86 | fn text(event: &Event, path: &str, needle: &str, fold: bool, check: fn(&str, &str) -> bool) -> Truth {
+   |    ^^^^                                                      -----------------------------
+
+error[E0308]: mismatched types
+  --> crates\replay\src\predicate.rs:36:75
+   |
+36 |         Startswith(path, needle) => text(event, path, needle, ascii_fold, str::starts_with),
+   |                                     ----                                  ^^^^^^^^^^^^^^^^ one type is more general than the other
+   |                                     |
+   |                                     arguments to this function are incorrect
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a _, &'b str) -> _`
+                 found fn item `for<'a> fn(&'a _, _) -> _ {core::str::<impl str>::starts_with::<_>}`
+note: function defined here
+  --> crates\replay\src\predicate.rs:86:4
+   |
+86 | fn text(event: &Event, path: &str, needle: &str, fold: bool, check: fn(&str, &str) -> bool) -> Truth {
+   |    ^^^^                                                      -----------------------------
+
+error[E0308]: mismatched types
+  --> crates\replay\src\predicate.rs:37:73
+   |
+37 |         Endswith(path, needle) => text(event, path, needle, ascii_fold, str::ends_with),
+   |                                   ----                                  ^^^^^^^^^^^^^^ one type is more general than the other
+   |                                   |
+   |                                   arguments to this function are incorrect
+   |
+   = note: expected fn pointer `for<'a, 'b> fn(&'a _, &'b str) -> _`
+                 found fn item `for<'a> fn(&'a _, _) -> _ {core::str::<impl str>::ends_with::<_>}`
+note: function defined here
+  --> crates\replay\src\predicate.rs:86:4
+   |
+86 | fn text(event: &Event, path: &str, needle: &str, fold: bool, check: fn(&str, &str) -> bool) -> Truth {
+   |    ^^^^                                                      -----------------------------
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `logration-replay` (lib) due to 3 previous errors

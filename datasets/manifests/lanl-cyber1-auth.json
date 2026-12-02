@@ -1,0 +1,18 @@
+{
+  "source": "LANL Comprehensive, Multi-Source Cyber-Security Events",
+  "url": "https://csr.lanl.gov/data/cyber1/",
+  "file": "auth.txt.gz",
+  "version": "10.17021/1179829",
+  "license": "LANL copyright and neighboring-rights waiver to the extent permitted by law",
+  "citation": "Alexander D. Kent (2015), Comprehensive, Multi-Source Cyber-Security Events",
+  "bytes": null,
+  "published_size": "7.2G",
+  "expected_sha256": null,
+  "computed_sha256": null,
+  "retrieved_at": null,
+  "format": "gzip containing headerless CSV",
+  "mapping_version": "lanl_auth_v1",
+  "selection": null,
+  "split": null,
+  "limit": "Published auth archive exceeds default cap and official download requires a usage form. Public documentation preview is tracked separately."
+}

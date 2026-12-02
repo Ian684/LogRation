@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_studio.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

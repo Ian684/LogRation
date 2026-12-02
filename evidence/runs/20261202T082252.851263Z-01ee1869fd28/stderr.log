@@ -1,0 +1,13 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.05s
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\preview_datasets.py", line 54, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\preview_datasets.py", line 49, in main
+    "impacts":json.loads((result / "impacts.json").read_text()),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\anton\AppData\Local\Programs\Python\Python312\Lib\pathlib.py", line 1028, in read_text
+    return f.read()
+           ^^^^^^^^
+UnicodeDecodeError: 'cp950' codec can't decode byte 0xe6 in position 4374: illegal multibyte sequence

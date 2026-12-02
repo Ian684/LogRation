@@ -12,8 +12,21 @@ PHASES = {
     "P00": ["python", "-m", "unittest", "discover", "-s", "tests", "-v"],
     "P01": ["python", "scripts/verify_specs.py"],
     "P02": ["python", "scripts/verify_ingest.py"],
+    "P03": ["python", "scripts/verify_replay.py", "--cases", "100"],
+    "P04": ["python", "scripts/verify_replay.py", "--cases", "200"],
+    "P05": ["python", "scripts/verify_optimize.py"],
+    "P06": ["python", "scripts/preview_datasets.py"],
+    "P07": ["cargo", "run", "--release", "--offline", "--locked", "-p", "logration-hw-protocol", "--example", "kernel_bench"],
+    "P08": ["python", "scripts/verify_abi.py"],
+    "P09": ["python", "scripts/run_rtl.py"],
+    "P14": ["python", "scripts/verify_studio.py"],
 }
-TIERS = {}
+TIERS = {
+    ("software", False): ["python", "scripts/verify_software.py"],
+    ("rtl", False): ["python", "scripts/run_rtl.py"],
+    ("rtl", True): ["python", "scripts/run_rtl.py", "--full"],
+    ("formal", False): ["python", "scripts/run_formal.py"],
+}
 
 
 def main():
@@ -27,6 +40,16 @@ def main():
     tier = modes.add_parser("verify")
     tier.add_argument("--tier", choices=("software", "rtl", "formal"), required=True)
     tier.add_argument("--full", action="store_true")
+    fpga = modes.add_parser("fpga-build")
+    fpga.add_argument("--profile", required=True)
+    fpga.add_argument("--timeout", type=int, default=7200)
+    board = modes.add_parser("board-test")
+    board.add_argument("--profile", required=True, choices=["local"])
+    board.add_argument("--confirm-board", action="store_true")
+    benchmark = modes.add_parser("benchmark")
+    benchmark.add_argument("--suite", choices=("public", "synthetic"), required=True)
+    benchmark.add_argument("--backend", choices=("cpu", "fpga"), required=True)
+    benchmark.add_argument("--confirm-board", action="store_true")
     check = modes.add_parser("exec", help="Capture a specific local command without using a shell")
     check.add_argument("--phase", required=True)
     check.add_argument("--task", required=True)
@@ -47,7 +70,24 @@ def main():
             return 1
         print(f"Verified {len(entries)} evidence runs")
         return 0
-    if args.mode == "exec":
+    if args.mode == "fpga-build":
+        argv = ["python", "scripts/build_fpga.py", "--profile", args.profile, "--timeout", str(args.timeout)]
+        phase_id, task, timeout, inputs = "P11", "P11.3", args.timeout + 60, []
+    elif args.mode == "board-test":
+        argv = ["python", "scripts/board_test.py", "--profile", args.profile]
+        if args.confirm_board:
+            argv.append("--confirm-board")
+        phase_id, task, timeout, inputs = "P12", "P12.3", 60, []
+    elif args.mode == "benchmark":
+        if args.backend == "fpga":
+            print("BLOCKED: verified overlay and same-board CPU comparison are unavailable", file=sys.stderr)
+            return 2
+        if args.suite == "public":
+            print("BLOCKED: no frozen representative public benchmark acquired", file=sys.stderr)
+            return 2
+        argv = PHASES["P07"]
+        phase_id, task, timeout, inputs = "P07", "P07.2", 300, []
+    elif args.mode == "exec":
         argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
         inputs = [path.resolve() for path in args.input]
         if not argv or not 0 < args.timeout < float("inf"):

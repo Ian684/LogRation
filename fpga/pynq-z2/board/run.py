@@ -1,0 +1,163 @@
+"""Run a verified profile on a board explicitly delegated to this job."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import time
+
+import abi
+import protocol
+
+DMA_OFFSETS = (0, 0x30)
+DMA_ERROR_BITS = 0x770
+
+
+def digest(path):
+    checksum = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            checksum.update(block)
+    return checksum.hexdigest()
+
+
+def wait_until(check, timeout):
+    end = time.monotonic() + timeout
+    while not check():
+        if time.monotonic() >= end:
+            raise TimeoutError("finite hardware wait expired")
+        time.sleep(0.0002)
+
+
+def reg64(read, low, high):
+    return read(low) | read(high) << 32
+
+
+def run(directory, configuration, timeout):
+    from pynq import Overlay, allocate
+    import numpy as np
+
+    bit, hwh = directory / "logration.bit", directory / "logration.hwh"
+    for path in (bit, hwh):
+        if digest(path) != configuration["hashes"][path.name]:
+            raise ValueError("overlay files do not match the verified build receipt")
+    p, g, kmax = (configuration[name] for name in ("policies", "groups", "kmax"))
+    k, window, active = (configuration[name] for name in ("threshold", "window_ms", "active_mask"))
+    if not 1 <= k <= kmax or not 0 <= window < 1 << 64:
+        raise ValueError("invalid window or threshold")
+    seen = set()
+    previous = None
+    batches = []
+    for index, desc in enumerate(configuration["batches"]):
+        path = directory / ("batch-{}.bin".format(index))
+        send_bytes, output_bytes = protocol.transfer_bounds(desc["events"], configuration["dma_length_width"])
+        if path.stat().st_size != send_bytes or digest(path) != desc["sha256"]:
+            raise ValueError("batch file size or hash differs from input manifest")
+        record = path.read_bytes()
+        ids, previous = protocol.input_records(record, p, g, active, previous, seen)
+        batches.append((record, ids, output_bytes))
+    if not batches:
+        raise ValueError("no batches provided")
+
+    overlay = Overlay(str(bit), download=False)
+    ips = overlay.ip_dict
+    for item in ("engine", "dma"):
+        if ips[item]["phys_addr"] != configuration["addresses"][item]:
+            raise ValueError("unexpected hardware handoff address")
+    hardware_width = int(ips["dma"]["parameters"]["c_sg_length_width"])
+    if hardware_width != configuration["dma_length_width"]:
+        raise ValueError("unexpected DMA length width")
+    overlay.download()
+    engine, dma = overlay.engine, overlay.dma
+    engine_profile = (engine.read(abi.REG_ABI_VERSION), engine.read(abi.REG_PARAM_P),
+                      engine.read(abi.REG_PARAM_G), engine.read(abi.REG_PARAM_KMAX),
+                      reg64(engine.read, abi.REG_BUILD_ID_LO, abi.REG_BUILD_ID_HI))
+    if engine_profile != (abi.ABI_VERSION, p, g, kmax, int(configuration["build_id"], 16)):
+        raise RuntimeError("FPGA reported unexpected ABI, parameters or build identity")
+
+    def check_engine(flag):
+        status = engine.read(abi.REG_STATUS)
+        if status & abi.STATUS_ERROR:
+            raise RuntimeError("engine error {}".format(engine.read(abi.REG_ERROR_CODE)))
+        return status & flag
+
+    def dma_idle():
+        states = [dma.mmio.read(offset + 4) for offset in DMA_OFFSETS]
+        if any(status & DMA_ERROR_BITS for status in states):
+            raise RuntimeError("DMA reported channel error")
+        return all(status & 2 for status in states)
+
+    engine.write(abi.REG_CTRL, abi.CTRL_CLEAR)
+    wait_until(lambda: check_engine(abi.STATUS_IDLE), timeout)
+    for reg, value in ((abi.REG_W_LO, window & 0xffffffff), (abi.REG_W_HI, window >> 32),
+                       (abi.REG_K, k), (abi.REG_ACTIVE_MASK, active)):
+        engine.write(reg, value)
+    engine.write(abi.REG_CTRL, abi.CTRL_START_JOB)
+    wait_until(lambda: check_engine(abi.STATUS_JOB_READY), timeout)
+    outputs = []
+    events = 0
+    for index, (record, ids, output_bytes) in enumerate(batches):
+        send = allocate(shape=(len(record),), dtype=np.uint8)
+        receive = allocate(shape=(output_bytes,), dtype=np.uint8)
+        launched = False
+        try:
+            if send.physical_address % 8 or receive.physical_address % 8:
+                raise RuntimeError("DMA buffers must be 64-bit aligned")
+            send[:] = np.frombuffer(record, dtype=np.uint8)
+            engine.write(abi.REG_BATCH_EVENTS, len(ids))
+            started = time.perf_counter()
+            launched = True
+            dma.recvchannel.transfer(receive)
+            engine.write(abi.REG_CTRL, abi.CTRL_START_BATCH)
+            dma.sendchannel.transfer(send)
+            def complete():
+                done = check_engine(abi.STATUS_DONE)
+                return dma_idle() and done
+            wait_until(complete, timeout)
+            launched = False
+            receive.invalidate()
+            actual = receive.tobytes()
+            protocol.verify_output(actual, ids, active)
+            expected = (directory / ("expected-{}.bin".format(index))).read_bytes()
+            with (directory / ("actual-{}.bin".format(index))).open("xb") as raw:
+                raw.write(actual)
+            if actual != expected:
+                raise RuntimeError("board output differs from expected per-record masks")
+            events += len(ids)
+            for lo, hi in ((abi.REG_IN_COUNT_LO, abi.REG_IN_COUNT_HI), (abi.REG_OUT_COUNT_LO, abi.REG_OUT_COUNT_HI)):
+                if reg64(engine.read, lo, hi) != events:
+                    raise RuntimeError("engine counters disagree with completed transfers")
+            outputs.append({"index":index,"events":len(ids),"elapsed_ns":int((time.perf_counter()-started)*1e9),
+                            "cycles_total":reg64(engine.read, abi.REG_CYCLES_LO, abi.REG_CYCLES_HI)})
+        except BaseException:
+            if launched:
+                engine.write(abi.REG_CTRL, abi.CTRL_ABORT)
+                for offset in DMA_OFFSETS:
+                    dma.mmio.write(offset, 0)
+                try:
+                    wait_until(lambda: all(dma.mmio.read(offset+4) & 1 for offset in DMA_OFFSETS), timeout)
+                    launched = False
+                except TimeoutError:
+                    print("DMA halt unconfirmed. Buffers retained. Operator recovery required.", flush=True)
+                    while not all(dma.mmio.read(offset+4) & 1 for offset in DMA_OFFSETS):
+                        time.sleep(1)
+                    launched = False
+            raise
+        finally:
+            if not launched:
+                send.freebuffer()
+                receive.freebuffer()
+    return {"events":events,"batches":outputs,"build_id":configuration["build_id"],"backend_actual":"fpga"}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--authorize-overlay", action="store_true", required=True)
+    parser.add_argument("--timeout", type=float, default=10)
+    args = parser.parse_args()
+    manifest = json.loads(Path("job.json").read_text(encoding="utf-8"))
+    print(json.dumps(run(Path("."), manifest, args.timeout)))
+
+
+if __name__ == "__main__":
+    main()

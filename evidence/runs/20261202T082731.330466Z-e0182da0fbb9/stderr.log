@@ -1,0 +1,4 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.98s
+     Running tests\studio_routes.rs (target\debug\build\logration/e8ca14c2c27f1ba3\out\studio_routes-e8ca14c2c27f1ba3.exe)

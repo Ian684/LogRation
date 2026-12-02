@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_replay.py",
+    "--cases",
+    "100"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

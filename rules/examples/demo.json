@@ -1,0 +1,16 @@
+[
+  {
+    "schema_version": 1,
+    "rule_id": "failed_logon",
+    "version": 1,
+    "predicate": {"eq": ["event_type", "logon_failed"]}
+  },
+  {
+    "schema_version": 1,
+    "rule_id": "two_failed_logons",
+    "version": 1,
+    "predicate": {"eq": ["event_type", "logon_failed"]},
+    "group_by": ["fields.user"],
+    "correlation": {"type":"event_count","threshold":2,"window_ms":1000,"comparator":"gte"}
+  }
+]
