@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T145012.186000Z-ebcf1a2e898e",
+  "phase": "P16",
+  "task": "P16.1.audit-evidence-links",
+  "started_at": "2026-12-02T14:50:12.186000+00:00",
+  "ended_at": "2026-12-02T14:50:12.722598+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "41713c5ce22b2c9b483126b30d19f82c8f53ff4b",
+  "dirty_diff_sha256": "944969187388b77b46876e867503cb2d339cf1281805702bf52a5d71985db3fe",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "EXECUTION_PLAN.md",
+      "sha256": "eb2cefd384e71debc23e1d207e1897bf000d6e7baba2c406abe99753ad234a72",
+      "bytes": 77427
+    },
+    {
+      "id": "docs/spec/REQUIREMENTS_TRACEABILITY.md",
+      "sha256": "4e122ee07466bf0cc497ab63d1e87f0657f4c145c609c9b984e08bfc84be4d97",
+      "bytes": 5089
+    },
+    {
+      "id": "TASKS.md",
+      "sha256": "7c72bd7af95c14bacb76f200f94c5a9f3fcf1bfc5c72ac96c16ddcba48c5f42c",
+      "bytes": 12097
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "1630ad925654a0de8cb8247cb552cdcb112f4d6ff7f380d05f3dec91d6cf0fef",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}
