@@ -50,5 +50,5 @@
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed; clean RTL pending | 20261202T084132.868887Z-361577b699e7 | Verify RTL when the simulator can execute |
 | P16.1 | P00–P15 | IN_PROGRESS | Claim ledger and traceability with original gate disposition | 20261202T084653.448041Z-e00e9780f9a6 | Complete release-gate checks when prerequisites are available |
-| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Windows engineering preview, packaged executable and CPU smoke; formal release pending | 20261202T084418.968573Z-ec408b78412d | Verify new snapshot archive; see README and FINAL_REPORT.md |
+| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Verified Windows engineering preview with 143 files and extracted CPU demo; formal release pending | 20261202T084753.400670Z-6bb02bf1cb6e | See STATUS.md, README and FINAL_REPORT.md |
 | P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |

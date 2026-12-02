@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T08:47:00Z.
+- Last update (UTC): 2026-12-02T08:48:00Z.
 - Branch: `log-ration`, isolated local worktree. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - Last successful acceptance: `python scripts/run.py phase P00`, five runner tests, evidence `20261202T074158.193167Z-393e3c3cdb3c`.
@@ -13,4 +13,5 @@
 - G09: BLOCKED. All four Vivado simulator profiles reached elaboration; native GCC fails Windows start with error 623. A separate syntax-only check passed (`20261202T083326.884762Z-4afcab03d479`). G10 formal tool check blocked on SBY/Yosys/Z3. G11 Vivado part probe could not load `librdi_tcltasks.dll`. G12/G13 require a verified overlay, authorized hardware and frozen workloads.
 - G14: BLOCKED on browser verification. HTTP from the sandbox returned WinError 10013, and the in-app browser timed out. Axum routes through the actual CLI, including a real persisted replay/witness, passed in process.
 - Clean detached Windows checkout `80ee091` rebuilt the Studio and software, reproduced the CPU demo and verified evidence in `20261202T084132.868887Z-361577b699e7`. The ordinary local clone initially failed to start the Git POSIX shell. The detached Git worktree avoids that dependency. Clippy remains blocked on access to `CARGO_MANIFEST_DIR` (`20261202T084323.584532Z-8bb33bdb7f45`).
-- Next: verify the packaged local preview, then rerun public-data, RTL/formal and browser gates when their environment prerequisites are available. Full requirements and remaining issues are in `docs/spec/REQUIREMENTS_TRACEABILITY.md`.
+- Local Windows preview: `build/deliverables/LogRation-0.1.0-windows-preview-8e185f1a.zip` from source commit `8e185f1`. ZIP CRC and hashes for 143 files passed. The extracted release binary replayed the synthetic fixture with 21 baseline alerts. Evidence `20261202T084753.400670Z-6bb02bf1cb6e`. The workspace keeps the raw receipts separately.
+- Next: resume public rule/data intake when the approved download path is available. Remaining engineering work includes Studio import/pagination, pipeline profiling, full RTL formal/mutation checks and board deployment verification. See `docs/spec/REQUIREMENTS_TRACEABILITY.md`.
