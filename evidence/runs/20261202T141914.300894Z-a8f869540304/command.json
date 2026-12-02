@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/compare-physical-fpga-boundaries.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

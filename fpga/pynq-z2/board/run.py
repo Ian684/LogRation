@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 import xml.etree.ElementTree as ET
@@ -23,6 +24,8 @@ def digest(path):
 
 
 def wait_until(check, timeout):
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("hardware wait requires a finite positive timeout")
     end = time.monotonic() + timeout
     while not check():
         if time.monotonic() >= end:
@@ -141,7 +144,11 @@ def run(directory, configuration, timeout, runtime=None, batches=None, retain_ac
     events = 0
     for index, (record, ids, expected) in enumerate(batches):
         send = allocate(shape=(len(record),), dtype=np.uint8)
-        receive = allocate(shape=(len(expected),), dtype=np.uint8)
+        try:
+            receive = allocate(shape=(len(expected),), dtype=np.uint8)
+        except BaseException:
+            send.freebuffer()
+            raise
         launched = False
         try:
             if send.physical_address % 8 or receive.physical_address % 8:

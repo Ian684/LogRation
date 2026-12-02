@@ -39,7 +39,7 @@ def describe(times, events):
             "events_per_second":events * 1e9 / median(times)}
 
 
-def summarize_e2e(raw, job, build_id, optimizer=False):
+def summarize_e2e(raw, job, build_id, optimizer=False, iterations=ITERATIONS):
     backends = ("cpu_optimizer", "fpga") if optimizer else ("cpu_scalar", "cpu_mixed", "fpga")
     series = {name: {} for name in backends}
     hashes = set()
@@ -52,12 +52,12 @@ def summarize_e2e(raw, job, build_id, optimizer=False):
         group[repetition] = duration
     require(len(hashes) == 1, "the end-to-end reports differ across trials")
     for group in series.values():
-        require(set(group) == set(range(ITERATIONS)), "missing or unpaired end-to-end samples")
-    samples = {name: [group[i] for i in range(ITERATIONS)] for name, group in series.items()}
+        require(set(group) == set(range(iterations)), "missing or unpaired end-to-end samples")
+    samples = {name: [group[i] for i in range(iterations)] for name, group in series.items()}
     fastest = min(backends[:-1], key=lambda backend: median(samples[backend]))
     result = {"case":job["case"], "boundary":"exact_optimizer" if optimizer else "canonical_to_report",
               "fastest_arm":fastest,
-              "measurements":ITERATIONS, "report_sha256":hashes.pop(),
+              "measurements":iterations, "report_sha256":hashes.pop(),
               "timings":{name:describe(times, job["events"]) for name, times in samples.items()},
               **summarize(samples[fastest], samples["fpga"])}
     return {"raw_csv_sha256":sha256(raw.encode()).hexdigest(), "samples":sum(map(len, series.values())),
@@ -88,7 +88,11 @@ def main():
     raw = report["benchmark_stdout"]
     if args.end_to_end:
         job, = workloads.values()
-        result = summarize_e2e(raw, job, profile["build_id"], provenance.get("optimizer", False))
+        iterations = provenance.get("canonical_measurements", ITERATIONS)
+        optimizer = provenance.get("optimizer", False)
+        require(iterations == ITERATIONS or (iterations == 10 and job["events"] >= 100000 and not optimizer),
+                "unexpected end-to-end repetition budget")
+        result = summarize_e2e(raw, job, profile["build_id"], optimizer, iterations=iterations)
         print(json.dumps(dict(result, verified_records=verified["verified_records"],
                               receipt_sha256=verified["raw_sha256"])))
         return
@@ -115,6 +119,7 @@ def main():
                 require(duration == round(cycles * 1000 / clock), "kernel duration disagrees with FPGA cycles")
         group[repetition] = duration
     summaries = []
+    breakdown = []
     for case, job in workloads.items():
         for boundary in BOUNDARIES:
             samples = {}
@@ -126,9 +131,14 @@ def main():
             summaries.append({"case":case, "boundary":boundary, "fastest_arm":fastest, "measurements":iterations,
                               "timings":{name:describe(times, job["events"]) for name, times in samples.items()},
                               **summarize(samples[fastest], samples["fpga"])})
+        kernel = series[case, "fpga", "kernel"]
+        wire = series[case, "fpga", "prepared_wire"]
+        require(all(0 < kernel[i] <= wire[i] for i in range(iterations)), "FPGA boundaries do not nest")
+        breakdown.append({"case":case, "outside_batch_median_ns":median(wire[i] - kernel[i] for i in range(iterations)),
+                          "batch_fraction_median":median(kernel[i] / wire[i] for i in range(iterations))})
     print(json.dumps({"raw_csv_sha256":sha256(raw.encode()).hexdigest(), "samples":sum(map(len, series.values())),
                       "verified_records":verified["verified_records"], "receipt_sha256":verified["raw_sha256"],
-                      "build_id":profile["build_id"], "results":summaries}))
+                      "build_id":profile["build_id"], "results":summaries, "fpga_breakdown":breakdown}))
 
 
 if __name__ == "__main__":

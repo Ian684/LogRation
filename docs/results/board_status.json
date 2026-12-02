@@ -8,7 +8,7 @@
   "measured_board_events": 1020000,
   "mismatch": 0,
   "power_w": null,
-  "e2e_speedup": null,
+  "e2e_speedup": 0.18795190496636627,
   "kernel_speedup": 17.627142872420976,
   "evidence": [
     "20261202T130633.535847Z-2d1e708f190d",
@@ -16,7 +16,8 @@
     "20261202T131131.131643Z-7e6b3dc50354",
     "20261202T131236.971253Z-a8f56d1ff3ce",
     "20261202T140728.230704Z-293fd3a0fc57",
-    "20261202T140831.268301Z-fd5493fd87b4"
+    "20261202T140831.268301Z-fd5493fd87b4",
+    "20261202T143121.344819Z-85de55e77331"
   ],
   "kernel_speedup_case": "synthetic-uniform-1000000-p32",
   "clock_mhz": 100.0,
@@ -24,5 +25,6 @@
   "stress_wall_seconds": 26.057370261,
   "peak_rss_bytes": 35418112,
   "min_available_memory_bytes": 391585792,
-  "ssh_automation": "BLOCKED: configured public key rejected"
+  "ssh_automation": "BLOCKED: configured public key rejected",
+  "e2e_speedup_case": "loghub-openssh-v8-held-out"
 }

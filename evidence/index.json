@@ -1918,6 +1918,83 @@
       "task": "P13.3.group-skew-fixture",
       "status": "PASS",
       "sha256": "806cbc258d8ba1dd853e92871d9e581710be4dbb248fecfa7c69c8e11ea37c99"
+    },
+    {
+      "run_id": "20261202T141339.015365Z-f7bd99edcc9c",
+      "phase": "P13",
+      "task": "P13.3.verify-group-skew-pair",
+      "status": "PASS",
+      "sha256": "2a3647dec9246ceb61b40136c720a929e1c5f5eceb0e348d8028f2a2b27a2345"
+    },
+    {
+      "run_id": "20261202T141914.300894Z-a8f869540304",
+      "phase": "P13",
+      "task": "P13.3.board-boundary-breakdown",
+      "status": "PASS",
+      "sha256": "9147e92b1b3a9d77b5e4b4bda9fe14beb30579a66aeb719188103c6bd09ede88"
+    },
+    {
+      "run_id": "20261202T141934.949292Z-3570118f4622",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "20bf5ed8f8057e5839803feedca4dbef3bbd24c717b5e5ee3b7a81a3a4375243"
+    },
+    {
+      "run_id": "20261202T142004.928687Z-76a07026ea81",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "f072cee1911c902e6ffe3d494f7d193c7d44b4e998af23f7b702fe393542ba62"
+    },
+    {
+      "run_id": "20261202T142713.885240Z-3c8ed6d24c90",
+      "phase": "P13",
+      "task": "P13.2.openssh-e2e-report-cache-regression",
+      "status": "PASS",
+      "sha256": "9441a402dc1dd7e341570272c77a7ec4a44fa2944bdae56bc10db7c078dcd47f"
+    },
+    {
+      "run_id": "20261202T142713.885240Z-48e44343eb8e",
+      "phase": "P13",
+      "task": "P13.2.synthetic-e2e-report-cache-regression",
+      "status": "PASS",
+      "sha256": "cd2bafb390d197f0dca05301fc34722eb486fee979711ef55c7d52ff02e371ae"
+    },
+    {
+      "run_id": "20261202T142931.595997Z-91ea694cdd6e",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "394da103d028b83285930fe38f482c0bcdabc7d70021f2185a7ed751fd87161c"
+    },
+    {
+      "run_id": "20261202T143121.344819Z-85de55e77331",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "9cbd32f26a19983d3018f34f1f6cb157c9aa27d6bd7da933a96b08977ea7f972"
+    },
+    {
+      "run_id": "20261202T143359.313235Z-e8e1ceed060a",
+      "phase": "P13",
+      "task": "P13.2.synthetic-e2e-large-case-package",
+      "status": "PASS",
+      "sha256": "9c8fa2d04187eb02a5f851e15fa91e3f1d6ecc886e863fba5c5eca1d263d5189"
+    },
+    {
+      "run_id": "20261202T143746.563071Z-c1cc5b22495b",
+      "phase": "P13",
+      "task": "P13.3.optimizer-report-fixture",
+      "status": "PASS",
+      "sha256": "8c3b05903fa1b232b9a23dc47d361fe3fb71b9e6158144fa81f26046eb482c38"
+    },
+    {
+      "run_id": "20261202T143816.803768Z-112d5c34d922",
+      "phase": "P13",
+      "task": "P13.2.verified-timings-plot",
+      "status": "PASS",
+      "sha256": "15eb9f7ab87de6a545c865506ef1bacfeff1a08733718d82926e8e0bab9b519c"
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-group-skew-pair.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

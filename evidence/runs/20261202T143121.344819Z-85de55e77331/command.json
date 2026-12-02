@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_board_bench.py",
+    "--bundle",
+    "build\\deliverables\\LogRation-P32-openssh-canonical.zip",
+    "--receipt",
+    "build\\z2-followup-openssh-e2e-receipt.json",
+    "--end-to-end"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

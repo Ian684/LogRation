@@ -40,6 +40,9 @@ class BoardProtocolTests(unittest.TestCase):
             protocol.transfer_bounds(0, 8)
 
     def test_finite_board_wait(self):
+        for timeout in (0, float("inf"), float("nan")):
+            with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                wait_until(lambda: True, timeout)
         with patch("run.time.monotonic", side_effect=[0, 0.25, 1]), patch("run.time.sleep") as sleep:
             with self.assertRaises(TimeoutError):
                 wait_until(lambda: False, 1)

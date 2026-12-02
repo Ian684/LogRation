@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T141914.300894Z-a8f869540304",
+  "phase": "P13",
+  "task": "P13.3.board-boundary-breakdown",
+  "started_at": "2026-12-02T14:19:14.300894+00:00",
+  "ended_at": "2026-12-02T14:19:14.656787+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "3f0bd161ca39a55d7cd089741659ba94288a93f7",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/z2-openssh-benchmark-receipt.json",
+      "sha256": "978b184d58d9300f67615dbe726ce77dbe4746f08e9990c0a0c18e059bd40870",
+      "bytes": 234442
+    },
+    {
+      "id": "build/z2-synthetic-100k-receipt.json",
+      "sha256": "9085a54e21649fbd84fd8581b71fd93a3ffef3f898c133fd3224ad1de3ec2b57",
+      "bytes": 6466629
+    },
+    {
+      "id": "build/z2-synthetic-1m-receipt.json",
+      "sha256": "06aca24480f041797126488d82df394b3211083f649e4b2f5b5db8c3bb9c8c8f",
+      "bytes": 64107854
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "f7c6f3d07960832f32367fca80fec12c71c2e27ff03f7c43f7407f1f2441a94f",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

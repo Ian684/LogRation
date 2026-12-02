@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T14:09:00Z.
+- Last update (UTC): 2026-12-02T14:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -98,3 +98,10 @@
 
 - G12 and G13a passed. The 30-job stress rerun again gave 1,020,000 exact outputs at 100.0 MHz. The suite took 26.057 s, cold verified overlay load took 1.632 s, process peak RSS was 35418112 bytes and available memory stayed above 391585792 bytes. This closes board correctness with the golden, held-out and tile-merge checks (`20261202T140831.268301Z-fd5493fd87b4`). SSH remains separately blocked.
 - P13.3: measured real P8, P16 and P32 overlays on the same 1/32/256-event cases with eight active policies. FPGA prepared-wire throughput at 256 events was approximately 54.0k, 53.7k and 53.4k events/s. The exact optimizer comparison is queued (`20261202T140843.768047Z-6f7547e49c30`, `20261202T140856.268599Z-ae267c2a0d34`, `20261202T140908.752365Z-5501b7d479be`).
+
+- P13.2 real E2E completed. The same-board OpenSSH canonical-to-report outputs had identical alert keys, witnesses, impact and cost data. Across 30 paired trials (three warmups), ARM mixed median was 4.700 s and FPGA median was 25.007 s. The ratio was 0.188× with 95% paired bootstrap interval [0.187, 0.190] (20261202T143121.344819Z-85de55e77331). This case did not meet the E2E target. The exact optimizer comparison began.
+- P13.3 decomposition for the one-million-event P32 case found a 2.10% median batch-active share and a 4,992.74 ms median outside-batch difference. These timings do not identify individual host or DMA overheads (20261202T141934.949292Z-3570118f4622). The matched-group distribution fixture independently verifies other input fields are identical (20261202T141339.015365Z-f7bd99edcc9c).
+
+- The exact OpenSSH optimizer fixture reproduces the Rust CLI's eight-candidate Pareto front from frozen reference masks (20261202T143746.563071Z-c1cc5b22495b). It is a host-side check. On-board optimizer timing is in progress.
+- The large canonical synthetic cell was registered for ten measured pairs before execution because the smaller E2E workload took about 25 s per FPGA trial. The revised sequential board queue retains the matched group-skew, 100k/1M 128-policy and large synthetic E2E workloads. The latest benchmark report distinguishes the measured OpenSSH negative result from pending cells (ADR 0005).
+- GitHub Verify passed for 3f0bd161 across the registered configuration (run 46899832784).

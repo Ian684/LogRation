@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T141339.015365Z-f7bd99edcc9c",
+  "phase": "P13",
+  "task": "P13.3.verify-group-skew-pair",
+  "started_at": "2026-12-02T14:13:39.015365+00:00",
+  "ended_at": "2026-12-02T14:13:39.318524+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "3f0bd161ca39a55d7cd089741659ba94288a93f7",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-group-skew.zip",
+      "sha256": "2b3b09ff19ee7cef1e01fbad61b8337339c77113ab3b4aab9eceddee69be505f",
+      "bytes": 3613061
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "b9d3fd598c32343776ef1722a5ad628e19049551309d15cad3c12e1935c3c9ce",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

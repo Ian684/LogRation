@@ -177,3 +177,35 @@ was fastest at both boundaries in every cell.
 Evidence `20261202T140728.230704Z-293fd3a0fc57` records the checksum of
 `build/z2-synthetic-1m-receipt.json`, the 720 raw timing samples, three
 million verified event records and all summary statistics.
+
+The FPGA intervals nest within each trial. At one million events and 32
+active policies the median prepared-wire time was 5,099.72 ms. The paired
+outside-batch difference had a median of 4,992.74 ms and the batch-active
+interval represented 2.10% of prepared-wire time. The difference includes
+Python control, buffer handling, packing and output decoding. This
+measurement does not resolve the individual costs of those stages.
+See `20261202T141934.949292Z-3570118f4622`.
+
+## Same-board OpenSSH canonical input to report
+
+The same nine-policy held-out OpenSSH case was run from canonical event
+records on the PYNQ-Z2 after three warmups, with 30 paired measured
+trials. The FPGA path performed JSON parsing, sorting, group mapping,
+predicates, policy masks, DMA and reconstruction of exact alert keys,
+witnesses, retained bytes and changes from baseline. The ARM comparators
+ran the release Rust CLI with its mixed and scalar paths. Every full
+report matched under a common comparison format. The measurement
+excludes overlay load. Cold overlay load was measured independently.
+The CPU CLI process and its regular report export are inside the timed
+region. Converting its report to the common comparison format is outside
+the timed region.
+
+| Workload | Fastest ARM median | FPGA median | ARM/FPGA | Paired bootstrap 95% interval |
+|---|---:|---:|---:|---:|
+| OpenSSH held-out, 10,000 events | 4.700 s | 25.007 s | 0.188× | [0.187, 0.190] |
+
+The FPGA path took about 5.32 times as long on this complete workflow.
+The complete report hash matched in all 90 samples and all 10,000
+initial raw FPGA outputs matched. Evidence `20261202T143121.344819Z-85de55e77331`
+checks `build/z2-followup-openssh-e2e-receipt.json` and its original
+CSV. This measured cell does not reach the 1.5× research target.

@@ -101,5 +101,5 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
 | BOARD_CORRECT | PASS: golden, two stress runs, held-out and merged 128-policy masks match |
-| ACCELERATION_DEMONSTRATED | IN_PROGRESS: measured primary kernel ratios range from 1.34× to 17.63×; primary prepared-wire ratios range from 0.26× to 0.71×; E2E remains open |
+| ACCELERATION_DEMONSTRATED | PARTIAL_SPEEDUP: measured primary kernel ratios range from 1.34× to 17.63×. Prepared-wire ratios range from 0.26× to 0.71×. Held-out OpenSSH E2E measured 0.188×; the synthetic E2E case is pending. |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

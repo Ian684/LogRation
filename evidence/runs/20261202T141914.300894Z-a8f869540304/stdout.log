@@ -1,0 +1,7 @@
+{"case": "loghub-openssh-v8-held-out", "n": 30, "kernel_median_ms": 2.25972, "total_median_ms": 67.3400855, "median_outside_batch_ms": 65.0833305, "median_engine_percent": 3.3684047387777376}
+{"case": "synthetic-uniform-100000-p16", "n": 30, "kernel_median_ms": 10.860135, "total_median_ms": 491.3039625, "median_outside_batch_ms": 480.4576275, "median_engine_percent": 2.21118478369312}
+{"case": "synthetic-uniform-100000-p32", "n": 30, "kernel_median_ms": 10.85879, "total_median_ms": 514.1486555, "median_outside_batch_ms": 503.2852755, "median_engine_percent": 2.112886744502391}
+{"case": "synthetic-uniform-100000-p8", "n": 30, "kernel_median_ms": 10.85928, "total_median_ms": 448.303212, "median_outside_batch_ms": 437.420552, "median_engine_percent": 2.42385129774254}
+{"case": "synthetic-uniform-1000000-p16", "n": 30, "kernel_median_ms": 107.036435, "total_median_ms": 4895.751585, "median_outside_batch_ms": 4788.654455, "median_engine_percent": 2.1892124909376474}
+{"case": "synthetic-uniform-1000000-p32", "n": 30, "kernel_median_ms": 107.062545, "total_median_ms": 5099.720804, "median_outside_batch_ms": 4992.735494, "median_engine_percent": 2.097876502679037}
+{"case": "synthetic-uniform-1000000-p8", "n": 30, "kernel_median_ms": 107.005705, "total_median_ms": 4429.1482075, "median_outside_batch_ms": 4322.1802525, "median_engine_percent": 2.4157512110129105}

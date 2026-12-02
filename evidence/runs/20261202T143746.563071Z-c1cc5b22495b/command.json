@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-board-optimizer-fixture.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

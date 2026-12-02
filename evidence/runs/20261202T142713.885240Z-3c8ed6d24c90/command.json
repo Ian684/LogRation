@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "build/verify-canonical-e2e-fixture.py",
+    "build/deliverables/LogRation-P32-openssh-canonical.zip",
+    "build/z2-openssh-arm-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

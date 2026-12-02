@@ -39,18 +39,29 @@ def replay_fpga(output, suite, runtime, reference_batches, search=None):
     window, threshold = job["window_ms"], job["threshold"]
     groups = {key: index for index, key in enumerate(sorted({row["fields"]["host"] for row in rows}))}
     retained, costs = {}, {}
+    bytes_by_projection = defaultdict(dict)
     matches = {row["event_id"]: (row["source"] == rule["source_scope"] and predicate(rule["predicate"], row) is True)
                for row in rows}
     for lane, policy in enumerate(policies):
         selected = apply_policy(rows, policy)
-        costs[policy["policy_id"]] = [len(selected), sum(len(compact(event)) + 1 for event in selected)]
+        projection = tuple(sorted(policy.get("projection", {}).get("remove_fields", [])))
+        encoded_sizes = bytes_by_projection[projection]
+        hot_bytes = 0
         for row in selected:
             tag, group = row["event_id"], row["fields"].get("host")
-            matched = row["source"] == rule["source_scope"] and predicate(rule["predicate"], row) is True
+            try:
+                hot_bytes += encoded_sizes[tag]
+            except KeyError:
+                size = len(compact(row)) + 1
+                encoded_sizes[tag] = size
+                hot_bytes += size
             if group is not None:
+                matched = (row["source"] == rule["source_scope"] and predicate(rule["predicate"], row) is True
+                           if projection else matches[tag])
                 if matched != matches[tag]:
                     raise ValueError("the policy changes the hardware predicate")
                 retained[tag] = retained.get(tag, 0) | 1 << lane
+        costs[policy["policy_id"]] = [len(selected), hot_bytes]
 
     batches = []
     offset = 0
@@ -180,7 +191,10 @@ def main():
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(("iteration", "backend", "elapsed_ns", "report_sha256"))
     work = Path(tempfile.mkdtemp(prefix="logration-e2e-", dir="."))
-    for trial in range(33):
+    measurements = suite["provenance"].get("canonical_measurements", 30)
+    if measurements != 30 and not (measurements == 10 and job["events"] >= 100000 and search is None):
+        raise ValueError("unexpected end-to-end repetition budget")
+    for trial in range(measurements + 3):
         paths = ["cpu_optimizer", "fpga"] if search else ["cpu_scalar", "cpu_mixed", "fpga"]
         order.shuffle(paths)
         for backend in paths:

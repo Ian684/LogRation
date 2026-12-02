@@ -41,6 +41,7 @@ def main():
     parser.add_argument("--suite", type=Path, required=True)
     parser.add_argument("--arm-cli", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--measurements", type=int, choices=(10, 30), default=30)
     cases = parser.add_mutually_exclusive_group(required=True)
     cases.add_argument("--openssh", type=Path, metavar="P06_OUTPUT")
     cases.add_argument("--optimizer", action="store_true", help="Package the exact OpenSSH optimizer fixture")
@@ -63,6 +64,10 @@ def main():
             suite["provenance"]["canonical_input"] = "events.jsonl"
             suite["provenance"]["input_sha256"] = {name:sha256(raw).hexdigest() for name, raw in inputs.items()}
         suite["jobs"] = [job]
+        if args.measurements != 30:
+            if args.synthetic_case is None or job["events"] < 100000:
+                raise ValueError("the reduced E2E budget applies only to large synthetic cases")
+            suite["provenance"]["canonical_measurements"] = args.measurements
         for name in ("logration.bit", "logration.hwh"):
             bundle.writestr(name, source.read(name))
         for name in source.namelist():
