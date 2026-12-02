@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--locked",
+    "--offline"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

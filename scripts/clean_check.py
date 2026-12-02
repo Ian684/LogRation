@@ -1,4 +1,4 @@
-"""Verify the committed project from a new local clone with isolated build output."""
+"""Verify committed source from an isolated detached worktree."""
 
 import argparse
 import os
@@ -17,8 +17,8 @@ def main():
     args = parser.parse_args()
     destination = ROOT / "build" / ("clean-" + uuid4().hex[:10])
     destination.parent.mkdir(exist_ok=True)
-    print(f"Clean clone: {destination.relative_to(ROOT)}", flush=True)
-    subprocess.run(["git", "clone", "--no-hardlinks", "--local", "--single-branch", ".", str(destination)],
+    print(f"Clean worktree: {destination.relative_to(ROOT)}", flush=True)
+    subprocess.run(["git", "worktree", "add", "--detach", str(destination), "HEAD"],
                    cwd=ROOT, check=True)
     print(subprocess.check_output(["git","rev-parse","HEAD"], cwd=destination).decode().strip(), flush=True)
     npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")

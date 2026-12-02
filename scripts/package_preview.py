@@ -1,0 +1,67 @@
+"""Package a local Windows preview and smoke-test the packaged executable."""
+
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from evidence import ROOT, digest
+
+
+def main():
+    if sys.platform != "win32":
+        raise RuntimeError("this package recipe expects a Windows release executable")
+    output = ROOT / "build" / "deliverables"
+    output.mkdir(exist_ok=True, parents=True)
+    commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT).decode().strip()
+    executable = ROOT / "target" / "release" / "logration.exe"
+    studio = ROOT / "apps" / "studio" / "dist"
+    if not executable.is_file() or not (studio / "index.html").is_file():
+        raise RuntimeError("build the release binary and Studio assets before packaging")
+    archived = subprocess.check_output(["git","archive","--format=zip","--prefix=LogRation/",commit],cwd=ROOT)
+    bundle = output / ("LogRation-0.1.0-windows-preview-" + commit[:8] + ".zip")
+    manifest = {"source_commit":commit,"version":"0.1.0","label":"local engineering preview","files":{}}
+    with ZipFile(BytesIO(archived)) as source, ZipFile(bundle, "x", compression=ZIP_DEFLATED) as package:
+        def put(name, content):
+            package.writestr(name, content)
+            manifest["files"][name] = {"sha256":sha256(content).hexdigest(),"size":len(content)}
+        for item in source.infolist():
+            if not item.is_dir() and not item.filename.startswith("LogRation/evidence/"):
+                put(item.filename, source.read(item))
+        put("LogRation/bin/logration.exe", executable.read_bytes())
+        for file in sorted(studio.rglob("*")):
+            if file.is_file():
+                put("LogRation/apps/studio/dist/" + file.relative_to(studio).as_posix(), file.read_bytes())
+        package.writestr("LogRation/preview-manifest.json", json.dumps(manifest, indent=2))
+    with tempfile.TemporaryDirectory(prefix="package-smoke-", dir=ROOT / "build") as tmp:
+        with ZipFile(bundle) as package:
+            if package.testzip() is not None:
+                raise RuntimeError("zip CRC verification failed")
+            for name, expected in manifest["files"].items():
+                wire = package.read(name)
+                if len(wire) != expected["size"] or sha256(wire).hexdigest() != expected["sha256"]:
+                    raise RuntimeError("preview archive member mismatch")
+            package.extractall(tmp)
+        root = Path(tmp) / "LogRation"
+        cli = root / "bin" / "logration.exe"
+        subprocess.run([cli,"--version"],cwd=root,check=True)
+        (root / "build").mkdir()
+        subprocess.run([cli,"replay","--dataset","datasets/fixtures/synthetic/manifest.json",
+                        "--rules","rules/examples/demo.json","--policies","policies/examples/demo.json",
+                        "--out","build/package-demo"],cwd=root,check=True)
+        result = json.loads((root/"build/package-demo/impacts.json").read_text(encoding="utf-8"))
+        print(json.dumps({"policies":len(result["policies"]),
+                          "baseline_alerts":result["policies"][0]["impact"]["baseline"]}))
+    checksum = digest(bundle)
+    with bundle.with_suffix(".zip.sha256").open("x", encoding="ascii") as receipt:
+        receipt.write(f"{checksum}  {bundle.name}\n")
+    print(json.dumps({"file":bundle.relative_to(ROOT).as_posix(),"sha256":checksum,
+                      "files_verified":len(manifest["files"]),"source_commit":commit}))
+
+
+if __name__ == "__main__":
+    main()

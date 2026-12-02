@@ -1,0 +1,14 @@
+{
+  "backend_requested": "fpga",
+  "backend_actual": null,
+  "board_correct": false,
+  "status": "BLOCKED",
+  "reason": "No verified overlay or authorized LogRation board profile.",
+  "bitstream_sha256": null,
+  "measured_board_events": null,
+  "mismatch": null,
+  "power_w": null,
+  "e2e_speedup": null,
+  "kernel_speedup": null,
+  "evidence": ["20261202T082454.422642Z-95342e6a65d3"]
+}

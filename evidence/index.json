@@ -322,6 +322,55 @@
       "task": "software",
       "status": "PASS",
       "sha256": "abc6372f120a50fc0ab4f29dd028e3ed76ff5e57f3e992f1120e11a3591b577d"
+    },
+    {
+      "run_id": "20261202T083957.167941Z-c93c7e130a0e",
+      "phase": "P15",
+      "task": "P15.3",
+      "status": "FAIL",
+      "sha256": "4c58a9324507ba7b307c45e4dcf25dda49793ef197cf195f72b32a769f6396c3"
+    },
+    {
+      "run_id": "20261202T084044.211589Z-7ec8196431c4",
+      "phase": "P16",
+      "task": "P16.2",
+      "status": "PASS",
+      "sha256": "957ff8f34231d432c3d8160239d7992da87541732ac2cd52f7aae5566bdccf94"
+    },
+    {
+      "run_id": "20261202T084044.347275Z-8afe98e8623a",
+      "phase": "P15",
+      "task": "P15.3",
+      "status": "FAIL",
+      "sha256": "d6b2cfb4a69be5eff797964ad46b2117eec6c0c18ed66dd55fbfed4f65c2735a"
+    },
+    {
+      "run_id": "20261202T084132.868887Z-361577b699e7",
+      "phase": "P15",
+      "task": "P15.3",
+      "status": "PASS",
+      "sha256": "872fb2db58aa4202b681680501ed3957634bbd9bac4f3631735da206302f71b1"
+    },
+    {
+      "run_id": "20261202T084210.910359Z-05e7c563c6a4",
+      "phase": "P08",
+      "task": "P08",
+      "status": "PASS",
+      "sha256": "3e0da5e35d626efcafe0df14330f4a48def10e8359ce1c5d30fcb0681722c0ff"
+    },
+    {
+      "run_id": "20261202T084321.775910Z-d60f51f8df6b",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "ac3097a61e403ad5d2157c18804227347c9c6411a1a42a54c9e9729d0086a38a"
+    },
+    {
+      "run_id": "20261202T084323.584532Z-8bb33bdb7f45",
+      "phase": "P15",
+      "task": "P15.1",
+      "status": "FAIL",
+      "sha256": "d22207414a48af27e22ff3746b23ad9905eee72abdbc245ae03598738fde86b6"
     }
   ]
 }

@@ -1,0 +1,14 @@
+Cloning into 'E:\Codex\LogRation\build\clean-81bf6ebc7c'...
+      0 [main] sh (14676) C:\Program Files\Git\usr\bin\sh.exe: *** fatal error - NtCreateDirectoryObject(\BaseNamedObjects\msys-2.0S5-1888ae32e00d56aa): 0xC0000022
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 45, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 21, in main
+    subprocess.run(["git", "clone", "--no-hardlinks", "--local", "--single-branch", ".", str(destination)],
+  File "C:\Users\anton\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'clone', '--no-hardlinks', '--local', '--single-branch', '.', 'E:\\Codex\\LogRation\\build\\clean-81bf6ebc7c']' returned non-zero exit status 128.

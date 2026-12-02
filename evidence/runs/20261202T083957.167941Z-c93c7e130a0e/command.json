@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/clean_check.py",
+    "--npm-cache",
+    "C:\\Users\\anton\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{95750846-9c95-49b1-925e-925a44c9e7a5}\\npm-cache"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 420.0
+}

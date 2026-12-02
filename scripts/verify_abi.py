@@ -61,6 +61,9 @@ def main():
               (5,1001,0,1,5),(6,1001,0,1,7),(7,1500,1,1,7)]
     expected = [0,0,3,0,1,7,7]
     expected_bytes = [output_bytes(record[0], mask) for record, mask in zip(golden, expected)]
+    fixture = ROOT / "fpga" / "pynq-z2" / "golden"
+    assert (fixture / "appendix_b.input.bin").read_bytes() == bytes.fromhex("".join(map(input_bytes, golden)))
+    assert (fixture / "appendix_b.output.bin").read_bytes() == bytes.fromhex("".join(expected_bytes))
     assert masks(golden, 3, 2, 1000) == expected
     assert rust(binary, golden, 3, 2, 2, 1000, 7, expected_bytes) == expected_bytes
     print(json.dumps({"case":"appendix_b", "inputs":list(map(input_bytes, golden)), "expected":expected_bytes}))

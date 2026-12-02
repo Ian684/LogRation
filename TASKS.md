@@ -43,12 +43,12 @@
 | P13.2 | P06/P07/P12, P13.1 | BLOCKED | Same-board ARM/FPGA measurement unavailable | — | Complete P12 and freeze P06 workload |
 | P13.3 | P06/P07/P12, P13.2 | BLOCKED | Device timings, resources and hardware throughput unavailable | — | Complete P11/P12 |
 | P14.1 | P04/P05 | IN_PROGRESS | Working analysis CLI; remaining report, help and import scope | 20261202T082731.330466Z-e0182da0fbb9 | See README and API scope |
-| P14.2 | P04/P05, P14.1 | PASS | Axum local fixed demo catalog, real CLI jobs, run export and witness persistence | 20261202T082731.330466Z-e0182da0fbb9 | cargo test -p logration --test studio_routes |
+| P14.2 | P04/P05, P14.1 | IN_PROGRESS | Axum demo catalog and verified jobs, export, witness persistence; import and pagination pending | 20261202T082731.330466Z-e0182da0fbb9 | cargo test -p logration --test studio_routes |
 | P14.3 | P04/P05, P14.2 | BLOCKED | React/TypeScript build succeeded; browser loopback blocked, visual and full UX acceptance pending | 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
 | P14.4 | P04/P05, P14.3 | BLOCKED | 11 in-process API scenarios using actual CLI; live HTTP denied, browser timed out | 20261202T082731.330466Z-e0182da0fbb9; 20261202T082451.585347Z-7ca33769d648 | Rerun local HTTP and browser E2E |
-| P15.1 | Relevant module gates | IN_PROGRESS | Pinned workflow sources and local regressions; hosted Windows/Linux and formal CI pending | — | Run local checks and authorized CI |
+| P15.1 | Relevant module gates | BLOCKED | Pinned workflows; local Clippy denied at workspace canonicalization; hosted CI pending | 20261202T084323.584532Z-8bb33bdb7f45 | Run CI with permitted tool paths |
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
-| P15.3 | Relevant module gates, P15.2 | IN_PROGRESS | Traceability, evidence verifier and reproduction scripts | — | Run committed-source clean clone |
+| P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed; clean RTL pending | 20261202T084132.868887Z-361577b699e7 | Verify RTL when the simulator can execute |
 | P16.1 | P00–P15 | IN_PROGRESS | Initial claims audit and traceability document | — | Review final run evidence |
 | P16.2 | P00–P15, P16.1 | IN_PROGRESS | README, demo, benchmark/report and notice | — | Build and hash local engineering preview |
 | P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |

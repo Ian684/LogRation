@@ -1,0 +1,4 @@
+Preparing worktree (detached HEAD 80ee091)
+warn: could not canonicalize path E:\Codex\LogRation\build\clean-41c49a08ee
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.86s
+     Running `target\debug\logration.exe replay --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/clean-demo`

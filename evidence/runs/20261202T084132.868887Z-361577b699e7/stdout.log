@@ -1,0 +1,23 @@
+Clean worktree: build\clean-41c49a08ee
+HEAD is now at 80ee091 Implement LogRation CPU preview and preserve phase verification
+80ee091f9a7b57295b120c86830a5059f830b850
+
+added 23 packages in 4s
+
+> logration-studio@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 15 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.37 kB │ gzip:  0.26 kB
+dist/assets/index-CCsOW88U.css    3.60 kB │ gzip:  1.31 kB
+dist/assets/index-DfLBNIW2.js   229.19 kB │ gzip: 71.43 kB
+
+✓ built in 94ms
+Verified 46 evidence runs
+Evidence: evidence/runs/20261202T084140.815663Z-b0db96620886
+{"backend_actual":["cpu_scalar","cpu_shared"],"backend_requested":"cpu","dataset_sha256":"d69a9fae828c5a5ac17264d62533d30ec34eb46a956cd1f991395276617d9a7e","fallback_reason":null,"policies_sha256":"907bf96409f7d43f0b6f584c177226e75183906b2e7f6692ffd066295652d6cb","rule_coverage":{"invalid":[],"supported":2,"total":2,"unsupported":[]},"rules_sha256":"7383088cb2776bcd16b78b4ae61dc1b3d18acabc71bae4d6d2ea3b9daee6b120","run_id":"clean-demo","schema_version":1}
+Verified 47 evidence runs

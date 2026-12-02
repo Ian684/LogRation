@@ -21,5 +21,5 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G13a | Same-board ≥1M event stress, exact results | Depends on G12 | BLOCKED |
 | G13b | Same-board ARM/FPGA kernel and E2E comparisons | Depends on G12/G13a; no hardware timings | NOT_RUN |
 | G14 | Actual CLI/API/Studio and browser end-to-end | Rust route integration exercised actual CLI subprocess. Loopback HTTP was denied by Windows and in-app browser timed out. `20261202T082731.330466Z-e0182da0fbb9`, `20261202T082451.585347Z-7ca33769d648` | BLOCKED |
-| G15 | CI, security, licensing and clean reproduction | Workflows prepared. Hosted CI and external vulnerability audits unexecuted. Original-code license pending owner decision. | BLOCKED |
+| G15 | CI, security, licensing and clean reproduction | Windows clean worktree of `80ee091` passed software build/regression, CPU demo, Studio build and integrity checks. Hosted CI, RTL and licensing remain open. `20261202T084132.868887Z-361577b699e7` | BLOCKED |
 | G16 | Claim ledger, reproducibility and release audit | Scope and evidence reconciled in FINAL_REPORT.md and CLAIMS.md. Remaining gates prevent release candidate acceptance. | BLOCKED |

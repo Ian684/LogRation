@@ -1,0 +1,6 @@
+profile,requested_clock_mhz,status,bitstream_sha256,setup_wns_ns,hold_whs_ns,reason,evidence_id
+p8_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
+p16_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
+p32_g64_k8_100mhz,100,BLOCKED,,,,Vivado core Tcl initialization fails before part enumeration; RTL acceptance pending,20261202T082252.851263Z-0667d69fbe51
+p32_g64_k8_75mhz,75,NOT_RUN,,,,Alternate frequency is contingent on a result at 100 MHz,
+p32_g64_k8_50mhz,50,NOT_RUN,,,,Alternate frequency is contingent on a result at 100 MHz,

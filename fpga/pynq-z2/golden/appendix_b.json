@@ -1,0 +1,11 @@
+{
+  "source": "EXECUTION_PLAN.md Appendix B.2",
+  "policies": 3,
+  "groups": 2,
+  "threshold": 2,
+  "window_ms": 1000,
+  "active_mask": 7,
+  "group_ids": {"u1": 0, "u2": 1},
+  "batch_events": [3, 4],
+  "expected_alert_masks": [0, 0, 3, 0, 1, 7, 7]
+}

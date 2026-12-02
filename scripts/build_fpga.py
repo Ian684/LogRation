@@ -12,6 +12,7 @@ import tempfile
 
 from evidence import ROOT, digest, write_json
 from run_rtl import SOURCES, xilinx_environment
+from collect_vivado_reports import collect
 
 FPGA = ROOT / "fpga" / "pynq-z2"
 
@@ -65,7 +66,8 @@ def main():
     artifacts = {item.name: {"bytes": item.stat().st_size, "sha256": digest(item)}
                  for item in sorted(scratch.iterdir()) if item.is_file()}
     write_json(scratch / "build.json", {"profile": profile, "tool_version": version, "build_id": build_id,
-                                       "exit_code": outcome.returncode, "artifacts": artifacts})
+                                       "exit_code": outcome.returncode, "artifacts": artifacts,
+                                       "parsed_reports": collect(scratch)})
     sys.exit(outcome.returncode)
 
 
