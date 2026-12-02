@@ -28,6 +28,69 @@
       "task": "P00.2",
       "status": "FAIL",
       "sha256": "edeca49a1e391722294b2c18370d08d7a7fd3c3d276e033f4cbedb3134dc0f87"
+    },
+    {
+      "run_id": "20261202T074501.929555Z-df67a37c68fc",
+      "phase": "P01",
+      "task": "P01.1",
+      "status": "FAIL",
+      "sha256": "8fdd221f685ce753b6b6065ccfb30f170e9633dfc902c8ce8c3322a1bb5c3b1e"
+    },
+    {
+      "run_id": "20261202T074502.207436Z-c497265106fa",
+      "phase": "P06",
+      "task": "P06.1",
+      "status": "FAIL",
+      "sha256": "2ee7ace9959f7852d44c94a1cace785a53dc46cb322d8c3a16babbae05e37660"
+    },
+    {
+      "run_id": "20261202T074502.473155Z-fc1de84d226b",
+      "phase": "P06",
+      "task": "P06.1",
+      "status": "FAIL",
+      "sha256": "2433e38c0d5324127f7f815bb36eb7aa6b40fe73afa2a848b6d6fe27a8d86628"
+    },
+    {
+      "run_id": "20261202T074830.478214Z-95af3814cdec",
+      "phase": "P02",
+      "task": "P02.1",
+      "status": "PASS",
+      "sha256": "675169b482840b2e30cf3e03267524c41df528fabc0214096f05978010fbad19"
+    },
+    {
+      "run_id": "20261202T074848.258627Z-3f79d97da299",
+      "phase": "P02",
+      "task": "P02.1",
+      "status": "PASS",
+      "sha256": "aeb1ed9d3c3b5f7716c2d2de28052dd2b745b9ca484df819950622b752477505"
+    },
+    {
+      "run_id": "20261202T075142.612992Z-2ee028010941",
+      "phase": "P01",
+      "task": "P01.2",
+      "status": "PASS",
+      "sha256": "61fff9bb8c11df9dbf03a18324da746a106a135d727c69b3c186daf282a8b7f9"
+    },
+    {
+      "run_id": "20261202T075142.983444Z-f6e1e76ed4b4",
+      "phase": "P02",
+      "task": "P02.2",
+      "status": "PASS",
+      "sha256": "084f8594f562df3e332d8543e9e5b3ab94caa46bc92cc1f9da453ccf35531538"
+    },
+    {
+      "run_id": "20261202T075303.149139Z-6e0622b5031f",
+      "phase": "P02",
+      "task": "P02",
+      "status": "FAIL",
+      "sha256": "0050b3c8fa5e32049a3ee6d382bd3ff76fbeb3b135522ab4d07f3a68782f20b7"
+    },
+    {
+      "run_id": "20261202T075346.715837Z-3ed4e87ee2f2",
+      "phase": "P02",
+      "task": "P02",
+      "status": "PASS",
+      "sha256": "cf0b0d0ae58ff0e2f29b0b8563ff77d23fead9507f2865519f9685af02b4d4de"
     }
   ]
 }

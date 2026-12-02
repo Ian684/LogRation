@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "dataset_id": "negative",
+  "files": [
+    {
+      "path": "windows.jsonl",
+      "mapping": "windows_json_v1",
+      "sha256": "a832da39da44ff111bd673be6884999c89e1cc08078bc8158a2d929ae047d483"
+    },
+    {
+      "path": "auth.csv",
+      "mapping": "lanl_auth_v1",
+      "sha256": "0ed8dc46d1e32343bc37d24bcce8960688edf3dff6434f42cc76c0a2ae4dcf57"
+    }
+  ]
+}

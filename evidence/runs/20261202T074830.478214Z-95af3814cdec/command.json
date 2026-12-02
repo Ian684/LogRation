@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "cargo",
+    "generate-lockfile",
+    "--offline"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

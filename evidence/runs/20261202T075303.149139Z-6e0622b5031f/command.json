@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_ingest.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

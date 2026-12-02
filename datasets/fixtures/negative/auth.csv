@@ -1,0 +1,5 @@
+1,a,b,c1,c2,NTLM,Network,LogOn,Success
+2,"unterminated,b,c1,c2,NTLM,Network,LogOn,Success
+9223372036854775807,a,b,c1,c2,NTLM,Network,LogOn,Fail
+3,a,b,c1,c2,NTLM,Network,LogOn,mystery
+4,a,b,c1,c2,NTLM,Network,LogOn,Fail

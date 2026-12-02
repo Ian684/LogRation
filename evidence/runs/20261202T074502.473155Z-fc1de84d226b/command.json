@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "curl.exe",
+    "-sS",
+    "-I",
+    "https://github.com/splunk/attack_data"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 20.0
+}

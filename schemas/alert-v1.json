@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alert-v1.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "key": {
+      "type": "object",
+      "properties": {
+        "rule_id": {
+          "type": "string"
+        },
+        "group_key": {
+          "type": "array",
+          "items": {
+            "$ref": "value-v1.json"
+          }
+        },
+        "trigger_event_id": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 18446744073709551615
+        }
+      },
+      "required": [
+        "rule_id",
+        "group_key",
+        "trigger_event_id"
+      ],
+      "additionalProperties": false
+    },
+    "witness_ids": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 18446744073709551615
+      }
+    },
+    "rule_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "backend": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "key",
+    "witness_ids",
+    "rule_version",
+    "backend",
+    "run_id"
+  ],
+  "additionalProperties": false
+}

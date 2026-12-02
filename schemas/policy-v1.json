@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "policy-v1.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "filters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "enum": [
+              "keep",
+              "drop"
+            ]
+          },
+          "when": {
+            "$ref": "predicate-v1.json"
+          }
+        },
+        "required": [
+          "action",
+          "when"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "projection": {
+      "type": "object",
+      "properties": {
+        "remove_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "cost_model": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "currency": {
+              "type": "string"
+            },
+            "period": {
+              "type": "string"
+            },
+            "unit": {
+              "enum": [
+                "GB",
+                "GiB"
+              ]
+            },
+            "per_unit": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "currency",
+            "period",
+            "unit",
+            "per_unit"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "protected_constraints": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "event"
+              },
+              "when": {
+                "$ref": "predicate-v1.json"
+              }
+            },
+            "required": [
+              "type",
+              "when"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "field"
+              },
+              "field": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "field"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "policy_id"
+  ],
+  "additionalProperties": false
+}

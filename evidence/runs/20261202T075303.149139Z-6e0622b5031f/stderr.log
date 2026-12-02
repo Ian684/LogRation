@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_ingest.py", line 117, in <module>
+    run()
+  File "E:\Codex\LogRation\scripts\verify_ingest.py", line 84, in run
+    report = cli("normalize", manifest, "--out", first)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\scripts\verify_ingest.py", line 71, in cli
+    raise RuntimeError(f"Command exit {result.returncode}, expected {code}: {result.stderr.decode(errors='replace')}")
+RuntimeError: Command exit 1, expected 0: warn: could not canonicalize path E:\Codex\LogRation
+logration: ¦s¨ú³Q©Ú¡C (os error 5)
+

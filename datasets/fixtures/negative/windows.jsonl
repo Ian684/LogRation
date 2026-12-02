@@ -1,0 +1,6 @@
+{"Channel":"Security","EventID":4624,"Computer":"h1","TimeCreated":"2026-01-01T00:00:00Z"}
+{"Channel":"Security","EventID":
+{"Channel":"Security","EventID":4624,"Computer":"h1","TimeCreated":"2026-01-01T00:00:00"}
+{"Channel":"Security","Computer":"h1","TimeCreated":"2026-01-01T00:00:00Z"}
+{"Channel":"Security","EventID":4624,"Computer":"h1","TimeCreated":"2026-01-01T00:00:00Z","EventData":{"huge":18446744073709551616}}
+{"Channel":"Security","EventID":4625,"Computer":"h1","TimeCreated":"2026-01-01T00:00:01Z"}

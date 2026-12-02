@@ -1,0 +1,11 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-ingest v0.1.0 (E:\Codex\LogRation\crates\ingest)
+   Compiling logration-ir v0.1.0 (E:\Codex\LogRation\crates\ir)
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.54s
+     Running unittests src\main.rs (target\debug\build\logration/ab159e026d0215c8\out\logration-ab159e026d0215c8.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-ingest/313caf4d0723b51f\out\logration_ingest-313caf4d0723b51f.exe)
+     Running unittests src\lib.rs (target\debug\build\logration-ir/02b6d645eb3ea243\out\logration_ir-02b6d645eb3ea243.exe)
+     Running tests\values.rs (target\debug\build\logration-ir/1679658945591632\out\values-1679658945591632.exe)
+   Doc-tests logration_ingest
+   Doc-tests logration_ir

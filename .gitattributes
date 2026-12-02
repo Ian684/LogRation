@@ -1,2 +1,2 @@
 * text=auto eol=lf
-/evidence/runs/** -text whitespace=cr-at-eol
+/evidence/runs/** -text -whitespace

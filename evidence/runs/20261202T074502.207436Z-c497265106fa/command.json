@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "curl.exe",
+    "-sS",
+    "-I",
+    "https://csr.lanl.gov/data/cyber1/"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 20.0
+}

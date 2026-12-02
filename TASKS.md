@@ -5,11 +5,11 @@
 | P00.1 | — | PASS | Local worktree, state, ledger and config template | Git `409b521` | `git worktree list` |
 | P00.2 | P00.1 | PASS | Environment doctor and part probe | `20261202T074156.210972Z-01f11e627f2e` | `python scripts/doctor.py --json` |
 | P00.3 | P00.2 | PASS | Command runner, evidence verifier and regression tests | `20261202T074158.193167Z-393e3c3cdb3c` | `python scripts/run.py phase P00` |
-| P01.1 | P00 | TODO | 需求/競品實證 | — | See EXECUTION_PLAN.md |
-| P01.2 | P00, P01.1 | TODO | 規格與研究假設 | — | See EXECUTION_PLAN.md |
-| P02.1 | P00/P01 | TODO | Rust workspace 與 schemas | — | See EXECUTION_PLAN.md |
-| P02.2 | P00/P01, P02.1 | TODO | Sources / normalization | — | See EXECUTION_PLAN.md |
-| P02.3 | P00/P01, P02.2 | TODO | Golden fixture | — | See EXECUTION_PLAN.md |
+| P01.1 | P00 | PASS | Eight primary-source comparisons and three SOC scenarios | `20261202T075142.612992Z-2ee028010941` | See RELATED_WORK.md |
+| P01.2 | P00, P01.1 | PASS | Five spec documents and H1–H4 registration | `20261202T075142.612992Z-2ee028010941` | `python scripts/run.py phase P01` |
+| P02.1 | P00/P01 | PASS | Rust workspace, lockfile and v1 schemas | `20261202T075142.983444Z-f6e1e76ed4b4` | `cargo test --workspace --locked --offline` |
+| P02.2 | P00/P01, P02.1 | PASS | Windows JSONL, LANL CSV, strict/quarantine CLI | `20261202T075346.715837Z-3ed4e87ee2f2` | `python scripts/run.py phase P02` |
+| P02.3 | P00/P01, P02.2 | BLOCKED | 40 synthetic records and three LANL published rows verified; second real source not acquired | `20261202T075346.715837Z-3ed4e87ee2f2` | Obtain authorized Windows capture, then rerun normalization |
 | P03.1 | P02 | TODO | 規則 AST 與 Sigma 子集 | — | See EXECUTION_PLAN.md |
 | P03.2 | P02, P03.1 | TODO | event_count 與 temporal_ordered | — | See EXECUTION_PLAN.md |
 | P03.3 | P02, P03.2 | TODO | 獨立 oracle | — | See EXECUTION_PLAN.md |

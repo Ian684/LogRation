@@ -1,0 +1,20 @@
+4,u-a@d,u-b@d,c-source,c-main,Kerberos,Batch,LogOn,Fail
+1,u-b@d,u-a@d,c-source,c-main,Kerberos,Interactive,LogOn,Success
+1,u-b@d,u-a@d,c-source,c-main,Kerberos,Interactive,LogOn,Success
+6,u-c@d,u-b@d,c-remote,c-main,NTLM,Network,LogOn,Fail
+2,u-a@d,u-c@d,c-source,c-edge,Kerberos,Service,LogOn,Success
+8,?,u-b@d,?,c-main,Negotiate,RemoteInteractive,LogOn,Fail
+9,u-e@d,?,c-remote,c-edge,Negotiate,Network,LogOn,Success
+3,u-d@d,u-b@d,c-source,c-main,NTLM,Network,LogOn,Fail
+2,u-e@d,u-c@d,c-source,c-edge,Kerberos,Batch,LogOn,Success
+10,u-f@d,u-d@d,c-remote,c-main,Negotiate,Service,LogOff,Success
+11,u-b@d,u-d@d,c-main,c-main,Kerberos,Interactive,LogOff,Success
+5,u-g@d,u-a@d,c-edge,c-main,Negotiate,Network,LogOn,Fail
+12,張三@域,測試@域,站點甲,站點乙,Kerberos,Network,LogOn,Success
+12,"one, two",u-c@d,c-edge,c-main,Kerberos,Network,LogOn,Fail
+12,"a""b",u-b@d,c-edge,c-main,?,Network,LogOn,Fail
+13,u-k@d,u-k@d,c-main,c-main,NTLM,Service,LogOn,?
+14,u-d@d,u-d@d,c-edge,c-edge,Kerberos,Batch,?,Success
+15,u-h@d,u-b@d,c-other,c-main,Kerberos,Network,LogOn,Fail
+16,u-i@d,u-i@d,c-main,c-main,Kerberos,Service,LogOn,Success
+17,u-j@d,u-b@d,c-other,c-main,NTLM,Network,LogOn,Fail

@@ -1,0 +1,16 @@
+[workspace]
+members = ["crates/ir", "crates/ingest", "crates/cli"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+
+[workspace.dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = { version = "=1.0.154", features = ["float_roundtrip", "arbitrary_precision"] }
+sha2 = "=0.10.9"
+clap = { version = "=4.6.10", features = ["derive"] }
+logration-ir = { path = "crates/ir" }
+logration-ingest = { path = "crates/ingest" }

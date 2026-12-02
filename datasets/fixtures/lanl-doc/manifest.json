@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "dataset_id": "lanl-doc",
+  "files": [
+    {
+      "path": "auth.csv",
+      "mapping": "lanl_auth_v1",
+      "sha256": "375447544cd6dc5284acd326efb3aea7aa4c9b084e3b7ecd5d984c1a15561ea9"
+    }
+  ]
+}
