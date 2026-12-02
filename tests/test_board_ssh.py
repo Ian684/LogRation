@@ -11,7 +11,9 @@ from evidence import ROOT
 
 class BoardSshArguments(unittest.TestCase):
     def test_connection_uses_only_explicit_host_and_pinned_host_keys(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / "build") as folder:
+        scratch = ROOT / "build"
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as folder:
             identity = Path(folder) / "board key"
             known_hosts = Path(folder) / "board hosts"
             identity.touch()

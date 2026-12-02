@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/package_preview.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

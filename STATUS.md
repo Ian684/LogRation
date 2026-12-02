@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:42:00Z.
+- Last update (UTC): 2026-12-02T11:49:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -51,3 +51,8 @@
 - OSV checked 73 locked registry crates and npm registry audit checked the Studio lockfile. Both returned zero matching advisories (20261202T114144.195906Z-4d35fc67bdb8, 20261202T114011.441976Z-36249cf741cc). Original-code license choice is pending.
 - G10 regression run 46873166620 matched all engine vectors but Verilator rejected six width warnings in the expanded AXI testbench. The event ID is now computed at its native width before widening. The next CI run also records coverage, mutation traces and explicit ring count/head assertions.
 - Windows engineering preview for source cd88cb56 verified archive CRC, 162 member hashes, packaged doctor, benchmark and reports (20261202T113826.573472Z-64bd023a4d61). It is retained under build/deliverables. The formal release candidate remains blocked.
+- ARMv7 release tests for replay and hardware protocol passed under QEMU Cortex-A9 (run 46874148768, job 143435805009). This verifies the ABI and CPU paths under emulation. The same-board Cortex-A9 baseline remains open.
+- Linux Verilator 5.020's generated binary did not write coverage.dat even though all four engine simulations completed (run 46874148768, job 143435805153). The full suite now uses an explicit wrapper that flushes counters after running each model. Hosted simulation and artifact verification are pending.
+- A fresh checkout exposed a test-only missing build directory. The SSH argument test now creates its scratch root. Retained clean failure 20261202T114416.211367Z-546adc63dd67 and passing P00 20261202T114705.952801Z-850f632bebd5. Gitleaks 8.30.1 scanned 31 commits with no findings (20261202T114506.363024Z-321b02abc49a).
+- Board smoke input and expected outputs were prepared and checked per record by Rust and Python for 1,096 synthetic events in four batches. Actual programming and DMA execution remain blocked (20261202T114721.821570Z-e4770df4538c).
+- Screenshot review caught rounding of a 64-bit witness field in JavaScript. The API now provides exact text from the durable witness, and the Edge rerun verified `18446744073709551615` exactly (20261202T114831.181379Z-ce7e951084e8). The binary, reports and 163 archive members passed in the preview for source 84a89ac1 (20261202T114515.870274Z-b5bea28d6f4a).

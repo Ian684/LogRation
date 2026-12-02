@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "node.exe",
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "--prefix",
+    "apps/studio",
+    "run",
+    "build"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

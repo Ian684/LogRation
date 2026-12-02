@@ -1190,6 +1190,76 @@
       "task": "P15.2-rust-lock-advisory-audit",
       "status": "PASS",
       "sha256": "922b19f80835f5a1798299087be1541d7c19455017bf48b5fa470a13433b9261"
+    },
+    {
+      "run_id": "20261202T114416.211367Z-546adc63dd67",
+      "phase": "P15",
+      "task": "P15.3-current-clean-reproduction",
+      "status": "FAIL",
+      "sha256": "ea73044ac910ac4cc83a29be093f04c24c8363fe4b7cccdfe47181b74f74d991"
+    },
+    {
+      "run_id": "20261202T114506.324650Z-1310034a128a",
+      "phase": "P16",
+      "task": "P16.2-current-release-build",
+      "status": "PASS",
+      "sha256": "bd14ec1e82dd02c616d83bd2b4178084d04bef6c71dbbecffb70a082782c9970"
+    },
+    {
+      "run_id": "20261202T114506.363024Z-321b02abc49a",
+      "phase": "P15",
+      "task": "P15.2-gitleaks-history",
+      "status": "PASS",
+      "sha256": "7132b4901c829f92a1c99ce8e98b397982d78201b805cbb9efda9c2cd6cdb6b0"
+    },
+    {
+      "run_id": "20261202T114515.870274Z-b5bea28d6f4a",
+      "phase": "P16",
+      "task": "P16.2-current-windows-preview",
+      "status": "PASS",
+      "sha256": "ee187c4d4ec4d17a3978bc293bd6bcd4b9fb752938667709343512223300a04a"
+    },
+    {
+      "run_id": "20261202T114705.952801Z-850f632bebd5",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "74a4ae4fa4e3ca033803a657ea13fcd35ee2f6d2052b1c9a7e8878f0b5161203"
+    },
+    {
+      "run_id": "20261202T114721.821570Z-e4770df4538c",
+      "phase": "P12",
+      "task": "P12.3-prepare-host-smoke",
+      "status": "PASS",
+      "sha256": "80e8a4172fff7945e291b1190fd0a1bdf5416c271bb2d32c03670c9016f38b5a"
+    },
+    {
+      "run_id": "20261202T114810.293870Z-364060b37681",
+      "phase": "P14",
+      "task": "P14.3-exact-witness-ui",
+      "status": "PASS",
+      "sha256": "4d4464520f4aa548ab81540a3bbe8784b1cd54a2672953d473d733f46ec7ad1b"
+    },
+    {
+      "run_id": "20261202T114814.057776Z-c31276a70878",
+      "phase": "P14",
+      "task": "P14.3-exact-witness-api",
+      "status": "PASS",
+      "sha256": "6239cf7476c727d9e29599b4f0e78060203cb8dd08a6f671d748ac3101e456d7"
+    },
+    {
+      "run_id": "20261202T114830.346110Z-f6633b4726df",
+      "phase": "P15",
+      "task": "P15.1-locked-final-software",
+      "status": "PASS",
+      "sha256": "2c11d8de2c3b04545d5628e8c8ab4ae182a3172f0a288fa23cb131fed672f21a"
+    },
+    {
+      "run_id": "20261202T114831.181379Z-ce7e951084e8",
+      "phase": "P14",
+      "task": "P14.4-exact-witness-edge",
+      "status": "PASS",
+      "sha256": "f2a43df98953c4e44403c8f47830f52e2895ba31b6c23bfa1062e517fe68c609"
     }
   ]
 }

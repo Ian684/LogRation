@@ -49,3 +49,10 @@ timestamps from an 8-bit input domain. Its reference state holds a
 single prior qualifying timestamp per lane and group. The result applies
 to those bounds. `python scripts/run_formal.py --syntax-only` analyzes
 the harness source with Vivado.
+
+Run `python scripts/prepare_board_smoke.py --profile p32_g64_k8_100mhz`
+to prepare 1,096 synthetic records and independently checked expected masks
+in four batches. The receipt records each input and expected-output hash.
+These host artifacts can be prepared before a physical board is available.
+Board execution also requires the matched overlay, hardware handoff addresses,
+DMA width, build identity and explicit permission to program the board.

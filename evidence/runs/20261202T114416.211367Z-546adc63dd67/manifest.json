@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T114416.211367Z-546adc63dd67",
+  "phase": "P15",
+  "task": "P15.3-current-clean-reproduction",
+  "started_at": "2026-12-02T11:44:16.211367+00:00",
+  "ended_at": "2026-12-02T11:44:28.316699+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "84a89ac1da266181fb481d9aa513a45af68eec01",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "d3418379ce73141a247dc16731a2026d32246f8359a5250a39f2532b16aab200",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [
+    "User profile path redacted in this copy; original retained locally."
+  ],
+  "artifacts": []
+}

@@ -156,6 +156,30 @@ def verify_cpu_vectors(path, binary, p, g):
     print(f"CPU/Python matched P{p}/G{g}: {jobs} jobs, {event_count} events", flush=True)
 
 
+def verilator_test(verilator, bench, options, sources, scratch, full, trace=False):
+    top = bench.stem
+    flags = ["--binary"]
+    driver = []
+    if full:
+        flags = ["--cc", "--exe", "--build", "--coverage-line"]
+        if top == "tb_top":
+            flags += ["-CFLAGS", "-DLOGRATION_TB_TOP"]
+        driver = [ROOT / "simulation" / "run_with_coverage.cpp"]
+    if trace:
+        flags.append("--trace")
+    execute([verilator, *flags, "--timing", "--top-module", top, *options,
+             *sources, bench, *driver], scratch)
+    binary = f"V{top}" + (".exe" if os.name == "nt" else "")
+    arguments = ["+trace"] if trace else []
+    output = execute([scratch / "obj_dir" / binary, *arguments], scratch, engine=top == "tb_engine")
+    if full:
+        kind = top.removeprefix("tb_")
+        execute(["verilator_coverage", "--annotate", f"coverage-{kind}",
+                 "--annotate-min", "1", "coverage.dat"], scratch)
+        (scratch / "coverage.dat").rename(scratch / f"coverage-{kind}.dat")
+    return output
+
+
 def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOURCES,
                    cpu_binary=None, vectors_only=False, trace=False):
     p, g, k = profile
@@ -175,15 +199,7 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOU
             execute([verilator, "--lint-only", "--timing", "--top-module", "tb_engine",
                      *options, *sources, bench, bench_top], scratch)
             return
-        flags = (["--coverage-line"] if full else []) + (["--trace"] if trace else [])
-        execute([verilator, "--binary", "--timing", "--top-module", "tb_engine", *flags,
-                 *options, *sources, bench], scratch)
-        binary = "Vtb_engine.exe" if os.name == "nt" else "Vtb_engine"
-        arguments = ["+trace"] if trace else []
-        output = execute([scratch / "obj_dir" / binary, *arguments], scratch, engine=True)
-        if full:
-            execute(["verilator_coverage", "--annotate", "coverage-engine", "coverage.dat"], scratch)
-            (scratch / "coverage.dat").rename(scratch / "coverage-engine.dat")
+        output = verilator_test(verilator, bench, options, sources, scratch, full, trace)
     elif vivado_root:
         native, env = xilinx_environment(vivado_root)
         env["RDI_CWD"] = str(scratch)
@@ -203,13 +219,7 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOU
         raise RuntimeError("RTL testbench did not report a valid passing receipt")
     if p == 32:
         if verilator:
-            execute([verilator, "--binary", "--timing", "--top-module", "tb_top", *flags,
-                     f"-I{RTL}", *sources, bench_top], scratch)
-            binary = "Vtb_top.exe" if os.name == "nt" else "Vtb_top"
-            top = execute([scratch / "obj_dir" / binary], scratch)
-            if full:
-                execute(["verilator_coverage", "--annotate", "coverage-top", "coverage.dat"], scratch)
-                (scratch / "coverage.dat").rename(scratch / "coverage-top.dat")
+            top = verilator_test(verilator, bench_top, [f"-I{RTL}"], sources, scratch, full)
         else:
             execute([native / "xelab.exe", "work.tb_top", "--snapshot", "tb_top",
                      "--log", scratch / "xelab_top.log"], scratch, env)

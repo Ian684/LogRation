@@ -582,6 +582,19 @@ struct WitnessRequest {
     key: logration_ir::AlertKey,
 }
 
+fn witness_response(id: &str, witness: Value) -> Api {
+    let fields = witness["events"]
+        .as_array()
+        .ok_or_else(internal)?
+        .iter()
+        .map(|event| serde_json::to_string_pretty(&event["fields"]))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|_| internal())?;
+    Ok(Json(
+        json!({"id":id,"witness":witness,"event_fields_json":fields}),
+    ))
+}
+
 async fn create_witness(
     State(app): State<Arc<App>>,
     Path(id): Path<String>,
@@ -621,7 +634,7 @@ async fn create_witness(
     let dir = run.join("witnesses");
     let output = dir.join(witness_id);
     if let Ok(existing) = read(&output.join("witness.json")) {
-        return Ok(Json(json!({"id": witness_id, "witness": existing.0})));
+        return witness_response(witness_id, existing.0);
     }
     let _permit = Arc::clone(&app.workers)
         .try_acquire_owned()
@@ -644,9 +657,9 @@ async fn create_witness(
         .stdout(Stdio::null())
         .stderr(Stdio::null());
     match tokio::time::timeout(Duration::from_secs(15), child.status()).await {
-        Ok(Ok(status)) if status.success() => Ok(Json(
-            json!({"id":witness_id,"witness":read(&output.join("witness.json"))?.0}),
-        )),
+        Ok(Ok(status)) if status.success() => {
+            witness_response(witness_id, read(&output.join("witness.json"))?.0)
+        }
         _ => Err(error(
             StatusCode::UNPROCESSABLE_ENTITY,
             "key does not yield a witness for this policy",

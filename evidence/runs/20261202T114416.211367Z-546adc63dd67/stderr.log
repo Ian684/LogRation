@@ -1,0 +1,10 @@
+Preparing worktree (detached HEAD 84a89ac)
+Updating files:  81% (958/1180)Updating files:  82% (968/1180)Updating files:  83% (980/1180)Updating files:  84% (992/1180)Updating files:  85% (1003/1180)Updating files:  86% (1015/1180)Updating files:  87% (1027/1180)Updating files:  88% (1039/1180)Updating files:  89% (1051/1180)Updating files:  90% (1062/1180)Updating files:  91% (1074/1180)Updating files:  92% (1086/1180)Updating files:  93% (1098/1180)Updating files:  94% (1110/1180)Updating files:  95% (1121/1180)Updating files:  96% (1133/1180)Updating files:  97% (1145/1180)Updating files:  98% (1157/1180)Updating files:  99% (1169/1180)Updating files: 100% (1180/1180)Updating files: 100% (1180/1180), done.
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 45, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 41, in main
+    subprocess.run(command, cwd=destination, check=True)
+  File "<user-profile>\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['<user-profile>\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE', 'scripts/run.py', 'verify', '--tier', 'software']' returned non-zero exit status 1.

@@ -19,8 +19,7 @@ type Catalog = {items: Dataset[]; next_offset: number | null};
 type Rule = {rule_id: string; predicate: object; group_by?: string[];
   correlation?: {window_ms: number; threshold: number}};
 type Job = {id: string; status: string};
-type WitnessEvent = {event_id: number; ts_ms: number; source: string; event_type: string;
-  fields: Record<string, unknown>};
+type WitnessEvent = {event_id: number; ts_ms: number; source: string; event_type: string};
 type AlertRecord = {alert: {key: AlertKey; witness_ids: number[]; backend: string};
   trigger_ts_ms?: number | null; source?: string | null};
 type AlertPage = {items: AlertRecord[]; next_offset: number | null};
@@ -119,7 +118,7 @@ function Studio() {
   const [visiblePolicy, setVisiblePolicy] = useState("candidate");
   const [ruleFilter, setRuleFilter] = useState("");
   const [selected, setSelected] = useState<AlertKey>();
-  const [witness, setWitness] = useState<{id: string; witness: {events: WitnessEvent[];
+  const [witness, setWitness] = useState<{id: string; event_fields_json: string[]; witness: {events: WitnessEvent[];
     one_minimal: boolean; global_minimal: boolean}}>();
   const [copyStatus, setCopyStatus] = useState("");
   const active = job?.status === "running" || job?.status === "canceling";
@@ -355,9 +354,9 @@ function Studio() {
           {witness && <><p>Events {witness.witness.events.map(item => item.event_id).join(", ")} ·
             {witness.witness.global_minimal ? " global minimum" : witness.witness.one_minimal ? " single-event minimal" : " search bounded"}</p>
             <details><summary>Show local witness event fields</summary>
-              {witness.witness.events.map(event => <div key={event.event_id}>
+              {witness.witness.events.map((event, index) => <div key={event.event_id}>
                 <p>Event {event.event_id} · {event.source} · {event.event_type} · {utc(event.ts_ms)}</p>
-                <pre>{JSON.stringify(event.fields, null, 2)}</pre>
+                <pre>{witness.event_fields_json[index]}</pre>
               </div>)}
             </details>
             <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a>

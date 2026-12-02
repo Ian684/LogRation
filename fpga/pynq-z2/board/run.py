@@ -55,7 +55,14 @@ def run(directory, configuration, timeout):
             raise ValueError("batch file size or hash differs from input manifest")
         record = path.read_bytes()
         ids, previous = protocol.input_records(record, p, g, active, previous, seen)
-        batches.append((record, ids, output_bytes))
+        expected_path = directory / ("expected-{}.bin".format(index))
+        if expected_path.stat().st_size != output_bytes:
+            raise ValueError("expected output length differs from input manifest")
+        if "expected_sha256" in desc and digest(expected_path) != desc["expected_sha256"]:
+            raise ValueError("expected output hash differs from input manifest")
+        expected = expected_path.read_bytes()
+        protocol.verify_output(expected, ids, active)
+        batches.append((record, ids, expected))
     if not batches:
         raise ValueError("no batches provided")
 
@@ -96,9 +103,9 @@ def run(directory, configuration, timeout):
     wait_until(lambda: check_engine(abi.STATUS_JOB_READY), timeout)
     outputs = []
     events = 0
-    for index, (record, ids, output_bytes) in enumerate(batches):
+    for index, (record, ids, expected) in enumerate(batches):
         send = allocate(shape=(len(record),), dtype=np.uint8)
-        receive = allocate(shape=(output_bytes,), dtype=np.uint8)
+        receive = allocate(shape=(len(expected),), dtype=np.uint8)
         launched = False
         try:
             if send.physical_address % 8 or receive.physical_address % 8:
@@ -118,7 +125,6 @@ def run(directory, configuration, timeout):
             receive.invalidate()
             actual = receive.tobytes()
             protocol.verify_output(actual, ids, active)
-            expected = (directory / ("expected-{}.bin".format(index))).read_bytes()
             with (directory / ("actual-{}.bin".format(index))).open("xb") as raw:
                 raw.write(actual)
             if actual != expected:

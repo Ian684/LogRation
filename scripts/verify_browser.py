@@ -89,6 +89,7 @@ def main():
             expect(page.get_by_role("link", name="Download witness", exact=True)).to_be_visible()
             page.get_by_text("Show local witness event fields", exact=True).click()
             expect(page.get_by_text("logon_failed", exact=False).first).to_be_visible()
+            expect(page.get_by_text('"Counter": 18446744073709551615', exact=False)).to_be_visible()
             with page.expect_download() as download:
                 page.get_by_role("link", name="Download witness", exact=True).click()
             witness = work / "witness.json"

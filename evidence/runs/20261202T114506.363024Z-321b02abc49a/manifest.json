@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T114506.363024Z-321b02abc49a",
+  "phase": "P15",
+  "task": "P15.2-gitleaks-history",
+  "started_at": "2026-12-02T11:45:06.363024+00:00",
+  "ended_at": "2026-12-02T11:45:07.137884+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "84a89ac1da266181fb481d9aa513a45af68eec01",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "faab583da00497604b708c438a95a2873a51cf7058b8497b45a2ddb6d9c5db79",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

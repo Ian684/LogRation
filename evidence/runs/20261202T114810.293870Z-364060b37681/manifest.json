@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T114810.293870Z-364060b37681",
+  "phase": "P14",
+  "task": "P14.3-exact-witness-ui",
+  "started_at": "2026-12-02T11:48:10.293870+00:00",
+  "ended_at": "2026-12-02T11:48:12.193151+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "84a89ac1da266181fb481d9aa513a45af68eec01",
+  "dirty_diff_sha256": "9a42222fa24329c9416fb7bebc62108f1db688f0d655e2d32cadb5e916b6a251",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a764137f59e231ed0670213d1f8508c07c5c9cb2f0f23111a7b07cf7ecd951",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

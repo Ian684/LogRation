@@ -15,9 +15,11 @@
    FPGA speed measurement is available.
 
 The screenshot below comes from an actual Edge run importing the authored
-Windows fixture through Studio. The 11 baseline and lost keys were checked
-against the completed run API. The downloaded witness reproduced with the
-CLI. Evidence `20261202T094640.495837Z-9adc38b4872d`.
+Windows fixture through Studio with only `failed_logon` selected. The nine
+baseline alerts and nine lost keys were checked against the completed run API.
+The downloaded witness reproduced with the CLI and the fields inspector
+preserved the exact 64-bit counter. Evidence
+`20261202T114831.181379Z-ce7e951084e8`.
 
 ![Imported synthetic Windows fixture replay](studio-impact.png)
 

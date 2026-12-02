@@ -1,0 +1,154 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test local_import_is_bounded_and_replayable_after_restart ... ok
+test local_routes_and_cli_integration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 1 test
+test tests::relative_timestamp_preserves_entire_signed_domain ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 24 tests
+test mappings::tests::epoch ... ok
+test mappings::tests::escaped_csv_fields ... ok
+test mappings::tests::invalid_date ... ok
+test mappings::tests::invalid_csv_quote_placement ... ok
+test mappings::tests::invalid_clock ... ok
+test mappings::tests::invalid_lanl_timestamp ... ok
+test mappings::tests::negative_zone ... ok
+test mappings::tests::invalid_month ... ok
+test mappings::tests::invalid_utf8 ... ok
+test mappings::tests::invalid_zone ... ok
+test mappings::tests::leap_day ... ok
+test mappings::tests::lanl_unknown_is_not_null ... ok
+test mappings::tests::missing_zone ... ok
+test mappings::tests::negative_epoch ... ok
+test mappings::tests::invalid_leap_day ... ok
+test mappings::tests::one_fractional_digit ... ok
+test mappings::tests::positive_zone ... ok
+test mappings::tests::non_ascii_date ... ok
+test mappings::tests::source_schema_rejects_unknown_channel ... ok
+test mappings::tests::source_schema_reports_missing_field ... ok
+test mappings::tests::sub_ms ... ok
+test mappings::tests::text_after_csv_quote ... ok
+test mappings::tests::unclosed_csv ... ok
+test mappings::tests::unknown_zone ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 17 tests
+test null ... ok
+test decimal_negative_zero ... ok
+test decimal_one ... ok
+test infinite_decimal_rejected ... ok
+test integer_zero ... ok
+test negative_integer_overflow_rejected ... ok
+test nested_list ... ok
+test false_value ... ok
+test object_rejected ... ok
+test positive_integer_overflow_rejected ... ok
+test signed_maximum ... ok
+test signed_minimum ... ok
+test true_value ... ok
+test unicode ... ok
+test unsigned ... ok
+test unsigned_maximum ... ok
+test wrong_version_rejected ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 50 tests
+test fieldref ... ok
+test empty_list ... ok
+test ambiguous_modifier_combination ... ok
+test base64 ... ok
+test all_of ... ok
+test exists_missing ... ok
+test contains ... ok
+test ascii_fold ... ok
+test ends_with ... ok
+test event_id ... ok
+test exists_bool_only ... ok
+test false_and_unknown ... ok
+test constructor_tag ... ok
+test escaped_glob ... ok
+test cidr ... ok
+test exists_null ... ok
+test glob_negative ... ok
+test group_not ... ok
+test legacy_timeframe ... ok
+test list_all ... ok
+test list_all_fails ... ok
+test list_any ... ok
+test list_match ... ok
+test list_of_maps ... ok
+test mapped_fields ... ok
+test no_wildcards_with_contains ... ok
+test not_missing ... ok
+test null_match ... ok
+test numeric_text ... ok
+test one_of ... ok
+test oversized_document ... ok
+test parenthesis ... ok
+test regex ... ok
+test starts_with ... ok
+test trailing_condition ... ok
+test true_or_unknown ... ok
+test type_sensitive ... ok
+test unfinished_condition ... ok
+test unicode_fold_boundary ... ok
+test unknown_count_condition ... ok
+test unknown_logsource ... ok
+test unknown_of ... ok
+test unknown_selection ... ok
+test unqualified ... ok
+test wildcard_prefix ... ok
+test yaml_alias ... ok
+test yaml_anchor ... ok
+test yaml_duplicate_key ... ok
+test yaml_merge_key ... ok
+test yaml_new_document ... ok
+
+test result: ok. 50 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

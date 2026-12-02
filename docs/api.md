@@ -8,6 +8,8 @@ Replay and optimization requests may include a nonempty array of distinct
 `rule_ids` from the configured catalog. Omit the field to use the complete
 set. The server saves the selected rules with the job and reuses them for
 witness generation.
+The witness creation response includes `event_fields_json` in witness event
+order. The strings preserve numeric values such as 64-bit counters for display.
 
 | Method and endpoint | Purpose |
 |---|---|

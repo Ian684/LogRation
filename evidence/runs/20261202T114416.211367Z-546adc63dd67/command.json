@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/clean_check.py",
+    "--npm-cache",
+    "<user-profile>/AppData/Local/npm-cache"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 420.0
+}

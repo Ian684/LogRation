@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_smoke.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 90.0
+}

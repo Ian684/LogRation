@@ -13,7 +13,7 @@ from evidence import ROOT
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--npm-cache", type=Path)
+    parser.add_argument("--npm-cache", type=Path, default=os.environ.get("LOGRATION_NPM_CACHE"))
     args = parser.parse_args()
     destination = ROOT / "build" / ("clean-" + uuid4().hex[:10])
     destination.parent.mkdir(exist_ok=True)
