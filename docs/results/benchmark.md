@@ -247,3 +247,18 @@ The original CSV and compressed raw FPGA output are in
 `build/z2-followup-wide-100k-receipt.json`. Evidence
 `20261202T150238.555517Z-db35022d4c18` verifies the 240 timing samples
 and the merged output hash. This is a prepared-input comparison.
+
+The 1,000,000-event wide case used the same five tile passes and passed
+all 5,000,000 physical comparisons. The merged result contained
+1,000,000 exact 128-policy masks. The registered large-cell budget was
+three warmups and ten paired trials.
+
+| Logical events | Boundary | ARM median | FPGA median | ARM/FPGA | Paired bootstrap 95% interval |
+|---:|---|---:|---:|---:|---:|
+| 1,000,000 | Kernel | 7.974 s | 0.538 s | 14.833× | [14.810, 14.871] |
+| 1,000,000 | Prepared wire | 16.615 s | 28.146 s | 0.590× | [0.587, 0.593] |
+
+Evidence `20261202T161202.833641Z-53651e861565` covers the 80 raw timing
+samples and exact merged-mask verification. The original receipt is
+`build/z2-followup-wide-1m-receipt.json`. The sample p95 and p99 are
+descriptive for this ten-trial case.

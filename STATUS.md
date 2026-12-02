@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T15:16:00Z.
+- Last update (UTC): 2026-12-02T16:14:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -118,3 +118,6 @@
 
 - P16.3 Traditional Chinese delivery summary is available in docs/results/SUMMARY_ZH_TW.md. It distinguishes the passed hardware correctness checks from the pending wide and synthetic timing measurements.
 - Prepared a compact 100,000-event P32 canonical candidate using the same verified wire fixture. The Rust CLI and report reconstructed from already recorded physical masks matched at all 32 policies on Windows (20261202T151409.092631Z-11fe6464cfb4). This host-side report check is separate from any new physical E2E timing.
+
+- P13.2: the wide 1,000,000-event case completed all ten paired trials under ADR 0004. Five P32 passes gave 5,000,000 exact physical outputs and 1,000,000 exact merged logical masks. The same-board Cortex-A9/FPGA ratios were 14.833× for kernel and 0.590× for prepared wire. All 80 timing samples and the merged digest were verified (20261202T161202.833641Z-53651e861565). The final synthetic canonical-to-report measurement is next in the running board queue.
+- P16.2: the 8b11f2a5 local Windows preview contains the Traditional Chinese summary and verified P32 overlay. The extracted CLI reproduced 21 baseline alerts and JSON/CSV exports. The package verified 187 members (20261202T153741.582998Z-814531432494).

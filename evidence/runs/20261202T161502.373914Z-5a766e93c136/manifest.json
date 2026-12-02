@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T161502.373914Z-5a766e93c136",
+  "phase": "P13",
+  "task": "P13.2.verified-timings-plot",
+  "started_at": "2026-12-02T16:15:02.373914+00:00",
+  "ended_at": "2026-12-02T16:15:06.662323+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "8b11f2a592268b370f9c0f6c585d92eb2cfdae0c",
+  "dirty_diff_sha256": "0f5623e21f26c4a92bfc4941af976eba018cde654c96a5b480a49f1c606659e1",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "evidence/runs/20261202T131637.571977Z-8e7e8b7fc65e/stdout.log",
+      "sha256": "17dc26369a4af3ae332136b0c2a4eca08f37ec51ec6dc5c22c7b7321e5f00f23",
+      "bytes": 1714
+    },
+    {
+      "id": "evidence/runs/20261202T132206.445442Z-ab1052036836/stdout.log",
+      "sha256": "c556c0912c93fba12b801395592e19990fbabc79115fae50a3ee1f78b944abd9",
+      "bytes": 4961
+    },
+    {
+      "id": "evidence/runs/20261202T140728.230704Z-293fd3a0fc57/stdout.log",
+      "sha256": "aa4204f51a91f17b8bfc1c30c243e32dcaea11145d7a93d55d6db8b5a1d25e7b",
+      "bytes": 5182
+    },
+    {
+      "id": "evidence/runs/20261202T143121.344819Z-85de55e77331/stdout.log",
+      "sha256": "11c314bc4bb26f830b24177d8f8fbe2c2a0c5911d5880247a526033a32d3aa2f",
+      "bytes": 1028
+    },
+    {
+      "id": "evidence/runs/20261202T150238.555517Z-db35022d4c18/stdout.log",
+      "sha256": "48b2a53aeffd11e479c359a8e625cc5470ef0a81e41010cf4dca373b0c157472",
+      "bytes": 2050
+    },
+    {
+      "id": "evidence/runs/20261202T161202.833641Z-53651e861565/stdout.log",
+      "sha256": "dfb6c231fa3e7be9ec0cfc8a9e919ecca2599be860b5ca4ea296267579e28ea1",
+      "bytes": 2080
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "2077a26479da6f4bbc0a01d7d32b5583d68ca633cb9a7bf8ef337ea00fa095ca",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}
