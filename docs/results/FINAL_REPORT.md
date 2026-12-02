@@ -11,12 +11,15 @@ compilation, sliding event_count and ordered correlation, shared CPU
 replay, projection-aware impact, bounded Pareto search and witness
 reproduction. Python reference programs independently enumerate event
 windows and small optimization problems. React Studio uses local API
-results. The current HTTP catalog exposes the checked-in demo.
+results. The HTTP catalog exposes the checked-in demo and datasets
+imported locally with bounded Windows JSONL or LANL CSV input. Completed
+runs can be exported as JSON, CSV or Markdown.
 
 Bare-log acquisition, board access and simulator results remain distinct
 from software correctness. The data report describes the LANL
 documentation sample separately from authored fixtures. The CPU
-benchmark reports real development-host prepared-input timings only.
+benchmark contains prepared-input and full CLI timings from the
+development host on synthetic workloads.
 Timing of a full overlay, hardware counters, physical power and FPGA
 acceleration remain unmeasured.
 

@@ -39,14 +39,30 @@ optimized. The scalar-to-optimized ratio was 3.548 with an interval of
 `20261202T084548.030766Z-18cbd1d453e2` (raw CSV) and
 `20261202T084653.448041Z-e00e9780f9a6` (summary).
 
-Representative public workload, full pipeline stage profiling and
-ARM comparison are outside the measured evidence. P13
-board stress, hardware cycles, device resources, timing, throughput
-and power are unmeasured. No FPGA speed claim is made.
+The full CLI replay experiment used two authored Windows JSONL
+corpora (10,000 and 100,000 events), 64 groups and three policies. Each
+size and backend used one warmup and three measured runs, alternating
+execution order. Across both backends and all repetitions per size,
+the normalized alert stream hashes matched. These are stage medians
+in milliseconds. The CLI wall clock includes configuration and the
+three stages shown. The process wall clock also includes startup and exit.
+
+| Events | CPU path | Read and normalize | Evaluate | Aggregate and export | CLI wall | Process wall |
+|---:|---|---:|---:|---:|---:|---:|
+| 10,000 | Scalar | 28.097 | 23.038 | 81.206 | 133.008 | 165.294 |
+| 10,000 | Mixed shared/scalar | 26.875 | 21.826 | 76.760 | 125.740 | 161.645 |
+| 100,000 | Scalar | 277.754 | 246.170 | 1,134.320 | 1,657.312 | 2,057.558 |
+| 100,000 | Mixed shared/scalar | 279.801 | 244.842 | 1,136.143 | 1,656.542 | 2,079.825 |
+
+Aggregation and export took the most time in these cases. Raw samples
+and hashes are in `20261202T090451.027770Z-72a99c403bc4`. Representative
+public workloads, ARM performance, board stress, hardware cycles,
+device resources, physical timing, throughput and power remain unmeasured.
 
 Recompute this report's summaries:
 
 ```powershell
 python scripts/summarize_cpu.py evidence/runs/20261202T080857.809230Z-f5b3bb4f525d/stdout.log
 python scripts/summarize_cpu.py evidence/runs/20261202T084548.030766Z-18cbd1d453e2/stdout.log
+python scripts/profile_replay_pipeline.py
 ```

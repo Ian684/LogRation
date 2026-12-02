@@ -8,6 +8,7 @@ use std::io::{self, BufWriter, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 mod analysis;
+mod report;
 mod server;
 
 #[derive(Parser)]
@@ -37,6 +38,13 @@ enum Command {
     Reproduce {
         #[arg(long)]
         witness: PathBuf,
+    },
+    /// Export a completed replay or optimization report.
+    #[command(after_help = "Example: logration report build/example-run --format csv")]
+    Report {
+        run: PathBuf,
+        #[arg(long, value_enum, default_value = "json")]
+        format: report::Format,
     },
     /// Serve the local Studio and API.
     Serve {
@@ -70,6 +78,11 @@ fn run() -> Result<ExitCode, Box<dyn Error>> {
         Command::Optimize(args) => return analysis::optimize(args),
         Command::Explain(args) => return analysis::explain(args),
         Command::Reproduce { witness } => return analysis::reproduce(&witness),
+        Command::Report { run, format } => {
+            let output = report::render(report::export_value(&run)?, format)?;
+            io::stdout().lock().write_all(output.as_bytes())?;
+            return Ok(ExitCode::SUCCESS);
+        }
         Command::Serve { port, state } => return server::serve(port, state),
         Command::Validate { manifest } | Command::Inspect { manifest } => {
             (manifest, None, false, Limits::default())

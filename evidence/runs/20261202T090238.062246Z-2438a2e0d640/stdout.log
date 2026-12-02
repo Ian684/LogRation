@@ -1,0 +1,10 @@
+
+running 2 tests
+persisted local import "local-18ed645bfcdc45d4-1" produced replay 18ed645bff772fe8-0 and witness "4fe451d68eba46a4393da05a"
+test local_import_is_bounded_and_replayable_after_restart ... ok
+real run 18ed645bfad956c8-0 produced 21 lost alerts and persisted witness 4fe451d68eba46a4393da05a
+catalog, hardware status, rules, replay, export, witness, infeasible, path rejection, FPGA rejection, Host validation and cancellation exercised
+test local_routes_and_cli_integration ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+

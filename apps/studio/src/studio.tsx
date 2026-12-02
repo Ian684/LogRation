@@ -11,7 +11,11 @@ type Export = {impacts: {policies: ImpactRow[]}; cost: {policies: Cost[]}};
 type Plan = {mask: number; retained: number; new_alerts: number; hot_bytes: number; policy: unknown};
 type Pareto = {result: {outcome: string; evaluated: number; optimum_proven: boolean; timed_out: boolean;
   budget_exhausted: boolean; pareto: Plan[]}};
-type Dataset = {id: string; kind: string; records: number; provenance: string; license: string};
+type Dataset = {id: string; kind: string; records: number; provenance: string; license: string;
+  mapping?: string; source_sha256?: string; stats?: {rejected: number; duplicate_contents: number;
+    raw_bytes: number; earliest_ts_ms: number | null; latest_ts_ms: number | null;
+    source_counts: Record<string, number>}};
+type Catalog = {items: Dataset[]; next_offset: number | null};
 type Rule = {rule_id: string; predicate: object; group_by?: string[];
   correlation?: {window_ms: number; threshold: number}};
 type Job = {id: string; status: string};
@@ -24,11 +28,20 @@ async function request<T>(url: string, config?: RequestInit): Promise<T> {
 }
 
 const pretty = (value: number) => new Intl.NumberFormat().format(value);
+const utc = (value: number | null) => {
+  const timestamp = value === null ? NaN : new Date(value).getTime();
+  return Number.isNaN(timestamp) ? "Unavailable" : new Date(timestamp).toISOString();
+};
 const post = (data: unknown) => ({method: "POST", headers: {"Content-Type": "application/json"},
   body: JSON.stringify(data)});
 
 function Studio() {
   const [data, setData] = useState<Dataset>();
+  const [datasets, setDatasets] = useState<Dataset[]>([]);
+  const [nextOffset, setNextOffset] = useState<number | null>(null);
+  const [mapping, setMapping] = useState("windows_json_v1");
+  const [file, setFile] = useState<File>();
+  const [importing, setImporting] = useState(false);
   const [rules, setRules] = useState<Rule[]>([]);
   const [tab, setTab] = useState("Replay");
   const [capability, setCapability] = useState("Checking");
@@ -49,10 +62,12 @@ function Studio() {
   const active = job?.status === "running" || job?.status === "canceling";
 
   useEffect(() => {
-    Promise.all([request<{items: Dataset[]}>("/api/datasets"),
+    Promise.all([request<Catalog>("/api/datasets"),
       request<{items: {rules: Rule[]}[]}>("/api/rules"), request<{fpga: string}>("/api/health")])
       .then(([datasets, ruleSet, health]) => {
         setData(datasets.items[0]);
+        setDatasets(datasets.items);
+        setNextOffset(datasets.next_offset);
         setRules(ruleSet.items[0]?.rules ?? []);
         setCapability(health.fpga);
       }).catch(reason => setError(String(reason.message)));
@@ -81,7 +96,30 @@ function Studio() {
     return () => {ignored = true; clearTimeout(timer);};
   }, [job, active]);
 
+  async function moreDatasets() {
+    if (nextOffset === null) return;
+    try {
+      const page = await request<Catalog>(`/api/datasets?offset=${nextOffset}`);
+      setDatasets(current => [...current, ...page.items.filter(item => !current.some(old => old.id === item.id))]);
+      setNextOffset(page.next_offset);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+  }
+
+  async function importDataset() {
+    if (!file || importing) return;
+    if (file.size > 4 * 1024 * 1024) { setError("Choose a file up to 4 MiB."); return; }
+    setImporting(true);
+    setError("");
+    try {
+      const item = await request<Dataset>(`/api/datasets/import/${mapping}`, {method: "POST", body: file});
+      setDatasets(current => [...current, item]);
+      setData(item);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
+    finally { setImporting(false); }
+  }
+
   async function submit(kind: "replay" | "optimization", policy?: unknown) {
+    if (!data) return;
     setError("");
     setSelected(undefined);
     setWitness(undefined);
@@ -95,7 +133,7 @@ function Studio() {
         {type: "remove_field", value: "fields.host"}, {type: "drop_event_type", value: "logon_failed"}],
         min_retention_bps: Math.round(minimum * 100), max_new: 0, max_evaluations: 16, timeout_ms: 15000}};
     const endpoint = kind === "replay" ? "replays" : "optimizations";
-    try { setJob(await request<Job>(`/api/${endpoint}`, post({dataset: "synthetic", rules: "demo", ...body}))); }
+    try { setJob(await request<Job>(`/api/${endpoint}`, post({dataset: data.id, rules: "demo", ...body}))); }
     catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
   }
 
@@ -121,7 +159,7 @@ function Studio() {
     </header>
     <main>
       <div className="page-title"><div><h1>Policy replay</h1><p>Compare how retention policies change historical detections.</p></div>
-        <span className="source-tag">Synthetic demo</span>
+        {data && <span className="source-tag">{data.kind === "synthetic" ? "Synthetic demo" : "Local dataset"}</span>}
       </div>
       <nav aria-label="Studio sections">
         {["Replay", "Dataset & rules", "Impact", "Optimizer", "Hardware"].map(name =>
@@ -130,7 +168,11 @@ function Studio() {
       {error && <p role="alert" className="error">{error}</p>}
       {job && <div className="notice" aria-live="polite"><span>Job <code>{job.id}</code> · {job.status}</span>
         {active && <button onClick={cancel}>Cancel job</button>}
-        {job.status === "completed" && <a href={`/api/runs/${job.id}/export`} download={`logration-${job.id}.json`}>Export JSON</a>}
+        {job.status === "completed" && <span>
+          <a href={`/api/runs/${job.id}/export`} download={`logration-${job.id}.json`}>Export JSON</a>{" · "}
+          <a href={`/api/runs/${job.id}/export/csv`} download={`logration-${job.id}.csv`}>CSV</a>{" · "}
+          <a href={`/api/runs/${job.id}/export/markdown`} download={`logration-${job.id}.md`}>Markdown</a>
+        </span>}
       </div>}
       {tab === "Replay" && <div className="columns">
         <section><h2>Candidate policy</h2><p>LogRation runs keep-all on the same data and rules.</p>
@@ -145,8 +187,34 @@ function Studio() {
         </section>
       </div>}
       {tab === "Dataset & rules" && <div className="columns">
+        <section><h2>Local data</h2>
+          <label>Dataset <select value={data?.id ?? ""}
+            onChange={e => setData(datasets.find(item => item.id === e.target.value))}>
+            {datasets.map(item => <option key={item.id} value={item.id}>{item.id}</option>)}
+          </select></label>
+          {nextOffset !== null && <button onClick={moreDatasets}>Load more datasets</button>}
+          <fieldset><legend>Import file · up to 4 MiB</legend>
+            <label>Mapping <select value={mapping} onChange={e => setMapping(e.target.value)}>
+              <option value="windows_json_v1">Windows JSONL</option>
+              <option value="lanl_auth_v1">LANL authentication CSV</option>
+            </select></label>
+            <label>File <input type="file" accept=".jsonl,.csv,.txt" onChange={e => setFile(e.target.files?.[0])}/></label>
+            <button className="primary" disabled={!file || importing} onClick={importDataset}>{importing ? "Importing…" : "Import"}</button>
+          </fieldset>
+        </section>
         <section><h2>Dataset provenance</h2><dl><dt>Dataset</dt><dd>{data?.id}</dd><dt>Type</dt><dd>{data?.kind}</dd>
-          <dt>Origin</dt><dd>{data?.provenance}</dd><dt>Terms</dt><dd>{data?.license}</dd></dl></section>
+          <dt>Origin</dt><dd>{data?.provenance}</dd><dt>Terms</dt><dd>{data?.license}</dd>
+          <dt>Accepted events</dt><dd>{data ? pretty(data.records) : "—"}</dd>
+          {data?.stats && <><dt>Rejected records</dt><dd>{pretty(data.stats.rejected)}</dd>
+            <dt>Duplicate contents</dt><dd>{pretty(data.stats.duplicate_contents)}</dd>
+            <dt>Source bytes</dt><dd>{pretty(data.stats.raw_bytes)}</dd>
+            <dt>First event (UTC)</dt><dd>{utc(data.stats.earliest_ts_ms)}</dd>
+            <dt>Last event (UTC)</dt><dd>{utc(data.stats.latest_ts_ms)}</dd>
+            <dt>Sources</dt><dd>{Object.entries(data.stats.source_counts)
+              .map(([source, count]) => `${source}: ${pretty(count)}`).join(", ")}</dd>
+            <dt>Mapping</dt><dd>{data.mapping}</dd>
+            <dt>Source SHA-256</dt><dd style={{overflowWrap: "anywhere"}}><code>{data.source_sha256}</code></dd></>}
+        </dl></section>
         <section><h2>Configured rules</h2>{rules.map(rule => <details key={rule.rule_id}><summary>{rule.rule_id}</summary>
           {rule.correlation && <p>At least {rule.correlation.threshold} matches in {rule.correlation.window_ms} ms</p>}
           <pre>{JSON.stringify(rule.predicate, null, 2)}</pre></details>)}</section>
@@ -180,7 +248,7 @@ function Studio() {
       {tab === "Optimizer" && <section><h2>Policy budget search</h2>
         <div className="inline"><label>Minimum retention (%) <input type="number" min={0} max={100}
           value={minimum} onChange={event => setMinimum(event.currentTarget.valueAsNumber)}/></label>
-          <button className="primary" disabled={active || !(minimum >= 0 && minimum <= 100)}
+          <button className="primary" disabled={active || !data || !(minimum >= 0 && minimum <= 100)}
             onClick={() => submit("optimization")}>Find policies</button></div>
         {plans && <><p>{plans.result.evaluated} evaluated · {plans.result.outcome}</p>
           {plans.result.pareto.length === 0 ? <p>No feasible policy in the evaluated set.</p> :

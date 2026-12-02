@@ -19,6 +19,7 @@ cargo build --locked
 cargo run --locked -p logration -- inspect datasets/fixtures/synthetic/manifest.json
 New-Item -ItemType Directory -Force build | Out-Null
 cargo run --locked -p logration -- replay --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/first-replay
+cargo run --locked -p logration -- report build/first-replay --format csv
 python scripts/run.py verify --tier software
 python scripts/run.py evidence-verify
 ```
@@ -36,10 +37,11 @@ npm run build --prefix apps/studio
 cargo run --locked -p logration -- serve --port 8765
 ```
 
-Open http://127.0.0.1:8765 on the same machine. The current catalog includes
-the synthetic demo and two native rules. Choose a candidate retention
-policy, replay, inspect a lost key, minimize its witness or search for a
-Pareto plan. The API is described in [docs/api.md](docs/api.md).
+Open http://127.0.0.1:8765 on the same machine. Use the synthetic demo or
+import a local Windows JSONL or LANL authentication CSV file up to 4 MiB
+from Dataset & rules. Replay with the two native demo rules, inspect a lost
+key, minimize its witness or search for a Pareto plan. Completed runs
+offer JSON, CSV and Markdown exports. See [docs/api.md](docs/api.md).
 
 ## Verification
 

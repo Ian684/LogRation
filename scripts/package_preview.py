@@ -54,6 +54,16 @@ def main():
                         "--rules","rules/examples/demo.json","--policies","policies/examples/demo.json",
                         "--out","build/package-demo"],cwd=root,check=True)
         result = json.loads((root/"build/package-demo/impacts.json").read_text(encoding="utf-8"))
+        report = subprocess.check_output(
+            [cli, "report", "build/package-demo", "--format", "json"], cwd=root
+        )
+        if json.loads(report)["impacts"] != result:
+            raise RuntimeError("packaged report disagrees with replay output")
+        csv = subprocess.check_output(
+            [cli, "report", "build/package-demo", "--format", "csv"], cwd=root
+        ).decode("utf-8")
+        if '"keep_all"' not in csv:
+            raise RuntimeError("packaged CSV did not include the baseline")
         print(json.dumps({"policies":len(result["policies"]),
                           "baseline_alerts":result["policies"][0]["impact"]["baseline"]}))
     checksum = digest(bundle)

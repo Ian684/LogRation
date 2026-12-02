@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091009.768020Z-2a3064917205",
+  "phase": "P06",
+  "task": "P06.1-splunk-pinned-manifest",
+  "started_at": "2026-12-02T09:10:09.768020+00:00",
+  "ended_at": "2026-12-02T09:10:10.022658+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "a6f76d4ea0dd838a42ff0d11cefafa0709965a06",
+  "dirty_diff_sha256": "3e3b6914f6a0668cc8fad51d5f27c14c5f85c04f1910c2a94bc4a015dc5d90bd",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "8aaebed48fcb53cdc74c3c326b77584cbd9057570d760dda571308c383baa823",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

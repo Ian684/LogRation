@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T090830.886207Z-79b8d709c1a4",
+  "phase": "P14",
+  "task": "P14.3-studio-build",
+  "started_at": "2026-12-02T09:08:30.886207+00:00",
+  "ended_at": "2026-12-02T09:08:32.759794+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "a6f76d4ea0dd838a42ff0d11cefafa0709965a06",
+  "dirty_diff_sha256": "5056b82a75045cb186f870faeeae23c3e31f7c84b9ec4f78e1dab7c825623f13",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a764137f59e231ed0670213d1f8508c07c5c9cb2f0f23111a7b07cf7ecd951",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

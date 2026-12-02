@@ -1,0 +1,30 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+warning: unused `axum::Json` that must be used
+   --> crates\cli\src\server.rs:134:5
+    |
+134 |     read(&directory.join("entry.json")).ok()?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+134 |     let _ = read(&directory.join("entry.json")).ok()?;
+    |     +++++++
+
+warning: unused `axum::Json` that must be used
+   --> crates\cli\tests\..\src\server.rs:134:5
+    |
+134 |     read(&directory.join("entry.json")).ok()?;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+134 |     let _ = read(&directory.join("entry.json")).ok()?;
+    |     +++++++
+
+warning: `logration` (test "studio_routes") generated 1 warning
+warning: `logration` (bin "logration") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.22s
+     Running tests\studio_routes.rs (target\debug\build\logration/e8ca14c2c27f1ba3\out\studio_routes-e8ca14c2c27f1ba3.exe)

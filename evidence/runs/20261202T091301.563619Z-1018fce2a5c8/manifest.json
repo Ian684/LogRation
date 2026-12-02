@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091301.563619Z-1018fce2a5c8",
+  "phase": "P00",
+  "task": "windows-batch-refusal-rerun",
+  "started_at": "2026-12-02T09:13:01.563619+00:00",
+  "ended_at": "2026-12-02T09:13:01.697154+00:00",
+  "status": "BLOCKED",
+  "exit_code": null,
+  "git_commit": "a6f76d4ea0dd838a42ff0d11cefafa0709965a06",
+  "dirty_diff_sha256": "1f7166fc7aa1c15a08d2c10a15d62d8b9a32b3cf0c2895112fb3ad187260a35d",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "7532c0d6344656affa68de803e8f9f7a444c48167c540e065a6e514ae1cc1d02",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [
+    "Windows batch command requires a native executable or a safe launcher"
+  ],
+  "artifacts": []
+}

@@ -11,6 +11,7 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::time::Instant;
 
 #[derive(Subcommand)]
 pub enum RuleCommand {
@@ -81,6 +82,9 @@ pub struct ReplayArgs {
     scalar: bool,
     #[arg(long, default_value_t = 1024)]
     chunk_size: usize,
+    /// Record wall-clock timings in replay-profile.json.
+    #[arg(long)]
+    profile: bool,
 }
 
 fn read_text(path: &Path, limit: u64) -> Result<String, Box<dyn Error>> {
@@ -251,10 +255,12 @@ pub fn reproduce(path: &Path) -> Result<ExitCode, Box<dyn Error>> {
 }
 
 pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
+    let started = Instant::now();
     if args.require_fpga {
         return Err("FPGA required but no verified overlay/runtime is configured".into());
     }
     let (events, dataset_sha256, raw_bytes, canonical_bytes) = events(&args.dataset)?;
+    let input_ready = Instant::now();
     let rule_bytes = read_text(&args.rules, 512 * 1024)?;
     let catalog = yaml::parse(&rule_bytes)?;
     let mut unsupported = Vec::new();
@@ -295,6 +301,7 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
     };
     let fallback_reason = (!matches!(args.backend, Backend::Cpu))
         .then_some("verified FPGA overlay/runtime unavailable");
+    let config_ready = Instant::now();
     let results = execute(
         &events,
         &rules,
@@ -303,6 +310,7 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
         args.chunk_size,
         run_id,
     )?;
+    let replay_ready = Instant::now();
     let Some(base) = results.first() else {
         return Err("baseline replay is missing".into());
     };
@@ -392,6 +400,22 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
         &json!({"run":metadata,"policies":cost_reports}),
     )?;
     save(&args.out.join("run.json"), &metadata)?;
+    if args.profile {
+        let written = Instant::now();
+        save(
+            &args.out.join("replay-profile.json"),
+            &json!({
+                "schema_version":1, "run_id":run_id, "events":events.len(), "policies":policies.len(),
+                "dataset_sha256":dataset_sha256,"rules_sha256":rules_sha256,"policies_sha256":policies_sha256,
+                "backend_actual":backends,"batch_events":args.chunk_size,
+                "read_and_normalize_ns":(input_ready - started).as_nanos(),
+                "configuration_ns":(config_ready - input_ready).as_nanos(),
+                "evaluation_ns":(replay_ready - config_ready).as_nanos(),
+                "aggregate_and_export_ns":(written - replay_ready).as_nanos(),
+                "wall_ns":(written - started).as_nanos()
+            }),
+        )?;
+    }
     println!("{}", serde_json::to_string(&metadata)?);
     Ok(ExitCode::SUCCESS)
 }

@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--workspace"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

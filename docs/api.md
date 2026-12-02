@@ -2,13 +2,14 @@
 
 The server prints its HTTP address after binding to 127.0.0.1. Requests
 use the matching local Host and, when present, same-origin Origin.
-JSON bodies have a 128 KiB limit. The built-in dataset and rule catalog
-use IDs, not arbitrary input paths. Jobs run at most two at a time.
+JSON job bodies have a 128 KiB limit. Dataset and rule requests use IDs.
+The server runs at most two jobs or imports at a time.
 
 | Method and endpoint | Purpose |
 |---|---|
 | GET /api/health | Local readiness and FPGA availability |
-| GET /api/datasets | Synthetic fixture information |
+| GET /api/datasets | Synthetic fixture and locally imported datasets |
+| POST /api/datasets/import/{mapping} | Import a local file using `windows_json_v1` or `lanl_auth_v1` |
 | GET /api/rules | Configured native demo rules |
 | POST /api/replays | `dataset`, `rules`, `policies` with optional `backend` |
 | POST /api/optimizations | `dataset`, `rules`, `search` |
@@ -18,6 +19,15 @@ use IDs, not arbitrary input paths. Jobs run at most two at a time.
 | POST /api/runs/{id}/witnesses | Minimize a lost alert using `policy_id` and `key` |
 | GET /api/runs/{id}/witnesses/{witness} | Read a saved witness |
 | GET /api/runs/{id}/export | JSON impact and cost or Pareto export |
+| GET /api/runs/{id}/export/{format} | Same run summarized as `csv` or `markdown` |
+
+Catalog responses use `items`, `total` and `next_offset`. Query with
+`offset` (default 0) and `limit` (default 50, maximum 100).
+Import accepts the raw file body up to 4 MiB. It returns the opaque
+dataset ID, source SHA-256 and normalization counts and range. Empty
+input returns 400, oversized input 413, and input with rejected rows
+or no events 422. The server stores successful imports under the
+configured local state directory and reuses their manifest for witnesses.
 
 Jobs return `running` and publish a new result only on successful
 completion. Terminal states are `completed`, `failed` or `canceled`.

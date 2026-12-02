@@ -11,3 +11,5 @@
 | C07 | Representative public experiment on two independent sources | Public LANL documentation preview is the only real-source input | `20261202T082449.853106Z-a5445dfc2edc` | BLOCKED |
 | C08 | RTL exactness, implemented overlay timing and board speedup | Distinct G09/G10/G11/G12/G13 checks | REQUIREMENTS_TRACEABILITY.md | NOT_RUN |
 | C09 | Three CPU implementations matched per-event masks and completed 1,620 timed repeats | Windows, synthetic prepared input and tile merge, 3 sizes × 6 policy counts, one thread | `20261202T084548.030766Z-18cbd1d453e2`, `20261202T084653.448041Z-e00e9780f9a6` | PASS |
+| C10 | Scalar and mixed CPU paths returned identical normalized alert streams in the full CLI profile | Windows host, 10k and 100k synthetic events, 3 policies, 3 timed runs per size and path | `20261202T090451.027770Z-72a99c403bc4` | PASS |
+| C11 | An imported dataset survived API restart and reproduced loss and witness provenance | In-process Axum with actual CLI replay and bounded input validation | `20261202T090753.560713Z-26249df06543` | PASS |

@@ -1,18 +1,20 @@
 {
   "source": "Splunk Attack Data / authentication account-lockout capture",
-  "url": "https://github.com/splunk/attack_data",
+  "url": "https://media.githubusercontent.com/media/splunk/attack_data/master/datasets/attack_techniques/T1078.002/account_lockout/windows-xml.log",
   "file": "windows-xml.log",
   "path": "datasets/attack_techniques/T1078.002/account_lockout/windows-xml.log",
-  "version": null,
-  "license": "Repository Apache-2.0; selected file metadata and pinned object pending",
-  "citation": "Splunk Attack Data; see the official detect_excessive_account_lockouts_from_endpoint.yml test metadata",
-  "bytes": null,
-  "expected_sha256": null,
+  "version": "git-lfs:sha256:35b70e753d2c0eb3a0dc4bea2abfbc5bfdc78b7249f86ed4898a9cec965c6a28",
+  "license": "Apache-2.0",
+  "license_source": "https://github.com/splunk/attack_data/blob/master/LICENSE",
+  "citation": "https://github.com/splunk/security_content/blob/develop/detections/endpoint/detect_excessive_account_lockouts_from_endpoint.yml",
+  "checksum_source": "https://raw.githubusercontent.com/splunk/attack_data/master/datasets/attack_techniques/T1078.002/account_lockout/windows-xml.log",
+  "bytes": 34521,
+  "expected_sha256": "35b70e753d2c0eb3a0dc4bea2abfbc5bfdc78b7249f86ed4898a9cec965c6a28",
   "computed_sha256": null,
   "retrieved_at": null,
   "format": "XmlWinEventLog",
   "mapping_version": null,
   "selection": null,
   "split": null,
-  "limit": "The shell cannot resolve github.com. The scenario is an attack capture, and the file must be converted from a checked Windows event export before use."
+  "limit": "The upstream LFS pointer pins content even when the download URL moves. Conversion and split decisions require a verified copy of the capture."
 }

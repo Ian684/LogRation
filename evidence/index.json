@@ -413,6 +413,90 @@
       "task": "P16.2",
       "status": "PASS",
       "sha256": "1bb264852a980d8ef1dc54ab1b124eb032e1e6b522e41774da7fb7e8af2780f0"
+    },
+    {
+      "run_id": "20261202T090238.062246Z-2438a2e0d640",
+      "phase": "P14",
+      "task": "P14.2",
+      "status": "PASS",
+      "sha256": "68e4549f84078771ad8e4e0aeebc4afa3b9bb0f81f6686e3aa160913cb3c5399"
+    },
+    {
+      "run_id": "20261202T090435.522953Z-0d6c4d50eab4",
+      "phase": "P14",
+      "task": "P14.2",
+      "status": "PASS",
+      "sha256": "03cb0cc46c5c03f2b421e384f47551e80126025f09fa3904b24ec2c2e8a5e440"
+    },
+    {
+      "run_id": "20261202T090451.027770Z-72a99c403bc4",
+      "phase": "P07",
+      "task": "P07.2",
+      "status": "PASS",
+      "sha256": "1c8c3c1c289d0bd56b867638e87ab9e9b2ec0897a5b385c7f04d4deff70dd1e6"
+    },
+    {
+      "run_id": "20261202T090753.560713Z-26249df06543",
+      "phase": "P14",
+      "task": "P14.1-P14.4-current-rust",
+      "status": "PASS",
+      "sha256": "f7a30d9066abd4b659a8a51b120b9c4fb285c814a0f2fc2936eb416e26471a02"
+    },
+    {
+      "run_id": "20261202T090830.886207Z-79b8d709c1a4",
+      "phase": "P14",
+      "task": "P14.3-studio-build",
+      "status": "PASS",
+      "sha256": "6ad023b2a589706d01393149b8dd7eb48ab05129af1bf3e8c67b96d13bac3651"
+    },
+    {
+      "run_id": "20261202T091009.768020Z-2a3064917205",
+      "phase": "P06",
+      "task": "P06.1-splunk-pinned-manifest",
+      "status": "PASS",
+      "sha256": "ad5b639b72de98ec6b1aeb5bb57309c810b9539f900ac3df61edd991aa8ce9cd"
+    },
+    {
+      "run_id": "20261202T091010.139899Z-a2ff5dd7b2e5",
+      "phase": "P06",
+      "task": "P06.1-splunk-fetch",
+      "status": "FAIL",
+      "sha256": "accff4e088f48015d9bc944015cd3667e578dec29142084c41e70c2359574327"
+    },
+    {
+      "run_id": "20261202T091044.191981Z-076d06bf5b1c",
+      "phase": "P14",
+      "task": "P14.1-windows-preview-release-build",
+      "status": "PASS",
+      "sha256": "5ae5f71aca3f06f625fff5efcfdf2842b1454be555cade649a6c68c01337ac06"
+    },
+    {
+      "run_id": "20261202T091044.191981Z-aa4c5b185e74",
+      "phase": "P14",
+      "task": "P14.3-studio-metadata-build",
+      "status": "PASS",
+      "sha256": "15006b23f10c09d20dcd67431d4173be0a986e49740cb775d8240a58627939d0"
+    },
+    {
+      "run_id": "20261202T091110.002373Z-d8b6c01f25d8",
+      "phase": "P14",
+      "task": "P14.4-live-http-rerun",
+      "status": "FAIL",
+      "sha256": "ec788bc151fe3260881cef68f08df4832ab1c987ab039c3e9b17f8c1bd6d5939"
+    },
+    {
+      "run_id": "20261202T091301.563619Z-1018fce2a5c8",
+      "phase": "P00",
+      "task": "windows-batch-refusal-rerun",
+      "status": "BLOCKED",
+      "sha256": "b314cc293263c44ca7140b16f53bf9fee8ed3ad1d96a68f67f6147efdfcd22b2"
+    },
+    {
+      "run_id": "20261202T091301.806434Z-ca69a16702c5",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "9c1288142529dbc8667514df7564e534ebedbbccc22fc54f1bde830522f66895"
     }
   ]
 }

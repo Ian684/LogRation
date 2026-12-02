@@ -1,0 +1,7 @@
+{
+  "status": "BLOCKED",
+  "exit_code": null,
+  "runner_exit_code": 126,
+  "elapsed_seconds": 0.0,
+  "reason": "Windows batch command requires a native executable or a safe launcher"
+}

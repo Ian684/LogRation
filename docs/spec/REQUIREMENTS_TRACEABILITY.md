@@ -11,8 +11,8 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G03 | Sigma subset, reference semantics and public comparisons | 50 restricted-profile compiler cases and 100 seeded differential replay cases. Full public rule cross-check incomplete. `20261202T080153.365601Z-c48b5109605f` | IN_PROGRESS |
 | G04 | Replay, impact, cost, scalar/shared/oracle comparison | 200 seeds plus hand-calculated fixture, matching keys and witnesses. Per-rule, source, severity, coverage and byte exports. `20261202T083807.869337Z-9854498cd6fa` | PASS |
 | G05 | Exact Pareto, verified witnesses and representative experiment | 50 exact instances and 20 witnesses under independent enumeration. Public-data optimization pending. `20261202T080452.794721Z-4129f90a79b8` | BLOCKED |
-| G06 | Two independent public sources, frozen experiments | LANL documentation preview only. Workspace DNS fails for official endpoints. `20261202T082449.853106Z-a5445dfc2edc` | BLOCKED |
-| G07 | CPU variants, profiling and fair benchmark | Extended 1,620-sample matrix, 3 sizes and 6 policy counts. Actual representative pipeline profiling incomplete. `20261202T084548.030766Z-18cbd1d453e2` | IN_PROGRESS |
+| G06 | Two independent public sources, frozen experiments | LANL documentation preview. Splunk object pinned by upstream LFS digest, with download blocked by DNS. `20261202T091010.139899Z-a2ff5dd7b2e5` | BLOCKED |
+| G07 | CPU variants, profiling and fair benchmark | 1,620 prepared-input samples plus a full synthetic CLI pipeline profile at two sizes. Representative and ARM profiles pending. `20261202T084548.030766Z-18cbd1d453e2`, `20261202T090451.027770Z-72a99c403bc4` | IN_PROGRESS |
 | G08 | ABI, vectors and partitions | `20261202T080714.291706Z-a5a0c77e917a`; 1,607 records, 32 seeds, 8 negative cases | PASS |
 | G09 | Complete HDL simulation across four profiles | Vivado parser worked, end-to-end native simulation blocked by vendor GCC. `20261202T081355.307264Z-f05e11453f31` | BLOCKED |
 | G10 | 100k RTL events, mutation and bounded proof/cover | Native simulator tool error plus missing SBY/Yosys/Z3, pack harness present. `20261202T082255.304110Z-fab0c9496327` | BLOCKED |
@@ -20,6 +20,6 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G12 | Authorized physical smoke run | Host protocol checks run, no authorized board overlay session. `20261202T082454.422642Z-95342e6a65d3` | BLOCKED |
 | G13a | Same-board ≥1M event stress, exact results | Depends on G12 | BLOCKED |
 | G13b | Same-board ARM/FPGA kernel and E2E comparisons | Depends on G12/G13a; no hardware timings | NOT_RUN |
-| G14 | Actual CLI/API/Studio and browser end-to-end | Rust route integration exercised actual CLI subprocess. Loopback HTTP was denied by Windows and in-app browser timed out. `20261202T082731.330466Z-e0182da0fbb9`, `20261202T082451.585347Z-7ca33769d648` | BLOCKED |
+| G14 | Actual CLI/API/Studio and browser end-to-end | Axum integration runs actual CLI replay with a durable import, witness and export. Current Studio builds. Live HTTP still fails with WinError 10013. `20261202T090753.560713Z-26249df06543`, `20261202T091044.191981Z-aa4c5b185e74`, `20261202T091110.002373Z-d8b6c01f25d8` | BLOCKED |
 | G15 | CI, security, licensing and clean reproduction | Windows clean worktree of `80ee091` passed software build/regression, CPU demo, Studio build and integrity checks. Hosted CI, RTL and licensing remain open. `20261202T084132.868887Z-361577b699e7` | BLOCKED |
 | G16 | Claim ledger, reproducibility and release audit | Scope and evidence reconciled in FINAL_REPORT.md and CLAIMS.md. Remaining gates prevent release candidate acceptance. | BLOCKED |

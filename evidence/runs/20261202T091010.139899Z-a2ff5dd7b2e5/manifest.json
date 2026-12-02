@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091010.139899Z-a2ff5dd7b2e5",
+  "phase": "P06",
+  "task": "P06.1-splunk-fetch",
+  "started_at": "2026-12-02T09:10:10.139899+00:00",
+  "ended_at": "2026-12-02T09:10:10.405479+00:00",
+  "status": "FAIL",
+  "exit_code": 2,
+  "git_commit": "a6f76d4ea0dd838a42ff0d11cefafa0709965a06",
+  "dirty_diff_sha256": "3e3b6914f6a0668cc8fad51d5f27c14c5f85c04f1910c2a94bc4a015dc5d90bd",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "bc31dbc1fbbf15e18db8bdae7722593881dbda8637bf8e1a4270e6d518a3be4a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

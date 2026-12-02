@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "npm.cmd",
+    "--version"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

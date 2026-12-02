@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "scripts/fetch_datasets.py",
+    "datasets/manifests/splunk-auth-candidate.json",
+    "--max-bytes",
+    "65536"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

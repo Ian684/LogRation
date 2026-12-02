@@ -51,8 +51,7 @@ def capture(argv, phase, task, timeout, directory=EVIDENCE, inputs=(), backend_a
     staging = runs / ("." + run_id)
     staging.mkdir()
     executable = shutil.which(argv[0])
-    if executable and os.name == "nt" and Path(executable).suffix.lower() in {".bat", ".cmd"}:
-        raise ValueError("Use a native executable or a dedicated safe tool launcher for Windows batch files")
+    windows_batch = executable and os.name == "nt" and Path(executable).suffix.lower() in {".bat", ".cmd"}
     commit = git("rev-parse", "HEAD").decode().strip() or None
     diff = git("diff", "HEAD", "--binary", "--", ".", ":(exclude)evidence")
     untracked = git("ls-files", "--others", "--exclude-standard", "-z",
@@ -74,6 +73,10 @@ def capture(argv, phase, task, timeout, directory=EVIDENCE, inputs=(), backend_a
     with (staging / "stdout.log").open("wb") as stdout, (staging / "stderr.log").open("wb") as stderr:
         if executable is None:
             status, reason, runner_code = "BLOCKED", "Executable not found", 127
+        elif windows_batch:
+            status, reason, runner_code = (
+                "BLOCKED", "Windows batch command requires a native executable or a safe launcher", 126
+            )
         else:
             try:
                 result = subprocess.run([executable, *argv[1:]], cwd=ROOT, shell=False,

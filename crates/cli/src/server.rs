@@ -1,11 +1,13 @@
 use axum::{
     Json, Router,
-    extract::{DefaultBodyLimit, Path, Request as HttpRequest, State},
+    body::Bytes,
+    extract::{DefaultBodyLimit, Path, RawQuery, Request as HttpRequest, State},
     http::{HeaderMap, StatusCode},
     middleware::{self, Next},
     response::{Html, IntoResponse, Response},
     routing::{get, post},
 };
+use logration_ingest::{Input, Limits, Manifest, Mapping, normalize};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -26,6 +28,9 @@ use tokio::{
 };
 
 type Api = Result<Json<Value>, (StatusCode, Json<Value>)>;
+const IMPORT_LIMIT: usize = 4 << 20;
+const DEMO_DATASET: &str = "datasets/fixtures/synthetic/manifest.json";
+const DEMO_RULES: &str = "rules/examples/demo.json";
 struct Job {
     status: &'static str,
     cancel: watch::Sender<bool>,
@@ -118,16 +123,153 @@ async fn health() -> Json<Value> {
     Json(json!({"status":"ready","fpga":"blocked"}))
 }
 
-async fn catalog() -> Json<Value> {
-    Json(
-        json!({"items":[{"id":"synthetic","kind":"synthetic","records":40,
-                          "provenance":"checked-in authored JSONL and CSV","license":"original fixture"}]}),
-    )
+fn dataset_path(app: &App, id: &str) -> Option<PathBuf> {
+    if id == "synthetic" {
+        return Some(app.root.join(DEMO_DATASET));
+    }
+    if !token(id) || !id.starts_with("local-") {
+        return None;
+    }
+    let directory = app.state.join("datasets").join(id);
+    let entry = read(&directory.join("entry.json")).ok()?.0;
+    (entry["id"] == id).then(|| directory.join("manifest.json"))
 }
 
-async fn rule_catalog(State(app): State<Arc<App>>) -> Api {
-    let raw = read(&app.root.join("rules/examples/demo.json"))?;
-    Ok(Json(json!({"items":[{"id":"demo","rules":raw.0}]})))
+fn paginate(items: Vec<Value>, query: Option<String>) -> Api {
+    let invalid = || {
+        error(
+            StatusCode::BAD_REQUEST,
+            "expected offset >= 0 and limit between 1 and 100",
+        )
+    };
+    let (mut offset, mut limit) = (None, None);
+    if let Some(query) = query.filter(|query| !query.is_empty()) {
+        for part in query.split('&') {
+            let (key, value) = part.split_once('=').ok_or_else(invalid)?;
+            let slot = match key {
+                "offset" => &mut offset,
+                "limit" => &mut limit,
+                _ => return Err(invalid()),
+            };
+            if slot
+                .replace(value.parse::<usize>().map_err(|_| invalid())?)
+                .is_some()
+            {
+                return Err(invalid());
+            }
+        }
+    }
+    let offset = offset.unwrap_or(0);
+    let limit = limit.unwrap_or(50);
+    if !(1..=100).contains(&limit) {
+        return Err(invalid());
+    }
+    let total = items.len();
+    let next = offset.saturating_add(limit);
+    Ok(Json(
+        json!({"items": items.into_iter().skip(offset).take(limit).collect::<Vec<_>>(),
+                   "total": total, "next_offset": (next < total).then_some(next)}),
+    ))
+}
+
+async fn catalog(State(app): State<Arc<App>>, RawQuery(query): RawQuery) -> Api {
+    let mut items = vec![json!({"id":"synthetic","kind":"synthetic","records":40,
+                                "provenance":"checked-in authored JSONL and CSV","license":"original fixture"})];
+    match fs::read_dir(app.state.join("datasets")) {
+        Ok(entries) => {
+            let mut imported = BTreeMap::new();
+            for entry in entries {
+                let entry = entry.map_err(|_| internal())?;
+                let id = entry.file_name().to_string_lossy().into_owned();
+                if id.starts_with("local-")
+                    && token(&id)
+                    && entry.file_type().map_err(|_| internal())?.is_dir()
+                {
+                    imported.insert(id, read(&entry.path().join("entry.json"))?.0);
+                }
+            }
+            items.extend(imported.into_values());
+        }
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+        Err(_) => return Err(internal()),
+    }
+    paginate(items, query)
+}
+
+async fn import_dataset(
+    State(app): State<Arc<App>>,
+    Path(mapping): Path<String>,
+    body: Bytes,
+) -> Api {
+    let mapping = match mapping.as_str() {
+        "windows_json_v1" => Mapping::WindowsJsonV1,
+        "lanl_auth_v1" => Mapping::LanlAuthV1,
+        _ => {
+            return Err(error(
+                StatusCode::BAD_REQUEST,
+                "unsupported dataset mapping",
+            ));
+        }
+    };
+    if body.is_empty() {
+        return Err(error(StatusCode::BAD_REQUEST, "dataset is empty"));
+    }
+    let permit = Arc::clone(&app.workers)
+        .try_acquire_owned()
+        .map_err(|_| error(StatusCode::TOO_MANY_REQUESTS, "local job capacity reached"))?;
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        let id = format!("local-{}", identifier(&app)?);
+        let root = app.state.join("datasets");
+        fs::create_dir_all(&root).map_err(|_| internal())?;
+        let staging = root.join(format!(".{id}"));
+        fs::create_dir(&staging).map_err(|_| internal())?;
+        let result = (|| {
+            let sha256 = format!("{:x}", Sha256::digest(&body));
+            fs::write(staging.join("source"), &body).map_err(|_| internal())?;
+            let manifest = Manifest {
+                schema_version: 1,
+                dataset_id: id.clone(),
+                files: vec![Input { path: "source".into(), mapping, sha256: sha256.clone() }],
+            };
+            let manifest_path = staging.join("manifest.json");
+            write(&manifest_path, &json!(manifest))?;
+            let normalized = normalize(&manifest_path, Limits::default())
+                .map_err(|_| error(StatusCode::UNPROCESSABLE_ENTITY, "dataset exceeded normalization limits or could not be read"))?;
+            if normalized.report.rejected != 0 || normalized.events.is_empty() {
+                return Err((StatusCode::UNPROCESSABLE_ENTITY, Json(json!({
+                    "error":"dataset contains rejected records or no events",
+                    "accepted":normalized.report.accepted,"rejected":normalized.report.rejected
+                }))));
+            }
+            let entry = json!({"id":id,"kind":"local","records":normalized.report.accepted,
+                               "provenance":"user-selected local file","license":"provided by operator",
+                               "mapping":mapping,"source_sha256":sha256,"stats":normalized.report});
+            write(&staging.join("entry.json"), &entry)?;
+            fs::rename(&staging, root.join(&id)).map_err(|_| internal())?;
+            Ok(Json(entry))
+        })();
+        if result.is_err() {
+            let _ = fs::remove_dir_all(&staging);
+        }
+        result
+    }).await.map_err(|_| internal())?
+}
+
+async fn rule_catalog(State(app): State<Arc<App>>, RawQuery(query): RawQuery) -> Api {
+    let raw = read(&app.root.join(DEMO_RULES))?;
+    paginate(vec![json!({"id":"demo","rules":raw.0})], query)
+}
+
+fn identifier(app: &App) -> Result<String, (StatusCode, Json<Value>)> {
+    let clock = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .map_err(|_| internal())?
+        .as_nanos();
+    Ok(format!(
+        "{clock:x}-{:x}",
+        app.serial.fetch_add(1, Ordering::Relaxed)
+    ))
 }
 
 async fn replay_job(
@@ -149,12 +291,14 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
     if !same_host(&headers) {
         return Err(error(StatusCode::FORBIDDEN, "loopback origin required"));
     }
-    if request.dataset != "synthetic" || request.rules != "demo" {
+    let dataset = dataset_path(&app, &request.dataset);
+    if dataset.is_none() || request.rules != "demo" {
         return Err(error(
             StatusCode::BAD_REQUEST,
             "unrecognized dataset or rule-set ID",
         ));
     }
+    let dataset = dataset.ok_or_else(absent)?;
     if request
         .backend
         .as_ref()
@@ -178,15 +322,12 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
     let permit = Arc::clone(&app.workers)
         .try_acquire_owned()
         .map_err(|_| error(StatusCode::TOO_MANY_REQUESTS, "local job capacity reached"))?;
-    let clock = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map_err(|_| internal())?
-        .as_nanos();
-    let id = format!("{clock:x}-{:x}", app.serial.fetch_add(1, Ordering::Relaxed));
+    let id = identifier(&app)?;
     let private = app.state.join(&id);
     fs::create_dir(&private).map_err(|_| internal())?;
     let input = private.join("input.json");
     write(&input, &payload)?;
+    write(&private.join("dataset.json"), &json!(request.dataset))?;
     let run = private.join(&id);
     let executable = app.executable.clone();
     let (cancel, mut canceled) = watch::channel(false);
@@ -205,12 +346,15 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
     let task_id = id.clone();
     tokio::spawn(async move {
         let mut child = Command::new(executable);
-        child.current_dir(&app.root).arg(command).args([
-            "--dataset",
-            "datasets/fixtures/synthetic/manifest.json",
-            "--rules",
-            "rules/examples/demo.json",
-        ]);
+        child
+            .current_dir(&app.root)
+            .arg(command)
+            .arg("--dataset")
+            .arg(dataset)
+            .args(["--rules", DEMO_RULES]);
+        if command == "replay" {
+            child.args(["--backend", request.backend.as_deref().unwrap_or("cpu")]);
+        }
         child
             .arg(if command == "replay" {
                 "--policies"
@@ -299,12 +443,31 @@ async fn impacts(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
 }
 
 async fn export(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
-    let path = run_path(&app, &id)?;
-    match read(&path.join("pareto.json")) {
-        Ok(result) => Ok(result),
-        Err(_) => Ok(Json(json!({"impacts":read(&path.join("impacts.json"))?.0,
-                                  "cost":read(&path.join("policy-cost.json"))?.0}))),
-    }
+    Ok(Json(
+        crate::report::export_value(&run_path(&app, &id)?).map_err(|_| internal())?,
+    ))
+}
+
+async fn export_text(
+    State(app): State<Arc<App>>,
+    Path((id, format)): Path<(String, String)>,
+) -> Result<Response, (StatusCode, Json<Value>)> {
+    use crate::report::Format;
+    let (format, mime) = match format.as_str() {
+        "csv" => (Format::Csv, "text/csv; charset=utf-8"),
+        "markdown" => (Format::Markdown, "text/markdown; charset=utf-8"),
+        _ => return Err(absent()),
+    };
+    let value = crate::report::export_value(&run_path(&app, &id)?).map_err(|_| internal())?;
+    let body = crate::report::render(value, format).map_err(|_| internal())?;
+    Ok((
+        [
+            ("content-type", mime),
+            ("x-content-type-options", "nosniff"),
+        ],
+        body,
+    )
+        .into_response())
 }
 
 async fn witness(State(app): State<Arc<App>>, Path((id, witness)): Path<(String, String)>) -> Api {
@@ -332,6 +495,14 @@ async fn create_witness(
     Json(request): Json<WitnessRequest>,
 ) -> Api {
     let run = run_path(&app, &id)?;
+    let selector = app.state.join(&id).join("dataset.json");
+    let dataset = match fs::symlink_metadata(&selector) {
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => app.root.join(DEMO_DATASET),
+        _ => {
+            let selection = read(&selector)?.0;
+            dataset_path(&app, selection.as_str().ok_or_else(absent)?).ok_or_else(absent)?
+        }
+    };
     let policies = read(&app.state.join(&id).join("input.json"))?;
     let candidate = policies
         .0
@@ -362,14 +533,9 @@ async fn create_witness(
     let mut child = Command::new(&app.executable);
     child
         .current_dir(&app.root)
-        .args([
-            "explain",
-            "--dataset",
-            "datasets/fixtures/synthetic/manifest.json",
-            "--rules",
-            "rules/examples/demo.json",
-            "--policy",
-        ])
+        .args(["explain", "--dataset"])
+        .arg(dataset)
+        .args(["--rules", DEMO_RULES, "--policy"])
         .arg(chosen)
         .args(["--rule", &request.key.rule_id, "--alert-key", &key, "--out"])
         .arg(&output)
@@ -440,6 +606,10 @@ pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
         .route("/assets/{name}", get(asset))
         .route("/api/health", get(health))
         .route("/api/datasets", get(catalog))
+        .route(
+            "/api/datasets/import/{mapping}",
+            post(import_dataset).layer(DefaultBodyLimit::max(IMPORT_LIMIT)),
+        )
         .route("/api/rules", get(rule_catalog))
         .route("/api/replays", post(replay_job))
         .route("/api/optimizations", post(optimize_job))
@@ -447,6 +617,7 @@ pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
         .route("/api/runs/{id}", get(run))
         .route("/api/runs/{id}/impacts", get(impacts))
         .route("/api/runs/{id}/export", get(export))
+        .route("/api/runs/{id}/export/{format}", get(export_text))
         .route("/api/runs/{id}/witnesses", post(create_witness))
         .route("/api/runs/{id}/witnesses/{witness}", get(witness))
         .layer(DefaultBodyLimit::max(128 << 10))
