@@ -1,7 +1,7 @@
 # LogRation status
 
 - Last update (UTC): 2026-12-02T09:47:00Z.
-- Branch: `log-ration`, isolated local worktree. Run `git log -1 --oneline` for current HEAD.
+- Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
 - Last failed diagnostics: native Vivado and xvlog both exited `0xC0000135` (DLL unavailable), evidence `20261202T074242.099327Z-8f2d65db8ae0` and `20261202T074242.722212Z-94522adc4427`. The Vivado batch wrapper and WSL also failed in the current session.

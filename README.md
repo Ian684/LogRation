@@ -1,5 +1,7 @@
 # LogRation
 
+Offline security telemetry policy optimizer with verifiable replay, counterexamples, and an experimental FPGA accelerator.
+
 LogRation compares offline security telemetry retention policies against
 the alerts produced from the same historical events and rules.
 
