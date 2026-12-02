@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T133715.486345Z-5e1c7bfc5ea3",
+  "phase": "P13",
+  "task": "P13.2.verified-timings-plot",
+  "started_at": "2026-12-02T13:37:15.486345+00:00",
+  "ended_at": "2026-12-02T13:37:16.934454+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "be4382c4c1503f7dc9b5583047bb93b94eb58164",
+  "dirty_diff_sha256": "d01898286a99ec2320cb51bc530408c5db9e97b961b81c2ad24c686b6b90a12d",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "evidence/runs/20261202T131637.571977Z-8e7e8b7fc65e/stdout.log",
+      "sha256": "17dc26369a4af3ae332136b0c2a4eca08f37ec51ec6dc5c22c7b7321e5f00f23",
+      "bytes": 1714
+    },
+    {
+      "id": "evidence/runs/20261202T132206.445442Z-ab1052036836/stdout.log",
+      "sha256": "c556c0912c93fba12b801395592e19990fbabc79115fae50a3ee1f78b944abd9",
+      "bytes": 4961
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "5e2dff2aa3bd867750487fbde1cb74ae127a9097084b4adadd3e820ba0f98742",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

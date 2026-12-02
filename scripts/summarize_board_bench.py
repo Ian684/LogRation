@@ -8,11 +8,12 @@ import json
 from math import ceil
 from pathlib import Path
 import random
+import re
 from statistics import median, quantiles
 from zipfile import ZipFile
 
 from evidence import digest
-from verify_board_receipt import require
+from verify_board_receipt import require, verify_receipt
 
 BACKENDS = ("cpu_scalar", "cpu_shared", "cpu_optimized", "fpga")
 BOUNDARIES = ("kernel", "prepared_wire")
@@ -37,11 +38,38 @@ def describe(times, events):
             "events_per_second":events * 1e9 / median(times)}
 
 
+def summarize_e2e(raw, job, build_id, optimizer=False):
+    backends = ("cpu_optimizer", "fpga") if optimizer else ("cpu_scalar", "cpu_mixed", "fpga")
+    series = {name: {} for name in backends}
+    hashes = set()
+    for row in csv.DictReader(raw.splitlines()):
+        repetition, duration = int(row["iteration"]), int(row["elapsed_ns"])
+        group = series[row["backend"]]
+        require(repetition not in group and duration > 0, "duplicate or invalid end-to-end sample")
+        require(re.fullmatch(r"[0-9a-f]{64}", row["report_sha256"]), "invalid replay report hash")
+        hashes.add(row["report_sha256"])
+        group[repetition] = duration
+    require(len(hashes) == 1, "the end-to-end reports differ across trials")
+    for group in series.values():
+        require(set(group) == set(range(ITERATIONS)), "missing or unpaired end-to-end samples")
+    samples = {name: [group[i] for i in range(ITERATIONS)] for name, group in series.items()}
+    fastest = min(backends[:-1], key=lambda backend: median(samples[backend]))
+    result = {"case":job["case"], "boundary":"exact_optimizer" if optimizer else "canonical_to_report",
+              "fastest_arm":fastest,
+              "measurements":ITERATIONS, "report_sha256":hashes.pop(),
+              "timings":{name:describe(times, job["events"]) for name, times in samples.items()},
+              **summarize(samples[fastest], samples["fpga"])}
+    return {"raw_csv_sha256":sha256(raw.encode()).hexdigest(), "samples":sum(map(len, series.values())),
+            "build_id":build_id, "results":[result]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument("--end-to-end", action="store_true")
     args = parser.parse_args()
+    verified = verify_receipt(args.bundle, args.receipt)
     report = json.loads(args.receipt.read_bytes())
     require(report["exit_code"] == report["benchmark_exit_code"] == 0, "board or benchmark driver failed")
     require(digest(args.bundle) == report["archive_sha256"], "benchmark bundle hash mismatch")
@@ -50,6 +78,12 @@ def main():
     profile = suite["profile"]
     workloads = {job["case"]: job for job in suite["jobs"]}
     raw = report["benchmark_stdout"]
+    if args.end_to_end:
+        job, = workloads.values()
+        result = summarize_e2e(raw, job, profile["build_id"], suite["provenance"].get("optimizer", False))
+        print(json.dumps(dict(result, verified_records=verified["verified_records"],
+                              receipt_sha256=verified["raw_sha256"])))
+        return
     series = defaultdict(dict)
     for row in csv.DictReader(raw.splitlines()):
         case, backend, boundary = (row[name] for name in ("case", "backend", "boundary"))
@@ -81,6 +115,7 @@ def main():
                               "timings":{name:describe(times, job["events"]) for name, times in samples.items()},
                               **summarize(samples[fastest], samples["fpga"])})
     print(json.dumps({"raw_csv_sha256":sha256(raw.encode()).hexdigest(), "samples":sum(map(len, series.values())),
+                      "verified_records":verified["verified_records"], "receipt_sha256":verified["raw_sha256"],
                       "build_id":profile["build_id"], "results":summaries}))
 
 

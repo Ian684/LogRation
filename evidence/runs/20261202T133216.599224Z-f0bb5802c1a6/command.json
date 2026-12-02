@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_e2e.py",
+    "--suite",
+    "build/deliverables/LogRation-P32-openssh-optimizer-input.zip",
+    "--arm-cli",
+    "target/armv7-unknown-linux-musleabihf/release/logration",
+    "--optimizer",
+    "--out",
+    "build/deliverables/LogRation-P32-openssh-optimizer.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

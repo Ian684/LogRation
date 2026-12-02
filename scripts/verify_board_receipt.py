@@ -59,16 +59,12 @@ def verify_merge(receipt, jobs, provenance):
             "merged_sha256":checksum.hexdigest()}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--bundle", type=Path, required=True)
-    parser.add_argument("--receipt", type=Path, required=True)
-    args = parser.parse_args()
-    receipt = json.loads(args.receipt.read_bytes())
+def verify_receipt(bundle_path, receipt_path):
+    receipt = json.loads(receipt_path.read_bytes())
     require(receipt["exit_code"] == 0, "board command failed")
-    require(digest(args.bundle) == receipt["archive_sha256"], "receipt bundle hash mismatch")
+    require(digest(bundle_path) == receipt["archive_sha256"], "receipt bundle hash mismatch")
     records = [json.loads(line) for line in receipt["stdout"].strip().splitlines()]
-    with ZipFile(args.bundle) as bundle:
+    with ZipFile(bundle_path) as bundle:
         if "suite.json" in bundle.namelist():
             suite = json.loads(bundle.read("suite.json"))
             profile = suite["profile"]
@@ -101,9 +97,16 @@ def main():
             measurement = records[-1]
             total, names = verify_job(bundle, receipt, json.loads(bundle.read("job.json")), measurement)
         require(set(receipt["files"]) == names, "board output file set mismatch")
-    print(json.dumps({"measurement": measurement, "verified_records": total,
-                      "mismatches": 0, "raw_sha256": digest(args.receipt),
-                      "archive_sha256": receipt["archive_sha256"]}))
+    return {"measurement":measurement, "verified_records":total, "mismatches":0,
+            "raw_sha256":digest(receipt_path), "archive_sha256":receipt["archive_sha256"]}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--bundle", type=Path, required=True)
+    parser.add_argument("--receipt", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(verify_receipt(args.bundle, args.receipt)))
 
 
 if __name__ == "__main__":

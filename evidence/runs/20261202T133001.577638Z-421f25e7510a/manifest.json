@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T133001.577638Z-421f25e7510a",
+  "phase": "P13",
+  "task": "P13.2.synthetic-e2e-package",
+  "started_at": "2026-12-02T13:30:01.577638+00:00",
+  "ended_at": "2026-12-02T13:30:03.613834+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "be4382c4c1503f7dc9b5583047bb93b94eb58164",
+  "dirty_diff_sha256": "3db6b1402ed403fe8b3e34de92204c1065c55f62b6b2daf8636da42c4c729976",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "7dc5b1f2615ab1706b4ad6177a74539cc828aef526f84e889473ddc7bc5bb7cd",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

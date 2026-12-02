@@ -101,7 +101,7 @@ def prepare_job(directory, configuration):
     return batches
 
 
-def run(directory, configuration, timeout, runtime=None, batches=None, retain_actual=True):
+def run(directory, configuration, timeout, runtime=None, batches=None, retain_actual=True, output_buffers=None):
     from pynq import allocate
     import numpy as np
 
@@ -167,6 +167,8 @@ def run(directory, configuration, timeout, runtime=None, batches=None, retain_ac
                     raw.write(actual)
             if actual != expected:
                 raise RuntimeError("board output differs from expected per-record masks")
+            if output_buffers is not None:
+                output_buffers.append(actual)
             checked_output_seconds += time.perf_counter() - check_started
             events += len(ids)
             for lo, hi in ((abi.REG_IN_COUNT_LO, abi.REG_IN_COUNT_HI), (abi.REG_OUT_COUNT_LO, abi.REG_OUT_COUNT_HI)):

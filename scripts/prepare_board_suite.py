@@ -56,7 +56,7 @@ def stress_jobs(p, g, kmax):
         yield f"stress-seed-{seed}", threshold, window, active, batches, events
 
 
-def openssh_job(work, p, g, kmax):
+def openssh_job(work, p, g, kmax, search=None):
     """Project the already frozen P06 held-out case into the board ABI."""
     evidence = ROOT / "evidence/runs/20261202T115525.041332Z-bb3c9a2ca42b/stdout.log"
     held_out = next(row for row in map(json.loads, evidence.read_text(encoding="utf-8").splitlines())
@@ -70,7 +70,20 @@ def openssh_job(work, p, g, kmax):
     rules = json.loads((work / "rules.json").read_bytes())
     rule, = rules
     settings = {"group": rule["group_by"][0], **rule["correlation"]}
-    policies = [{"policy_id": "keep_all"}, *json.loads((work / "policies.json").read_bytes())]
+    candidates = json.loads((work / "policies.json").read_bytes())
+    if search is not None:
+        actions = search["actions"]
+        if len(actions) != 3 or any(action["type"] not in ("remove_field", "drop_event_type") for action in actions):
+            raise ValueError("expected the frozen three-action OpenSSH optimizer problem")
+        candidates = []
+        for mask in range(1 << len(actions)):
+            selected = [action for bit, action in enumerate(actions) if mask & (1 << bit)]
+            candidates.append({"policy_id": f"candidate-{mask}", "schema_version": 1,
+                               "projection": {"remove_fields":[action["value"] for action in selected
+                                                               if action["type"] == "remove_field"]},
+                               "filters": [{"action":"drop", "when":{"eq":["event_type", action["value"]]}}
+                                           for action in selected if action["type"] == "drop_event_type"]})
+    policies = [{"policy_id": "keep_all"}, *candidates]
     group_key = settings["group"].removeprefix("fields.")
     groups = {host: index for index, host in enumerate(sorted({row["fields"][group_key] for row in rows}))}
     if len(groups) > g or len(policies) > p or settings["threshold"] > kmax:
@@ -88,19 +101,20 @@ def openssh_job(work, p, g, kmax):
         counts.append(len(alerts))
         for tag, _ in alerts:
             expected[tag] = expected.get(tag, 0) | lane
-    if counts != [item["retained"] + item["new"] for item in held_out["policies"]] or not counts[0]:
+    if not counts[0] or (search is None and counts != [item["retained"] + item["new"] for item in held_out["policies"]]):
         raise ValueError("prepared workload disagrees with the frozen P06 rule results")
     events = [(row["event_id"], row["ts_ms"], groups[row["fields"][group_key]],
                int(row["event_type"] == "logon_failed"), retained[row["event_id"]]) for row in rows]
     full, tail = divmod(len(events), 1024)
     sizes = (1024,) * full + ((tail,) if tail else ())
-    job = ("loghub-openssh-v8-held-out", settings["threshold"], settings["window_ms"],
+    case = "loghub-openssh-v8-held-out" if search is None else "loghub-openssh-v8-held-out-optimizer"
+    job = (case, settings["threshold"], settings["window_ms"],
            (1 << len(policies)) - 1, sizes, events)
     reference = [output_bytes(row[0], expected.get(row[0], 0)) for row in events]
     provenance = {"archive_sha256": held_out["archive_sha256"], "source_rows": held_out["source_rows"],
                   "input_sha256": {name: held_out["profile"][key] for name, key in inputs.items()},
                   "groups": len(groups), "policy_alerts": dict(zip((policy["policy_id"] for policy in policies), counts))}
-    return job, reference, provenance
+    return job, reference, provenance, candidates
 
 
 def tiled_jobs(p, g, kmax):
@@ -127,10 +141,10 @@ def tiled_jobs(p, g, kmax):
                   "merged_sha256":wide.hexdigest()}
 
 
-def synthetic_jobs(p, g, kmax, size):
-    if p < 32 or g != 64 or kmax < 8:
-        raise ValueError("primary synthetic cells require the P32/G64/K8 overlay")
-    for policies in (8, 16, 32):
+def synthetic_jobs(p, g, kmax, size, widths):
+    if p < max(widths) or g != 64 or kmax < 8:
+        raise ValueError("synthetic fixture requires G64/K8 and enough physical policies")
+    for policies in widths:
         rng = random.Random(242024)
         active = (1 << policies) - 1
         events = []
@@ -153,10 +167,14 @@ def main():
                              help="Freeze 30 jobs and 1,020,000 prepared events instead of the golden matrix")
     cases_group.add_argument("--openssh-held-out", type=Path, metavar="P06_OUTPUT",
                              help="Pack the hash-verified OpenSSH held-out event_count workload")
+    cases_group.add_argument("--openssh-optimizer", type=Path, metavar="P06_OUTPUT",
+                             help="Prepare the frozen exact eight-candidate OpenSSH optimization problem")
     cases_group.add_argument("--tiled", action="store_true",
                              help="Test 128 logical policies and two group partitions on the physical overlay")
     cases_group.add_argument("--synthetic-size", type=int, choices=(100000, 1000000),
                              help="Prepare uniform primary benchmark cells for 8, 16 and 32 active policies")
+    cases_group.add_argument("--crossover", action="store_true",
+                             help="Prepare the 1, 32 and 256 event crossover cases with eight active policies")
     args = parser.parse_args()
     _, configuration, payload = prepare(args.overlay)
     fields = ("policies", "groups", "kmax", "clock_mhz", "build_id", "hashes", "addresses", "dma_length_width")
@@ -166,8 +184,18 @@ def main():
     jobs = []
     provenance = {}
     held_out_reference = None
-    if args.openssh_held_out:
-        job, held_out_reference, provenance = openssh_job(args.openssh_held_out, p, g, kmax)
+    canonical_payload = {}
+    if args.openssh_held_out or args.openssh_optimizer:
+        work = args.openssh_held_out or args.openssh_optimizer
+        search = json.loads((work / "search.json").read_bytes()) if args.openssh_optimizer else None
+        job, held_out_reference, provenance, candidates = openssh_job(work, p, g, kmax, search)
+        if search is not None:
+            canonical_payload = {"held_out.jsonl": (work / "held_out.jsonl").read_bytes(),
+                                 "rules.json": (work / "rules.json").read_bytes(),
+                                 "policies.json": json.dumps(candidates).encode(),
+                                 "search.json": (work / "search.json").read_bytes()}
+            provenance["input_sha256"] = {name:sha256(raw).hexdigest() for name, raw in canonical_payload.items()}
+            provenance["optimizer"] = True
         cases = (job,)
         reference = "rust-abi-checked/full-openssh-alert-keys"
     elif args.stress:
@@ -177,8 +205,11 @@ def main():
         cases, provenance = tiled_jobs(p, g, kmax)
         reference = "rust-abi-checked/full-python-oracle-with-merged-masks"
     elif args.synthetic_size:
-        cases = synthetic_jobs(p, g, kmax, args.synthetic_size)
+        cases = synthetic_jobs(p, g, kmax, args.synthetic_size, (8, 16, 32))
         reference = "rust-abi-checked/prefix-128-oracle"
+    elif args.crossover:
+        cases = (job for size in (1, 32, 256) for job in synthetic_jobs(p, g, kmax, size, (8,)))
+        reference = "rust-abi-checked/full-python-oracle"
     else:
         cases = golden_jobs(p, g, kmax)
         reference = "rust-abi-checked/full-python-oracle"
@@ -187,6 +218,8 @@ def main():
             bundle.write(payload[name], name)
         for name in ("run_suite.py", "doctor.py", "benchmark.py"):
             bundle.write(BOARD_SOURCE / name, name)
+        for name, raw in canonical_payload.items():
+            bundle.writestr(name, raw)
         for index, (case, k, window, active, sizes, events) in enumerate(cases):
             expected = rust(rust_binary, events, p, g, k, window, active)
             oracle = held_out_reference

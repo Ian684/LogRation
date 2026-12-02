@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_e2e.py",
+    "--suite",
+    "build/deliverables/LogRation-P32-openssh-benchmark-input.zip",
+    "--arm-cli",
+    "target/armv7-unknown-linux-musleabihf/release/logration",
+    "--openssh",
+    "build/openssh-background-r8fjffx3",
+    "--out",
+    "build/deliverables/LogRation-P32-openssh-canonical.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_suite.py",
+    "--overlay",
+    "build/fpga/p16_g64_k8_100mhz-r71iunkp",
+    "--crossover",
+    "--out",
+    "build/deliverables/LogRation-P16-crossover.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

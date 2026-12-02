@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T13:17:00Z.
+- Last update (UTC): 2026-12-02T13:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -78,3 +78,11 @@
 - P12 physical golden acceptance passed. The existing authorized Jupyter session ran 20 consecutive jobs and returned all 1,160 outputs. The Windows verifier found zero differences and checked the reported 100.0 MHz FCLK0. The board doctor recorded Linux armv7l, PYNQ 2.5, Python 3.6.5 and NumPy 1.13.3 (20261202T130633.535847Z-2d1e708f190d). The SSH login path still rejects the configured public key. Host-side finite timeout and malformed/overlength cases passed (20261202T131422.171999Z-2c3535073a68).
 - P13.1 physical results: 1,020,000 synthetic records in 30 consecutive jobs (20261202T130905.954839Z-61aa2899ee45), all 10,000 held-out OpenSSH records (20261202T131131.131643Z-7e6b3dc50354), and 1,280 physical outputs merged into 256 logical records with 128 policies and two group partitions (20261202T131236.971253Z-a8f56d1ff3ce). All byte comparisons matched. Each bundle and raw receipt is retained locally with a SHA-256 receipt in the ledger. The 30-job run recorded starting memory only.
 - P13.2: the paired same-board Cortex-A9/P32 OpenSSH benchmark kept 240 raw boundary samples. The FPGA kernel ran at 1.34x the fastest ARM median, and the prepared-wire path ran at 0.26x due to board runtime and DMA overhead. Neither boundary is full E2E. Synthetic cells, 128-policy timing, full E2E and DSE remain open (20261202T131637.571977Z-8e7e8b7fc65e).
+
+- P13.2: three paired 100,000-event cells finished on one P32 overlay at 8/16/32 active policies. The kernel speed ratios were 5.552×, 9.363× and 17.350×. The prepared-wire ratios were 0.436×, 0.483× and 0.630×. The exact-match receipts contain 300,000 verified FPGA outputs and 720 raw timing samples (20261202T132334.862260Z-653088a0853a; 20261202T132206.445442Z-ab1052036836). The paired million-event experiment started on Z2. It is separate from the completed million-event stress verification.
+- P13.2: ARMv7 Cortex-A9 release CLI cross-built. The OpenSSH canonical-to-report FPGA reconstruction matched the existing software report for all nine policies using archived raw physical masks on the host (20261202T132615.172584Z-0c33dc7f133e). This check measures no full pipeline timing. The on-board E2E experiment is staged after the million-event run.
+- P13.3: prepared the 1/32/256 crossover inputs for each routed P8/P16/P32 overlay with eight active policies and a full independent oracle. The runtime measurements are pending (20261202T132141.664408Z-56da6f7671b5; 20261202T132141.664408Z-9ed7579761e9; 20261202T132141.665408Z-c2019ebae6f4).
+
+- The synthetic canonical test also rebuilt the complete eight-policy report from returned physical masks and matched the Rust report for all 100,000 events on Windows (20261202T133144.046690Z-b64967e0d662). These mask-to-report checks were host-side. The board packages for both canonical-to-report cases and the same-board exact OpenSSH optimizer comparison are staged.
+- P16.2 local packaging now accepts a verified overlay. The Windows preview from be4382c4 passed ZIP CRC, per-file hashes, extracted CLI doctor, demo replay and JSON/CSV export. The package includes the verified P32 bitstream, HWH and manifest (20261202T133617.710038Z-0904edf1c2a1).
+- Hosted main Verify completed successfully for be4382c4 in GitHub Actions run 46890396232. Local software regression also completed (20261202T133450.760221Z-3920660f4742).

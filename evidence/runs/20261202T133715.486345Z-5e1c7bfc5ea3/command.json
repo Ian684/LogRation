@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/plot_board_bench.py",
+    "--out",
+    "docs/results/board-timings.png",
+    "evidence/runs/20261202T131637.571977Z-8e7e8b7fc65e/stdout.log",
+    "evidence/runs/20261202T132206.445442Z-ab1052036836/stdout.log"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

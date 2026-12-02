@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T132615.172584Z-0c33dc7f133e",
+  "phase": "P13",
+  "task": "P13.2.openssh-e2e-report-fixture",
+  "started_at": "2026-12-02T13:26:15.172584+00:00",
+  "ended_at": "2026-12-02T13:26:16.259827+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "be4382c4c1503f7dc9b5583047bb93b94eb58164",
+  "dirty_diff_sha256": "382a9a11c9260e76be5bbc683d8bd3caeec571aaf3a3ba175798c7be0a6f5476",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/z2-openssh-arm-receipt.json",
+      "sha256": "a341ace317e22b1b3f85a195cb6634b45f645f430ebe188da1c495e4d75916a7",
+      "bytes": 223455
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "6b11a18376dd8c930c19c7e5426fa32ef064a3d8b526db0ac8cfacba7893a33d",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

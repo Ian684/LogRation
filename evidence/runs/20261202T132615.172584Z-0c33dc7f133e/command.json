@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-openssh-e2e-fixture.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

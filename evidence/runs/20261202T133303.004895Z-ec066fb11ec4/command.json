@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_board_bench.py",
+    "--bundle",
+    "build\\deliverables\\LogRation-P32-synthetic-100k-board.zip",
+    "--receipt",
+    "build\\z2-synthetic-100k-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

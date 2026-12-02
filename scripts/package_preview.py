@@ -1,5 +1,6 @@
 """Package a local Windows preview and smoke-test the packaged executable."""
 
+import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -9,10 +10,14 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from board_transfer import prepare
 from evidence import ROOT, digest
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--overlay", type=Path, help="Include a locally verified, same-build bitstream/HWH pair")
+    args = parser.parse_args()
     if sys.platform != "win32":
         raise RuntimeError("this package recipe expects a Windows release executable")
     output = ROOT / "build" / "deliverables"
@@ -25,6 +30,7 @@ def main():
     archived = subprocess.check_output(["git","archive","--format=zip","--prefix=LogRation/",commit],cwd=ROOT)
     bundle = output / ("LogRation-0.1.0-windows-preview-" + commit[:8] + ".zip")
     manifest = {"source_commit":commit,"version":"0.1.0","label":"local engineering preview","files":{}}
+    board = prepare(args.overlay) if args.overlay else None
     with ZipFile(BytesIO(archived)) as source, ZipFile(bundle, "x", compression=ZIP_DEFLATED) as package:
         def put(name, content):
             package.writestr(name, content)
@@ -36,6 +42,17 @@ def main():
         for file in sorted(studio.rglob("*")):
             if file.is_file():
                 put("LogRation/apps/studio/dist/" + file.relative_to(studio).as_posix(), file.read_bytes())
+        if board:
+            _, configuration, payload = board
+            prefix = "LogRation/overlays/" + configuration["build_id"] + "/"
+            for name in ("logration.bit", "logration.hwh"):
+                content = payload[name].read_bytes()
+                if sha256(content).hexdigest() != configuration["hashes"][name]:
+                    raise RuntimeError("overlay changed while packaging")
+                put(prefix + name, content)
+            fields = ("build_id", "policies", "groups", "kmax", "clock_mhz", "hashes", "addresses", "dma_length_width")
+            metadata = {name:configuration[name] for name in fields}
+            put(prefix + "overlay.json", json.dumps(metadata, indent=2).encode())
         package.writestr("LogRation/preview-manifest.json", json.dumps(manifest, indent=2))
     with tempfile.TemporaryDirectory(prefix="package-smoke-", dir=ROOT / "build") as tmp:
         with ZipFile(bundle) as package:

@@ -124,3 +124,35 @@ at `build/z2-openssh-benchmark-receipt.json` contains the original CSV.
 Evidence `20261202T131637.571977Z-8e7e8b7fc65e` includes p95, p99, IQR,
 throughput, paired intervals and raw hashes. Full E2E, temperature,
 power and cold overlay timing were unmeasured in this experiment.
+
+## Same-board 100,000-event synthetic benchmark
+
+The uniform, seed-242024 workload used G64/K8, W=1,000 ms and three
+policy widths. All three used the physical P32 overlay at 100.0 MHz.
+Three warmups preceded 30 paired trials per cell. Every measured job
+checked the exact mask output and all 300,000 outputs from the separate
+physical verification jobs matched back on Windows
+(`20261202T132334.862260Z-653088a0853a`).
+The optimized Rust kernel was fastest at both boundaries in all cells.
+
+| Active policies | Kernel ARM/FPGA | Prepared-wire ARM/FPGA |
+|---:|---:|---:|
+| 8 | 5.552× [5.523, 5.570] | 0.436× [0.433, 0.437] |
+| 16 | 9.363× [9.343, 9.399] | 0.483× [0.480, 0.484] |
+| 32 | 17.350× [17.318, 17.409] | 0.630× [0.626, 0.632] |
+
+Brackets give paired bootstrap 95% intervals for ratios of medians.
+The raw receipt `build/z2-synthetic-100k-receipt.json` holds all 720 samples.
+Summary statistics and hashes are in `20261202T132206.445442Z-ab1052036836`.
+These results cover prepared inputs and do not establish full pipeline
+acceleration. The three active lane counts do not represent different
+physical bitstreams.
+
+![Ratios of median ARM to FPGA time for the frozen public and synthetic cases](board-timings.png)
+
+The Windows project runner checks both a paired receipt and its raw FPGA
+mask buffers before reporting timing statistics.
+
+```powershell
+python scripts/run.py benchmark --suite synthetic --backend fpga --board-bundle build/deliverables/LogRation-P32-synthetic-100k-board.zip --board-receipt build/z2-synthetic-100k-receipt.json
+```

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T133617.710038Z-0904edf1c2a1",
+  "phase": "P16",
+  "task": "P16.2.preview-with-overlay",
+  "started_at": "2026-12-02T13:36:17.710038+00:00",
+  "ended_at": "2026-12-02T13:36:20.534435+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "be4382c4c1503f7dc9b5583047bb93b94eb58164",
+  "dirty_diff_sha256": "bdd10c092a565bb3a34353ef3f5b885f6ccf8c75cad1a2e27e4df098f70d9158",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "f5fc86bb1d953c4a815570112b5aa79c890ffed8acfcb49f74382aecfd897c56",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

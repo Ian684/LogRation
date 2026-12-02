@@ -53,6 +53,9 @@ def main():
     benchmark.add_argument("--backend", choices=("cpu", "fpga"), required=True)
     benchmark.add_argument("--confirm-board", action="store_true")
     benchmark.add_argument("--full", action="store_true")
+    benchmark.add_argument("--board-bundle", type=Path)
+    benchmark.add_argument("--board-receipt", type=Path)
+    benchmark.add_argument("--end-to-end", action="store_true")
     check = modes.add_parser("exec", help="Capture a specific local command without using a shell")
     check.add_argument("--phase", required=True)
     check.add_argument("--task", required=True)
@@ -87,9 +90,19 @@ def main():
         phase_id, task, timeout, inputs = "P12", "P12.3", 60 if args.doctor_only else 240, []
     elif args.mode == "benchmark":
         if args.backend == "fpga":
-            print("BLOCKED: verified overlay and same-board CPU comparison are unavailable", file=sys.stderr)
-            return 2
-        if args.suite == "public":
+            if not all(path and path.is_file() for path in (args.board_bundle, args.board_receipt)):
+                print("BLOCKED: provide matching --board-bundle and --board-receipt from an authorized board run",
+                      file=sys.stderr)
+                return 2
+            inputs = [args.board_bundle.resolve(), args.board_receipt.resolve()]
+            if any(not path.is_relative_to(ROOT) for path in inputs):
+                parser.error("board bundle and receipt must be inside the repository")
+            argv = ["python", "scripts/summarize_board_bench.py", "--bundle", str(args.board_bundle),
+                    "--receipt", str(args.board_receipt)]
+            if args.end_to_end:
+                argv.append("--end-to-end")
+            phase_id, task, timeout = "P13", "P13.2", 300
+        elif args.suite == "public":
             source = ROOT / "datasets/cache/loghub-ssh-v8.tar.gz"
             if not source.is_file():
                 print("BLOCKED: acquire the OpenSSH archive listed in docs/results/datasets.md", file=sys.stderr)
@@ -99,7 +112,8 @@ def main():
             argv = PHASES["P07"]
             if args.full:
                 argv = [*argv[:-1], "tiled_bench"]
-        phase_id, task, timeout, inputs = "P07", "P07.2", 300, []
+        if args.backend == "cpu":
+            phase_id, task, timeout, inputs = "P07", "P07.2", 300, []
     elif args.mode == "exec":
         argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv
         inputs = [path.resolve() for path in args.input]

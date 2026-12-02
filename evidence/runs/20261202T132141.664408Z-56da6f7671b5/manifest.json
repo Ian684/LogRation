@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T132141.664408Z-56da6f7671b5",
+  "phase": "P13",
+  "task": "P13.3.crossover-p8-input",
+  "started_at": "2026-12-02T13:21:41.664408+00:00",
+  "ended_at": "2026-12-02T13:21:42.476582+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "be4382c4c1503f7dc9b5583047bb93b94eb58164",
+  "dirty_diff_sha256": "491cbe045dd1666ba5e98783187c3e5ea59e9de54149c6ac3794a2cd287c06c2",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "764bfbbe3ef9964f0b314d80d7506e6a3953d052572889350a5ae2a03b4a7224",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

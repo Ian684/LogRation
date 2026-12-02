@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_e2e.py",
+    "--suite",
+    "build/deliverables/LogRation-P32-synthetic-100k.zip",
+    "--arm-cli",
+    "target/armv7-unknown-linux-musleabihf/release/logration",
+    "--synthetic-case",
+    "synthetic-uniform-100000-p8",
+    "--out",
+    "build/deliverables/LogRation-P32-synthetic-canonical.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}
