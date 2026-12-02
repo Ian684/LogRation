@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T110525.173080Z-76d84124dcb7",
+  "phase": "P05",
+  "task": "P05.3-public-independent-oracle",
+  "started_at": "2026-12-02T11:05:25.173080+00:00",
+  "ended_at": "2026-12-02T11:05:28.626062+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "0b615efb19859380dfa3bae16188460e10364d56",
+  "dirty_diff_sha256": "6e4b0400b30cac3628c1f1ffe4f473935d272ba8a163f521b738e3075dfa0caf",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "datasets/manifests/splunk-auth-candidate.json",
+      "sha256": "c6ec3b3cba0530a4708fa0f16c99e41d79c04eb53b3461a70a551f03994778ed",
+      "bytes": 1480
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "e59b4ff22c5bd236fce93311cbdb9f2ec6747e200fb0670e921f9c2512c1ae81",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -18,7 +18,7 @@
 | P04.3 | P02/P03, P04.2 | PASS | Actual canonical/hot bytes, coverage, per-rule/source/severity and impact exports | 20261202T083807.869337Z-9854498cd6fa | python scripts/run.py verify --tier software |
 | P05.1 | P04 | PASS | Witness output and independently verified 1-minimal/global checks | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
 | P05.2 | P04, P05.1 | PASS | Bounded exact and heuristic optimization with hard constraints | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
-| P05.3 | P04, P05.2 | BLOCKED | 50 synthetic exact cases, 20 witnesses; no eligible real optimization experiment | 20261202T080452.794721Z-4129f90a79b8 | Acquire and freeze P06 inputs |
+| P05.3 | P04, P05.2 | PASS | 50 exact cases, 20 synthetic witnesses, 4 larger cases and independent public-capture Pareto and witness checks | 20261202T110550.821185Z-f3abccf197a1; 20261202T110525.173080Z-76d84124dcb7 | Extend representative workload coverage under P06 |
 | P06.1 | P02/P03; P05 for P06.3 | BLOCKED | LANL documentation preview and verified Splunk capture acquired; larger-source intake pending | 20261202T091009.768020Z-2a3064917205; 20261202T093512.055678Z-8f2be6bf5e89 | Acquire additional representative public sources |
 | P06.2 | P02/P03; P05 for P06.3, P06.1 | IN_PROGRESS | Registered splits and synthetic/reference datasets; held-out manifests pending | 20261202T082449.853106Z-a5445dfc2edc | Pin complete eligible source partitions |
 | P06.3 | P02/P03; P05 for P06.3, P06.2 | BLOCKED | LANL preview plus 8 candidates on 6-event Splunk capture, exact optimization and 2 reproduced witnesses; representative runs pending | 20261202T093737.756787Z-5f590c935d74 | Freeze larger-source held-out experiments |

@@ -805,6 +805,20 @@
       "task": "P15.1-fmt-approved-rerun",
       "status": "PASS",
       "sha256": "3b71f62877f778aeb93d1609c6e3d3363d8d4df313a53498f910a7ae9246b9d8"
+    },
+    {
+      "run_id": "20261202T110525.173080Z-76d84124dcb7",
+      "phase": "P05",
+      "task": "P05.3-public-independent-oracle",
+      "status": "PASS",
+      "sha256": "552e573993c863d31d824e0cdaa4c2b1c5d07141dd9be4f3a2de6e4dfabb094c"
+    },
+    {
+      "run_id": "20261202T110550.821185Z-f3abccf197a1",
+      "phase": "P05",
+      "task": "P05",
+      "status": "PASS",
+      "sha256": "50d7c0ebb4b4ea072dbd28fbcad8df72242339567e962f7882c7128795fa2731"
     }
   ]
 }

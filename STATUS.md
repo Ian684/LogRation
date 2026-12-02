@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T09:47:00Z.
+- Last update (UTC): 2026-12-02T11:06:29Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -26,3 +26,5 @@
 - P03.1/G03: external parser check completed against pySigma 2.2.0 and 20 fixed public SigmaHQ rules at 635f1c3ae68b35600caa2868b03edf44345e2ffb. All 20 parse externally. LogRation reports 13 supported and 7 unsupported, with supported IDs and field sets equal. Corrected unsupported YAML classification. Evidence 20261202T094144.202780Z-039aadef0430. Existing 100 seeded execution checks remain the separate semantics oracle.
 
 - Browser testing used existing Edge with Playwright 1.65.3 after the initially requested 1.58.2 version was unavailable. An Edge response-body cache mismatch required reading run IDs from the rendered UI. The test then found an ambiguous dataset select label, repaired with an explicit accessible name. All failed attempts are retained.
+
+- G05: PASS. P05 regression recorded 50 exact cases, 20 synthetic witnesses and four larger comparisons with zero mismatches (20261202T110550.821185Z-f3abccf197a1). The public Splunk rerun independently matched all nine policy replays, the exact eight-candidate Pareto search and four distinct single-event-minimal witnesses (20261202T110525.173080Z-76d84124dcb7). G06 retains its representative and held-out requirements.

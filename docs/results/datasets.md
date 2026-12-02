@@ -34,8 +34,13 @@ for EventID 4739, grouped by host with K=2 and a one-day window, produced
 four baseline alerts. Eight candidate policies exercised projection,
 drop and protection. Removing the host or dropping policy-change events
 lost all four keys. A drop-logons policy retained all four keys with no
-byte reduction. Two witnesses reproduced and exact optimization completed.
-Evidence `20261202T093737.756787Z-5f590c935d74`.
+byte reduction. The independent oracle matched alert keys, witness IDs
+and hot bytes for all nine policies. It enumerated all eight optimizer
+candidates and matched the exact Pareto front. Removing SubjectUserName
+kept all four keys with zero new alerts and reduced hot bytes from 6,220
+to 6,037. Four distinct lost keys yielded witnesses that passed independent
+single-event removal checks and CLI reproduction.
+Evidence `20261202T110525.173080Z-76d84124dcb7`.
 
 This whole-capture experiment has no held-out split. The source is a tiny
 attack scenario and provides no representative background or attack
