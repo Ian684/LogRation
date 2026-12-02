@@ -72,6 +72,15 @@ findings. See `20261202T114831.181379Z-ce7e951084e8` and
 
 ## Local engineering preview
 
+The latest local Windows engineering preview is
+`build/deliverables/LogRation-0.1.0-windows-preview-967a8249.zip`.
+It includes the verified P32 bitstream and HWH, their manifest, the
+Windows CLI, project source and built Studio assets. ZIP and member
+checks verified 183 files. The extracted CLI again returned 21 baseline
+alerts and verified JSON and CSV report exports. Package SHA-256
+`d8825aa0c7dc806ca50166b83c2874e86b973edfa8fe25d8f91b57be7e2d50f0`
+is recorded in `20261202T133844.814318Z-5e5ce4e527ec`.
+
 `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` contains
 the compiled Windows CLI, source and built Studio assets from `63c46cbc`.
 The ZIP CRC and 165 member hashes passed. The extracted CLI verified the
@@ -91,5 +100,5 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
 | BOARD_CORRECT | IN_PROGRESS: golden, stress, held-out and tiled masks match; per-job stress memory monitoring pending |
-| ACCELERATION_DEMONSTRATED | IN_PROGRESS: OpenSSH kernel 1.34×, prepared wire 0.26×, full E2E unmeasured |
+| ACCELERATION_DEMONSTRATED | IN_PROGRESS: measured kernel ratios range from 1.34× to 17.35×; prepared-wire ratios range from 0.26× to 0.63×; E2E remains open |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

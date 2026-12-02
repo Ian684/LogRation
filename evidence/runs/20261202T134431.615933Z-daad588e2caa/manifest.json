@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T134431.615933Z-daad588e2caa",
+  "phase": "P13",
+  "task": "P13.2.synthetic-128-100k-fixture",
+  "started_at": "2026-12-02T13:44:31.615933+00:00",
+  "ended_at": "2026-12-02T13:44:42.934617+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "967a82492bc4820e707f669cabed5f66f2d03a83",
+  "dirty_diff_sha256": "1507d55b5ff03fdfdc63a8f64e605f639bf9f74c6c9f80186700b1b2e7fb4e40",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "7b024043a040cbe98b609ad5d3e228278dad2a2766399ff0d313fe1f6ee8c5b2",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -3,7 +3,7 @@ use std::error::Error;
 use std::io::{self, BufRead};
 
 fn bytes(hex: &str) -> Result<Vec<u8>, Box<dyn Error>> {
-    if hex.len() % 2 != 0 || !hex.is_ascii() {
+    if !hex.len().is_multiple_of(2) || !hex.is_ascii() {
         return Err("invalid hex".into());
     }
     (0..hex.len())

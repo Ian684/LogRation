@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T13:37:00Z.
+- Last update (UTC): 2026-12-02T13:51:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -86,3 +86,8 @@
 - The synthetic canonical test also rebuilt the complete eight-policy report from returned physical masks and matched the Rust report for all 100,000 events on Windows (20261202T133144.046690Z-b64967e0d662). These mask-to-report checks were host-side. The board packages for both canonical-to-report cases and the same-board exact OpenSSH optimizer comparison are staged.
 - P16.2 local packaging now accepts a verified overlay. The Windows preview from be4382c4 passed ZIP CRC, per-file hashes, extracted CLI doctor, demo replay and JSON/CSV export. The package includes the verified P32 bitstream, HWH and manifest (20261202T133617.710038Z-0904edf1c2a1).
 - Hosted main Verify completed successfully for be4382c4 in GitHub Actions run 46890396232. Local software regression also completed (20261202T133450.760221Z-3920660f4742).
+
+- The current local preview from 967a8249 verified 183 archive members, including a hashed P32 bitstream/HWH pair, and ran the extracted CLI with 21 baseline alerts and exact report exports (20261202T133844.814318Z-5e5ce4e527ec). The million-event benchmark remains in progress on the single board. Physical crossover, both full-report comparison cases, optimizer comparison and the memory-instrumented stress rerun are sequenced after it to preserve timing isolation.
+
+- P13.2: froze the registered 100,000- and 1,000,000-event 128-policy cells as five P32 passes, keeping exact baseline duplication and an independently checked oracle prefix (20261202T134431.615933Z-daad588e2caa; 20261202T134531.291594Z-2b8d62c89298). The Windows CPU trial and array merge matched the 100,000-event reference (20261202T134635.197308Z-691d097d74e0). ADR 0004 records ten measured trials for the 1,000,000-event wide cell and thirty for the 100,000-event wide cell. These are prepared workloads. The Z2 benchmark process remains active on the 8/16/32-lane million-event cells.
+- The Windows verifier can recover compressed raw masks with bounded expansion. Re-decoding the archived physical 128-policy result reproduced the same verified merged digest (20261202T134817.277860Z-85e2abd07ae4). Hardware-crate strict Clippy, cross-language ABI and host board regression passed after the new runner changes (20261202T134758.297465Z-d98df14d4ec9; 20261202T134816.872901Z-5dd8c5157448; 20261202T134822.750723Z-107367ce8ab1).

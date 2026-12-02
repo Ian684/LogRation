@@ -15,7 +15,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     );
     for count in [10_000, 100_000] {
         for policies in [1, 8, 16, 32] {
-            let active = (u32::MAX >> (32 - policies)) as u32;
+            let active = u32::MAX >> (32 - policies);
             let seed = 242024;
             let mut state = seed;
             let input: Vec<_> = (0..count)

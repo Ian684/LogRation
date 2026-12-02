@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import struct
 from zipfile import ZipFile
+import zlib
 
 from evidence import digest
 
@@ -14,6 +15,18 @@ from evidence import digest
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def raw_output(receipt, name, size):
+    encoded = base64.b64decode(receipt["files"][name], validate=True)
+    encoding = receipt.get("file_encoding", "base64")
+    if encoding == "base64":
+        return encoded
+    require(encoding == "zlib-base64", "unsupported board receipt file encoding")
+    stream = zlib.decompressobj()
+    output = stream.decompress(encoded, size + 1)
+    require(stream.eof and not stream.unused_data and len(output) == size, "invalid compressed board output")
+    return output
 
 
 def verify_job(bundle, receipt, job, measured, prefix=""):
@@ -28,7 +41,7 @@ def verify_job(bundle, receipt, job, measured, prefix=""):
     names = set()
     for i, count in enumerate(expected_counts):
         name = f"{prefix}actual-{i}.bin"
-        actual = base64.b64decode(receipt["files"][name], validate=True)
+        actual = raw_output(receipt, name, count * 16)
         require(len(actual) == count * 16 and actual == bundle.read(f"{prefix}expected-{i}.bin"),
                 f"FPGA output mismatch in {prefix}batch {i}")
         names.add(name)
@@ -39,8 +52,8 @@ def verify_merge(receipt, jobs, provenance):
     merged, baselines, partitions = {}, {}, {}
     for index, (job, tile) in enumerate(zip(jobs, provenance["tiles"], strict=True)):
         tag_set = set()
-        for batch in range(len(job["batches"])):
-            wire = base64.b64decode(receipt["files"][f"job-{index:02d}/actual-{batch}.bin"], validate=True)
+        for batch, shape in enumerate(job["batches"]):
+            wire = raw_output(receipt, f"job-{index:02d}/actual-{batch}.bin", shape["events"] * 16)
             for tag, mask, status in struct.iter_unpack("<QIH2x", wire):
                 require(status == 0 and tag not in tag_set, "invalid or duplicate tile output")
                 tag_set.add(tag)
@@ -90,6 +103,10 @@ def verify_receipt(bundle_path, receipt_path):
                 measurement["suite_elapsed_ns"] = elapsed[-1]
                 measurement["peak_rss_bytes"] = max(rss)
                 measurement["min_available_memory_bytes"] = min(memory)
+            if "overlay_load_ns" in records[1]:
+                startup = {row["overlay_load_ns"] for row in records[1:-1]}
+                require(len(startup) == 1 and min(startup) > 0, "invalid cold overlay timer")
+                measurement["overlay_load_ns"] = startup.pop()
             provenance = suite.get("provenance", {})
             if "tiles" in provenance:
                 measurement["merge"] = verify_merge(receipt, jobs, provenance)

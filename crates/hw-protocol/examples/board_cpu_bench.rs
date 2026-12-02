@@ -3,16 +3,34 @@
 use logration_hw_protocol::{INPUT_BYTES, Input, Job, Output, Prepared};
 use std::{error::Error, fs, hint::black_box, time::Instant};
 
+#[path = "support/board_cpu_wide.rs"]
+mod wide;
+
+type Kernel = for<'a> fn(&Prepared<'a>) -> Vec<Output>;
+const KERNELS: [(&str, Kernel); 3] = [
+    ("cpu_scalar", |job| job.scalar()),
+    ("cpu_shared", |job| job.shared()),
+    ("cpu_optimized", |job| job.optimized()),
+];
+
 fn decode(wire: &[u8]) -> Result<Vec<Input>, Box<dyn Error>> {
-    let frames = wire.chunks_exact(INPUT_BYTES);
-    if !frames.remainder().is_empty() {
+    let (frames, remainder) = wire.as_chunks::<INPUT_BYTES>();
+    if !remainder.is_empty() {
         return Err("input ends in a partial event".into());
     }
-    frames.map(|frame| Ok(Input::unpack(frame)?)).collect()
+    frames
+        .iter()
+        .map(|frame| Ok(Input::unpack(frame)?))
+        .collect()
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
+    if let [mode, wide_args @ ..] = args.as_slice()
+        && mode == "wide"
+    {
+        return wide::run(wide_args);
+    }
     let [
         p,
         g,
@@ -49,17 +67,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     let input = decode(&wire)?;
     let prepared = config.prepare(&input)?;
     let active_policies = config.active.count_ones();
-    type Kernel = for<'a> fn(&Prepared<'a>) -> Vec<Output>;
-    let kernels: [(&str, Kernel); 3] = [
-        ("cpu_scalar", |job| job.scalar()),
-        ("cpu_shared", |job| job.shared()),
-        ("cpu_optimized", |job| job.optimized()),
-    ];
-
     println!("iteration,backend,boundary,events,policies,threads,elapsed_ns");
     for repetition in repetitions {
-        for offset in 0..kernels.len() {
-            let (backend, replay) = kernels[(repetition + offset) % kernels.len()];
+        for offset in 0..KERNELS.len() {
+            let (backend, replay) = KERNELS[(repetition + offset) % KERNELS.len()];
             let started = Instant::now();
             let result = replay(black_box(&prepared));
             let kernel_ns = started.elapsed().as_nanos();

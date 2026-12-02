@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T134817.277860Z-85e2abd07ae4",
+  "phase": "P13",
+  "task": "P13.2.compressed-receipt-roundtrip",
+  "started_at": "2026-12-02T13:48:17.277860+00:00",
+  "ended_at": "2026-12-02T13:48:17.553956+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "967a82492bc4820e707f669cabed5f66f2d03a83",
+  "dirty_diff_sha256": "717a318454ff3c3fe1a2b558a35788f6d831c4e4f088c8fd6bb789a9fc12ddbc",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/z2-tiled-compression-fixture.json",
+      "sha256": "c0185fb4b0e3359404501264984d95f72f5c982d8932e42ae1e2ed97b69ae261",
+      "bytes": 15677
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "635b12378bfc0716a07d44bb47820420e82d01907adc302c216938fc74010b1a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

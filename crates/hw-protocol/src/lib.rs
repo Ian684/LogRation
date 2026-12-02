@@ -97,8 +97,8 @@ fn beats<const N: usize>(wire: &[u8]) -> Result<[u64; N], Error> {
         return Err(Error::BadLength);
     }
     let mut beats = [0; N];
-    for (part, slot) in wire.chunks_exact(8).zip(&mut beats) {
-        *slot = u64::from_le_bytes(part.try_into().map_err(|_| Error::BadLength)?);
+    for (part, slot) in wire.as_chunks::<8>().0.iter().zip(&mut beats) {
+        *slot = u64::from_le_bytes(*part);
     }
     Ok(beats)
 }

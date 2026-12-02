@@ -1,0 +1,8 @@
+verified 100000 logical events; 128 policies
+iteration,backend,boundary,events,policies,threads,elapsed_ns
+0,cpu_scalar,kernel,100000,128,1,74235900
+0,cpu_scalar,prepared_wire,100000,128,1,96192800
+0,cpu_shared,kernel,100000,128,1,36351600
+0,cpu_shared,prepared_wire,100000,128,1,57579400
+0,cpu_optimized,kernel,100000,128,1,18038200
+0,cpu_optimized,prepared_wire,100000,128,1,39737000

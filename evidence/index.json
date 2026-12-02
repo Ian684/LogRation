@@ -1785,6 +1785,83 @@
       "task": "P13.2.verified-timings-plot",
       "status": "PASS",
       "sha256": "e72d5803a0d13329e848537cc6d0f3f7da9fb6e07a7ab4ffaacaa9fe6b5b4961"
+    },
+    {
+      "run_id": "20261202T133844.814318Z-5e5ce4e527ec",
+      "phase": "P16",
+      "task": "P16.2.current-preview",
+      "status": "PASS",
+      "sha256": "bb966fa7d9a20cecae9f1e0578c11f750fc2b4f9c59e8b27c3bb233e32207a67"
+    },
+    {
+      "run_id": "20261202T134431.615933Z-daad588e2caa",
+      "phase": "P13",
+      "task": "P13.2.synthetic-128-100k-fixture",
+      "status": "PASS",
+      "sha256": "cb13ad1aa9eed9db6f93a72f84961d0ebe71553388593bf9b53ebc8a19b01e4c"
+    },
+    {
+      "run_id": "20261202T134531.291594Z-2b8d62c89298",
+      "phase": "P13",
+      "task": "P13.2.synthetic-128-1m-fixture",
+      "status": "PASS",
+      "sha256": "e315b810d0bd8d53c94b1da7f8036ddaf623006794ce5a799758e418499a48e3"
+    },
+    {
+      "run_id": "20261202T134635.197308Z-691d097d74e0",
+      "phase": "P13",
+      "task": "P13.2.wide-cpu-host-fixture",
+      "status": "PASS",
+      "sha256": "ad6c077161777170b76154c9596c29cd71dad7794c3e1031b77c6b2661c666d7"
+    },
+    {
+      "run_id": "20261202T134655.897777Z-7b45600cea65",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "a6dac38d9aca01899caafe1640e40bb0fd07ce1b38eff65bcb347a157c62659a"
+    },
+    {
+      "run_id": "20261202T134729.428115Z-7f15c430073d",
+      "phase": "P08",
+      "task": "P08.2.strict-clippy",
+      "status": "FAIL",
+      "sha256": "f363b7af3473e1487961897f007e55024cd602fba9d2ebf3264aeb9191337fb0"
+    },
+    {
+      "run_id": "20261202T134758.297465Z-d98df14d4ec9",
+      "phase": "P08",
+      "task": "P08.2.strict-clippy",
+      "status": "PASS",
+      "sha256": "b3b5aa0941a961054e242622bf6b4381a6cb0d6aa5e6bb7d12f615e1730cd487"
+    },
+    {
+      "run_id": "20261202T134816.872901Z-5dd8c5157448",
+      "phase": "P08",
+      "task": "P08",
+      "status": "PASS",
+      "sha256": "fb12e658fdc7dd799101cbd3d7d8f414bb349b1683c91a81cd30c0097fdd5399"
+    },
+    {
+      "run_id": "20261202T134817.277860Z-85e2abd07ae4",
+      "phase": "P13",
+      "task": "P13.2.compressed-receipt-roundtrip",
+      "status": "PASS",
+      "sha256": "417c7fe2933ec5f6e02d5b1ff6ba7b198cbd60b43f7724ff56b1a17ad9980afe"
+    },
+    {
+      "run_id": "20261202T134822.750723Z-107367ce8ab1",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "a36e41ce0851c55149531fe91e31d2dd01d78da962922f37f66752f909718589"
+    },
+    {
+      "run_id": "20261202T135705.283774Z-fe1cf2023867",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "44042d400a4d8934d0ed13a75c2c0d70943018de6213a768c8256f3990af7c04"
     }
   ]
 }

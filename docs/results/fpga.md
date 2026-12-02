@@ -30,5 +30,18 @@ propagation and ID-width warnings in generated vendor IP. The generated
 reset IP uses active-low external reset. The DDR values retain the board
 preset. Routed DRC contains vendor-IP warnings and advisories and the
 methodology report flags vendor AXI converter FIFO resets. These reports
-describe implementation. DMA behavior and the clock on the physical board
-still require the board measurements in P12/P13.
+describe implementation. The physical P32 overlay reported a live 100.0 MHz
+FCLK0. The physical smoke and stress receipts are recorded in the task ledger.
+
+## Routed design comparison
+
+| Physical profile | Requested clock (MHz) | LUTs | FFs | BRAM36 equivalent | DSP | WNS (ns) | WHS (ns) | Build command elapsed (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| P8/G64/K8 | 100 | 4,555 | 4,847 | 11 | 0 | 0.414 | 0.010 | 340.454 |
+| P16/G64/K8 | 100 | 5,936 | 4,965 | 19 | 0 | 0.270 | 0.035 | 351.828 |
+| P32/G64/K8 | 100 | 8,645 | 5,266 | 35 | 0 | 0.108 | 0.021 | 402.250 |
+
+Resource counts come from the routed Vivado reports. Time covers the
+registered Windows build command. The P8 elapsed value is from the successful
+retry. Board timings for the 100,000-event active-lane experiment use the same
+physical P32 overlay throughout. Power is `not_measured`.

@@ -19,11 +19,14 @@ def main():
     profile = manifest["profile"]
     jobs = manifest["jobs"]
     doctor.main()
+    overlay_started = time.monotonic()
     runtime = open_runtime(Path("."), profile)
+    overlay_load_ns = int((time.monotonic() - overlay_started) * 1e9)
     started = time.monotonic()
     for index, job in enumerate(jobs):
         record = run(Path("job-{:02d}".format(index)), dict(profile, **job), args.timeout, runtime=runtime)
         print(json.dumps(dict(record, job=index, case=job["case"],
+                              overlay_load_ns=overlay_load_ns,
                               suite_elapsed_ns=int((time.monotonic() - started) * 1e9),
                               peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
                               memory_available_bytes=doctor.available_memory())), flush=True)

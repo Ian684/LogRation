@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import random
+import struct
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from board_transfer import BOARD_SOURCE, prepare
@@ -158,6 +159,32 @@ def synthetic_jobs(p, g, kmax, size, widths):
         yield f"synthetic-uniform-{size}-p{policies}", 8, 1000, active, sizes, events
 
 
+def wide_synthetic_jobs(p, g, kmax, size):
+    if (p, g, kmax) != (32, 64, 8):
+        raise ValueError("the registered wide fixture requires P32/G64/K8")
+    widths = [(first, min(p - 1, 128 - first)) for first in range(1, 128, p - 1)]
+    provenance = {"logical_events":size, "logical_policies":128, "wide_benchmark":True,
+                  "measurements":10 if size == 1_000_000 else 30,
+                  "tiles":[{"first":first, "count":count, "partition":0} for first, count in widths]}
+    full, tail = divmod(size, 8192)
+    batches = (8192,) * full + ((tail,) if tail else ())
+
+    def cases():
+        for first, count in widths:
+            rng, extension = random.Random(242024), random.Random(242025)
+            active = (1 << (count + 1)) - 1
+            events = []
+            timestamp = 0
+            for index in range(size):
+                timestamp += rng.randrange(3)
+                group, match = rng.randrange(g), int(rng.randrange(5) != 0)
+                wide = rng.getrandbits(32) | (extension.getrandbits(96) << 32)
+                events.append((index + 1, timestamp, group, match, 1 | ((wide >> first) << 1) & active))
+            yield f"synthetic-uniform-{size}-p128-tile-{first}", 8, 1000, active, batches, events
+
+    return cases(), provenance
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--overlay", type=Path, required=True)
@@ -175,6 +202,8 @@ def main():
                              help="Prepare uniform primary benchmark cells for 8, 16 and 32 active policies")
     cases_group.add_argument("--crossover", action="store_true",
                              help="Prepare the 1, 32 and 256 event crossover cases with eight active policies")
+    cases_group.add_argument("--wide-synthetic-size", type=int, choices=(100000, 1000000),
+                             help="Prepare the registered 128-policy synthetic cell as verified P32 tiles")
     args = parser.parse_args()
     _, configuration, payload = prepare(args.overlay)
     fields = ("policies", "groups", "kmax", "clock_mhz", "build_id", "hashes", "addresses", "dma_length_width")
@@ -207,12 +236,16 @@ def main():
     elif args.synthetic_size:
         cases = synthetic_jobs(p, g, kmax, args.synthetic_size, (8, 16, 32))
         reference = "rust-abi-checked/prefix-128-oracle"
+    elif args.wide_synthetic_size:
+        cases, provenance = wide_synthetic_jobs(p, g, kmax, args.wide_synthetic_size)
+        reference = "rust-abi-checked/prefix-128-oracle-with-merged-masks"
     elif args.crossover:
         cases = (job for size in (1, 32, 256) for job in synthetic_jobs(p, g, kmax, size, (8,)))
         reference = "rust-abi-checked/full-python-oracle"
     else:
         cases = golden_jobs(p, g, kmax)
         reference = "rust-abi-checked/full-python-oracle"
+    wide_masks = [0] * args.wide_synthetic_size if args.wide_synthetic_size else None
     with ZipFile(args.out, "x", compression=ZIP_DEFLATED) as bundle:
         for name in ("logration.bit", "logration.hwh", "run.py", "protocol.py", "abi.py"):
             bundle.write(payload[name], name)
@@ -224,7 +257,7 @@ def main():
             expected = rust(rust_binary, events, p, g, k, window, active)
             oracle = held_out_reference
             if oracle is None:
-                oracle_events = events[:128] if args.stress or args.synthetic_size else events
+                oracle_events = events[:128] if args.stress or args.synthetic_size or args.wide_synthetic_size else events
                 oracle = [output_bytes(row[0], mask) for row, mask in zip(
                     oracle_events, masks(oracle_events, p, k, window), strict=True)]
             if expected[:len(oracle)] != oracle:
@@ -239,6 +272,12 @@ def main():
                 end = offset + size
                 source = bytes.fromhex("".join(map(input_bytes, events[offset:end])))
                 output = bytes.fromhex("".join(expected[offset:end]))
+                if wide_masks is not None:
+                    first = provenance["tiles"][index]["first"]
+                    for tag, mask, _ in struct.iter_unpack("<QIH2x", output):
+                        if index and wide_masks[tag - 1] & 1 != mask & 1:
+                            raise ValueError("prepared reference baseline differs across tiles")
+                        wide_masks[tag - 1] |= (mask & 1) | (mask >> 1) << first
                 bundle.writestr(f"job-{index:02d}/batch-{batch}.bin", source)
                 bundle.writestr(f"job-{index:02d}/expected-{batch}.bin", output)
                 batches.append({"events":size, "sha256":sha256(source).hexdigest(),
@@ -248,6 +287,12 @@ def main():
                 raise ValueError("board batch schedule did not cover its input")
             jobs.append({"case":case, "threshold":k, "window_ms":window,
                          "active_mask":active, "events":offset, "batches":batches})
+        if wide_masks is not None:
+            checksum = sha256()
+            for tag, mask in enumerate(wide_masks, 1):
+                checksum.update(tag.to_bytes(8, "little") + mask.to_bytes(16, "little"))
+            provenance["merged_sha256"] = checksum.hexdigest()
+            provenance["case"] = f"synthetic-uniform-{args.wide_synthetic_size}-p128"
         bundle.writestr("suite.json", json.dumps({"profile":profile, "jobs":jobs,
                                                  "reference":reference, "provenance":provenance}))
     print(json.dumps({"bundle":args.out.as_posix(), "sha256":digest(args.out), "jobs":len(jobs),

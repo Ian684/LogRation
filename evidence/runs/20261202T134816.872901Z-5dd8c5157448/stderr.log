@@ -1,0 +1,3 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.06s

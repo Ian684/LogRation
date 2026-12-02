@@ -1,0 +1,4 @@
+logration 0.1.0
+{"backend_actual":["cpu_scalar","cpu_shared"],"backend_requested":"cpu","dataset_sha256":"d69a9fae828c5a5ac17264d62533d30ec34eb46a956cd1f991395276617d9a7e","fallback_reason":null,"policies_sha256":"907bf96409f7d43f0b6f584c177226e75183906b2e7f6692ffd066295652d6cb","rule_coverage":{"invalid":[],"supported":2,"total":2,"unsupported":[]},"rules_sha256":"7383088cb2776bcd16b78b4ae61dc1b3d18acabc71bae4d6d2ea3b9daee6b120","run_id":"package-demo","schema_version":1}
+{"policies": 3, "baseline_alerts": 21}
+{"file": "build/deliverables/LogRation-0.1.0-windows-preview-967a8249.zip", "sha256": "d8825aa0c7dc806ca50166b83c2874e86b973edfa8fe25d8f91b57be7e2d50f0", "files_verified": 183, "source_commit": "967a82492bc4820e707f669cabed5f66f2d03a83"}

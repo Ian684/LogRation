@@ -111,7 +111,10 @@ the optimized Rust kernel. FPGA kernel time comes from cumulative
 batch-active engine cycles and contains RTL stalls. The prepared-wire
 path includes job setup, buffers, packing, DMA and validation on FPGA,
 and decoding, replay and output encoding on ARM. Both exclude disk and
-overlay startup. ARM process startup is outside its timed regions.
+overlay startup. The FPGA input is validated once before its timed
+trials. The ARM wire path decodes and prepares input on every trial.
+ARM process startup is outside its timed regions. The held-out window
+contains one distinct group key.
 
 | Boundary | ARM median (ms) | FPGA median (ms) | ARM/FPGA | Paired bootstrap 95% interval |
 |---|---:|---:|---:|---:|

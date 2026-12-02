@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/verify-board-wide-host.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

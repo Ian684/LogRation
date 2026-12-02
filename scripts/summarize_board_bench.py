@@ -22,9 +22,10 @@ ITERATIONS = 30
 
 def summarize(arm, fpga):
     rng = random.Random(132024)
+    count = len(arm)
     ratios = []
     for _ in range(2000):
-        indices = rng.choices(range(ITERATIONS), k=ITERATIONS)
+        indices = rng.choices(range(count), k=count)
         ratios.append(median(arm[i] for i in indices) / median(fpga[i] for i in indices))
     interval = quantiles(ratios, n=40, method="inclusive")
     return {"speedup":median(arm) / median(fpga), "paired_bootstrap_95":[interval[0], interval[-1]]}
@@ -76,22 +77,33 @@ def main():
     with ZipFile(args.bundle) as archive:
         suite = json.loads(archive.read("suite.json"))
     profile = suite["profile"]
-    workloads = {job["case"]: job for job in suite["jobs"]}
+    provenance = suite.get("provenance", {})
+    if provenance.get("wide_benchmark"):
+        workloads = {provenance["case"]: {"events":provenance["logical_events"],
+                                          "policies":provenance["logical_policies"],
+                                          "passes":len(provenance["tiles"])}}
+    else:
+        workloads = {job["case"]: dict(job, policies=job["active_mask"].bit_count(), passes=1)
+                     for job in suite["jobs"]}
     raw = report["benchmark_stdout"]
     if args.end_to_end:
         job, = workloads.values()
-        result = summarize_e2e(raw, job, profile["build_id"], suite["provenance"].get("optimizer", False))
+        result = summarize_e2e(raw, job, profile["build_id"], provenance.get("optimizer", False))
         print(json.dumps(dict(result, verified_records=verified["verified_records"],
                               receipt_sha256=verified["raw_sha256"])))
         return
     series = defaultdict(dict)
+    iterations = provenance.get("measurements", ITERATIONS)
+    require(iterations == ITERATIONS or (iterations == 10 and provenance.get("wide_benchmark")
+                                         and provenance["logical_events"] == 1_000_000),
+            "unexpected number of measured trials")
     for row in csv.DictReader(raw.splitlines()):
         case, backend, boundary = (row[name] for name in ("case", "backend", "boundary"))
         require(backend in BACKENDS and boundary in BOUNDARIES, "unexpected benchmark arm or boundary")
         job = workloads[case]
-        require(int(row["events"]) == job["events"] and int(row["policies"]) == job["active_mask"].bit_count(),
+        require(int(row["events"]) == job["events"] and int(row["policies"]) == job["policies"],
                 "measurement shape differs from the frozen workload")
-        require(int(row["passes"]) == 1, "expected a single physical policy pass")
+        require(int(row["passes"]) == job["passes"], "unexpected number of physical policy passes")
         repetition, duration = int(row["iteration"]), int(row["elapsed_ns"])
         group = series[case, backend, boundary]
         require(repetition not in group and duration > 0, "duplicate sample or nonpositive duration")
@@ -108,10 +120,10 @@ def main():
             samples = {}
             for backend in BACKENDS:
                 group = series[case, backend, boundary]
-                require(set(group) == set(range(ITERATIONS)), "missing or unpaired benchmark samples")
-                samples[backend] = [group[i] for i in range(ITERATIONS)]
+                require(set(group) == set(range(iterations)), "missing or unpaired benchmark samples")
+                samples[backend] = [group[i] for i in range(iterations)]
             fastest = min(BACKENDS[:-1], key=lambda backend: median(samples[backend]))
-            summaries.append({"case":case, "boundary":boundary, "fastest_arm":fastest, "measurements":ITERATIONS,
+            summaries.append({"case":case, "boundary":boundary, "fastest_arm":fastest, "measurements":iterations,
                               "timings":{name:describe(times, job["events"]) for name, times in samples.items()},
                               **summarize(samples[fastest], samples["fpga"])})
     print(json.dumps({"raw_csv_sha256":sha256(raw.encode()).hexdigest(), "samples":sum(map(len, series.values())),
