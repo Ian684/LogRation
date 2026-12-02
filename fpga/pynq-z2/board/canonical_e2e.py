@@ -142,15 +142,21 @@ def cpu_optimizer_report(directory, output):
 
 def write_report(out, alerts, costs):
     baseline = alerts["keep_all"]
-    reports = {}
-    for policy, selected in alerts.items():
-        shared = baseline.keys() & selected.keys()
-        reports[policy] = {"baseline":len(baseline), "retained":len(shared),
-                           "lost":sorted(baseline.keys() - selected.keys()),
-                           "new":sorted(selected.keys() - baseline.keys()),
-                           "witness_drift":sorted(key for key in shared if baseline[key] != selected[key]),
-                           "cost":costs[policy], "alerts":sorted(selected.items())}
-    out.write_bytes(compact(reports))
+    with out.open("xb") as stream:
+        stream.write(b"{")
+        for index, policy in enumerate(sorted(alerts)):
+            selected = alerts[policy]
+            shared = baseline.keys() & selected.keys()
+            report = {"baseline":len(baseline), "retained":len(shared),
+                      "lost":sorted(baseline.keys() - selected.keys()),
+                      "new":sorted(selected.keys() - baseline.keys()),
+                      "witness_drift":sorted(key for key in shared if baseline[key] != selected[key]),
+                      "cost":costs[policy], "alerts":sorted(selected.items())}
+            if index:
+                stream.write(b",")
+            stream.write(compact(policy) + b":")
+            stream.write(compact(report))
+        stream.write(b"}")
 
 
 def cpu_report(directory, output):

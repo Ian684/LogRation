@@ -2051,6 +2051,62 @@
       "task": "P16.1.audit-evidence-links",
       "status": "PASS",
       "sha256": "65dacb712b11567d65febe4feb74b334dcb70bcbfe5247840a82dea714e838cc"
+    },
+    {
+      "run_id": "20261202T145414.904977Z-d6194cd8e88f",
+      "phase": "P16",
+      "task": "P16.2.package-verified-software-and-overlay",
+      "status": "PASS",
+      "sha256": "8d4c1cf9e5abd5ecc72a08e251e864fc76ab7d0b3d7888188c2379503d824298"
+    },
+    {
+      "run_id": "20261202T145449.314447Z-492166cf5aad",
+      "phase": "P13",
+      "task": "P13.2.openssh-e2e-report-memory-regression",
+      "status": "PASS",
+      "sha256": "37c63fdccce6e0e6e332b436fe1fb52788879b4d3c6e912069b018dbd3426e5d"
+    },
+    {
+      "run_id": "20261202T145449.315447Z-ea8a0b5395ab",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "48c9dd8a2fd0d3df92f30592794542676e901ffb24d588cbfb5ae3508fd115d6"
+    },
+    {
+      "run_id": "20261202T145538.608071Z-e6b8841910c8",
+      "phase": "P15",
+      "task": "P15.3.current-clean-worktree",
+      "status": "PASS",
+      "sha256": "b554fb9fbf5bcc025c693bc0a71e9a997200ec973856f9a6cebf2997a7bbd74c"
+    },
+    {
+      "run_id": "20261202T145832.379886Z-e85d64f0b185",
+      "phase": "P13",
+      "task": "P13.2.synthetic-e2e-report-memory-regression",
+      "status": "PASS",
+      "sha256": "9bd9dad056aff262a30b55f1d47b27d583a564a68ff99c9a65b411caaf8c4b36"
+    },
+    {
+      "run_id": "20261202T150238.555517Z-db35022d4c18",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "d44fc6a56c153c807fc0fdafcdfcdb4dd21e4bbefabee4e0f2657a8648740871"
+    },
+    {
+      "run_id": "20261202T150246.249324Z-1f242d874541",
+      "phase": "P13",
+      "task": "P13.2",
+      "status": "PASS",
+      "sha256": "bcc466481633f1f14f9d4d67e390a280ffb9b6ac800c4f442e60de67259a313a"
+    },
+    {
+      "run_id": "20261202T150345.615069Z-54ae58601607",
+      "phase": "P13",
+      "task": "P13.2.verified-timings-plot",
+      "status": "PASS",
+      "sha256": "7ea4a65d8214f24cc1c14e4285a869993a7a5327a623192d9403f15da307633a"
     }
   ]
 }

@@ -227,3 +227,23 @@ includes 60 raw timing samples, and
 `20261202T144442.520184Z-169e70348d75` verifies the 10,000 raw physical
 mask records. The original receipt is
 `build/z2-followup-optimizer-receipt.json`.
+
+## Same-board 128-policy tiled benchmark
+
+The 100,000-event case used five P32 tile passes. Baseline lane zero
+appeared in each pass and was merged once. All 500,000 physical output
+records matched their references, and the final 128-bit masks matched
+at each of the 100,000 logical events. The optimized single-threaded
+Cortex-A9 comparator used the same prepared tiles. Prepared-wire time
+includes merging in both arms. After three warmups there were 30
+paired trials.
+
+| Logical events | Boundary | ARM median | FPGA median | ARM/FPGA | Paired bootstrap 95% interval |
+|---:|---|---:|---:|---:|---:|
+| 100,000 | Kernel | 791.361 ms | 54.302 ms | 14.573× | [14.540, 14.609] |
+| 100,000 | Prepared wire | 1,458.795 ms | 2,835.473 ms | 0.514× | [0.514, 0.516] |
+
+The original CSV and compressed raw FPGA output are in
+`build/z2-followup-wide-100k-receipt.json`. Evidence
+`20261202T150238.555517Z-db35022d4c18` verifies the 240 timing samples
+and the merged output hash. This is a prepared-input comparison.

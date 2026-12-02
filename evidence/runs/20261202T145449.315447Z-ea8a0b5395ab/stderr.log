@@ -1,0 +1,30 @@
+test_batch_bound_and_empty (test_board_protocol.BoardProtocolTests.test_batch_bound_and_empty) ... ok
+test_finite_board_wait (test_board_protocol.BoardProtocolTests.test_finite_board_wait) ... ok
+test_invalid_group_and_mask (test_board_protocol.BoardProtocolTests.test_invalid_group_and_mask) ... ok
+test_output_errors_are_not_success (test_board_protocol.BoardProtocolTests.test_output_errors_are_not_success) ... ok
+test_python36_syntax (test_board_protocol.BoardProtocolTests.test_python36_syntax) ... ok
+test_repeated_tag_across_batches (test_board_protocol.BoardProtocolTests.test_repeated_tag_across_batches) ... ok
+test_valid_input_output (test_board_protocol.BoardProtocolTests.test_valid_input_output) ... ok
+test_verified_hwh_register_address (test_board_protocol.BoardProtocolTests.test_verified_hwh_register_address) ... ok
+test_connection_uses_only_explicit_host_and_pinned_host_keys (test_board_ssh.BoardSshArguments.test_connection_uses_only_explicit_host_and_pinned_host_keys) ... ok
+test_failed_command_keeps_exit_code_and_stderr (test_evidence.EvidenceTests.test_failed_command_keeps_exit_code_and_stderr) ... ok
+test_missing_tool (test_evidence.EvidenceTests.test_missing_tool) ... ok
+test_path_escape (test_evidence.EvidenceTests.test_path_escape) ... ok
+test_success_and_tampering (test_evidence.EvidenceTests.test_success_and_tampering) ... ok
+test_timeout (test_evidence.EvidenceTests.test_timeout) ... ok
+test_dry_run (test_fetch_datasets.FetchTests.test_dry_run) ... ok
+test_mismatch_retains_diagnostic (test_fetch_datasets.FetchTests.test_mismatch_retains_diagnostic) ... ok
+test_rejects_large_file (test_fetch_datasets.FetchTests.test_rejects_large_file) ... ok
+test_rejects_traversal (test_fetch_datasets.FetchTests.test_rejects_traversal) ... ok
+test_resumes_exact_range (test_fetch_datasets.FetchTests.test_resumes_exact_range) ... ok
+test_missing_reports_remain_unknown (test_vivado_reports.VivadoReportTests.test_missing_reports_remain_unknown) ... ok
+test_routed_hierarchy_and_drc_severities (test_vivado_reports.VivadoReportTests.test_routed_hierarchy_and_drc_severities) ... ok
+test_timing_and_summary_parsing (test_vivado_reports.VivadoReportTests.test_timing_and_summary_parsing) ... ok
+test_entities_and_bad_input_rejected (test_windows_xml.WindowsXml.test_entities_and_bad_input_rejected) ... ok
+test_selection_preserves_original_position_and_duplicates (test_windows_xml.WindowsXml.test_selection_preserves_original_position_and_duplicates) ... ok
+test_unicode_and_xml_escaping (test_windows_xml.WindowsXml.test_unicode_and_xml_escaping) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.430s
+
+OK

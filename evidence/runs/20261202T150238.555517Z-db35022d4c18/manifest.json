@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T150238.555517Z-db35022d4c18",
+  "phase": "P13",
+  "task": "P13.2",
+  "started_at": "2026-12-02T15:02:38.555517+00:00",
+  "ended_at": "2026-12-02T15:02:39.073608+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "c9c63b7754a2f208a94d33bed88bf666354ff62d",
+  "dirty_diff_sha256": "9b5bf6a5fa9b8ec86c548ba72934754b8f3eec1d7f76b78977c794b731223c53",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-wide-100k-board-v2.zip",
+      "sha256": "1756556d81834ac0e9ce7fea63cfa1310f9af4e47256026d6c5c203f36a538ed",
+      "bytes": 8233698
+    },
+    {
+      "id": "build/z2-followup-wide-100k-receipt.json",
+      "sha256": "1cd69583668b9ddb137e1b334c71562cf59e366e8e9950bf90bfd003868a4135",
+      "bytes": 3504249
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "34d5bc54e080721626a05d341d3787995c8569cd133481e803ad6467c707230a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

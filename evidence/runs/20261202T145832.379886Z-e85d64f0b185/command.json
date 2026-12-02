@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "build/verify-canonical-e2e-fixture.py",
+    "build/deliverables/LogRation-P32-synthetic-canonical.zip",
+    "build/z2-synthetic-100k-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

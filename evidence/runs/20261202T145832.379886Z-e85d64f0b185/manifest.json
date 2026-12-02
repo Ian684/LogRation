@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T145832.379886Z-e85d64f0b185",
+  "phase": "P13",
+  "task": "P13.2.synthetic-e2e-report-memory-regression",
+  "started_at": "2026-12-02T14:58:32.379886+00:00",
+  "ended_at": "2026-12-02T14:59:19.754999+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "c9c63b7754a2f208a94d33bed88bf666354ff62d",
+  "dirty_diff_sha256": "9b5bf6a5fa9b8ec86c548ba72934754b8f3eec1d7f76b78977c794b731223c53",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/z2-synthetic-100k-receipt.json",
+      "sha256": "9085a54e21649fbd84fd8581b71fd93a3ffef3f898c133fd3224ad1de3ec2b57",
+      "bytes": 6466629
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "a46c3fdc93baadb7e22640cd93af0ffbc3f68be69c4f51e220621433e4c62a9c",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

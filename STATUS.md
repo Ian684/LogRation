@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T14:49:00Z.
+- Last update (UTC): 2026-12-02T15:03:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -111,3 +111,7 @@
 
 - P13.3 passed. The 100,000-event group-skew comparison verified 200,000 exact hardware outputs with 480 raw timing samples. FPGA prepared-wire medians were 510.533 ms uniform and 509.114 ms skewed. The physical design comparison and exact optimizer experiment are recorded; power remains not measured (20261202T144855.298090Z-3e68822bece1).
 - The board started the 100,000-event 128-policy measurement. The million-event wide case and synthetic canonical-to-report comparison remain queued behind it on the same board.
+
+- P13.2: verified the 100,000-event, 128-policy physical comparison. Five P32 passes returned 500,000 exact physical output records and merged into 100,000 exact logical masks. Thirty paired trials gave 14.573× for kernel and 0.514× for prepared wire. The 1M logical-event wide case began after the receipt passed (20261202T150238.555517Z-db35022d4c18).
+- P15.3: reproduced the software build, Studio build and demo replay in a fresh committed worktree. Both evidence checks passed (20261202T145538.608071Z-e6b8841910c8).
+- P16.2: packaged the local c9c63b7 preview with hashed P32 overlay and verified its extracted Windows CLI, demo and report exports (20261202T145414.904977Z-d6194cd8e88f).
