@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T111550.465589Z-c253674b0953",
+  "phase": "P11",
+  "task": "P11.1-vivado-approved-native-probe",
+  "started_at": "2026-12-02T11:15:50.465589+00:00",
+  "ended_at": "2026-12-02T11:15:52.104120+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "37475a9a339a3c765c37d074cab09ee8477cc368",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "ac21c9da9093930001df06ccf8b41fffe787c5efc417172242a387c9f37af0b8",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

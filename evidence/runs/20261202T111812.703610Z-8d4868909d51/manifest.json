@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T111812.703610Z-8d4868909d51",
+  "phase": "P10",
+  "task": "P10.1-axi-adversarial-syntax",
+  "started_at": "2026-12-02T11:18:12.703610+00:00",
+  "ended_at": "2026-12-02T11:18:16.443050+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "37475a9a339a3c765c37d074cab09ee8477cc368",
+  "dirty_diff_sha256": "ae31011d5ce8390ff6a033fa624aa5ee25ecc5a7f04a4ccc59d12b6e8c77e9eb",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "2e96eb197b3a1c39a592fc662099fe9e043a8b3db578abe5d0e3af64e9e457cd",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

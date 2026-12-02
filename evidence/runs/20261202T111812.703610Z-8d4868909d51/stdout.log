@@ -1,0 +1,77 @@
+RTL profile P1/G4/K4 raw artifacts: build\rtl\p1-yxhgmoad
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/unpack.sv" into library work
+INFO: [VRFC 10-311] analyzing module unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/control/registers.sv" into library work
+INFO: [VRFC 10-311] analyzing module registers
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/top/logration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module logration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+RTL profile P8/G64/K8 raw artifacts: build\rtl\p8-v0yng5xe
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/unpack.sv" into library work
+INFO: [VRFC 10-311] analyzing module unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/control/registers.sv" into library work
+INFO: [VRFC 10-311] analyzing module registers
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/top/logration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module logration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+RTL profile P16/G64/K8 raw artifacts: build\rtl\p16-7xxhu91g
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/unpack.sv" into library work
+INFO: [VRFC 10-311] analyzing module unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/control/registers.sv" into library work
+INFO: [VRFC 10-311] analyzing module registers
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/top/logration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module logration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+RTL profile P32/G64/K8 raw artifacts: build\rtl\p32-s7797qe2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/unpack.sv" into library work
+INFO: [VRFC 10-311] analyzing module unpack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/control/registers.sv" into library work
+INFO: [VRFC 10-311] analyzing module registers
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/top/logration_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module logration_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/simulation/tb_top.sv" into library work
+INFO: [VRFC 10-311] analyzing module tb_top
+Syntax-only check complete. Simulation and formal evidence are separate.

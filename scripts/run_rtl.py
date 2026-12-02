@@ -12,6 +12,7 @@ import sys
 import tempfile
 
 from evidence import ROOT
+from verify_abi import output_bytes, rust
 
 RTL = ROOT / "rtl"
 SOURCES = [RTL / name for name in (
@@ -68,9 +69,31 @@ def execute(argv, scratch, env=None, timeout=120, engine=False):
 def prepare_vectors(path, p, g, kmax, full):
     with path.open("w", encoding="ascii", newline="\n") as data:
         all_lanes = (1 << p) - 1
-        data.write(f"5 2 7\n1 0 0 1 {all_lanes:x} 0\n2 7 0 1 1 1\n")
-        data.write(f"3 8 0 1 {all_lanes:x} 1\n4 8 0 0 {all_lanes:x} 0\n")
-        data.write(f"5 8 1 1 {all_lanes:x} 0\n")
+        candidate_mask = 3 & all_lanes
+        directed = [(1, 0, 0, 1, all_lanes, 0), (2, 7, 0, 1, candidate_mask, candidate_mask),
+                    (3, 8, 0, 1, all_lanes, candidate_mask), (4, 8, 0, 0, all_lanes, 0),
+                    (5, 8, 1, 1, all_lanes, 0)]
+
+        def reverse_candidates(mask):
+            reversed_mask = mask & 1
+            for lane in range(1, p):
+                reversed_mask |= (mask >> lane & 1) << (p - lane)
+            return reversed_mask
+
+        adversarial = [
+            directed,
+            [(tag, stamp, g - 1 - group, matched, keep, mask)
+             for tag, stamp, group, matched, keep, mask in directed],
+            [(tag, stamp + (1 << 64) - 9, group, matched, keep, mask)
+             for tag, stamp, group, matched, keep, mask in directed],
+            [(tag, stamp, group, matched, reverse_candidates(keep), reverse_candidates(mask))
+             for tag, stamp, group, matched, keep, mask in directed],
+            [directed[0], (6, 1, 0, 0, all_lanes, 0), *directed[1:]],
+        ]
+        for events in adversarial:
+            data.write(f"{len(events)} 2 7\n")
+            for tag, stamp, group, matched, keep, mask in events:
+                data.write(f"{tag:x} {stamp:x} {group} {matched} {keep:x} {mask:x}\n")
         for seed in range(25 if full else 3):
             rng = random.Random(10000 * p + seed)
             n = 1000 if full else 180
@@ -108,11 +131,42 @@ def mutated_sources(name, scratch):
     return [output if path == source else path for path in SOURCES]
 
 
-def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOURCES):
+def verify_cpu_vectors(path, binary, p, g):
+    jobs = 0
+    event_count = 0
+    active = (1 << p) - 1
+    with path.open(encoding="ascii") as vectors:
+        for header in vectors:
+            length_text, k_text, window_text = header.split()
+            length, k, window = int(length_text), int(k_text), int(window_text, 16)
+            events, expected = [], []
+            for _ in range(length):
+                tag, stamp, group, match, keep, alerts = next(vectors).split()
+                tag = int(tag, 16)
+                events.append((tag, int(stamp, 16), int(group), int(match), int(keep, 16)))
+                expected.append(output_bytes(tag, int(alerts, 16)))
+            observed = rust(binary, events, p, g, k, window, active)
+            for row, (want, found) in enumerate(zip(expected, observed, strict=True), start=1):
+                if want != found:
+                    raise RuntimeError(f"P{p} job {jobs + 1}, row {row}: CPU {found} differs from Python {want}")
+            jobs += 1
+            event_count += length
+    if jobs == 0:
+        raise RuntimeError("no CPU vector jobs")
+    print(f"CPU/Python matched P{p}/G{g}: {jobs} jobs, {event_count} events", flush=True)
+
+
+def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOURCES,
+                   cpu_binary=None, vectors_only=False):
     p, g, k = profile
     bench = ROOT / "simulation" / "tb_engine.sv"
     bench_top = ROOT / "simulation" / "tb_top.sv"
-    prepare_vectors(scratch / "vectors.txt", p, g, k, full)
+    vectors = scratch / "vectors.txt"
+    prepare_vectors(vectors, p, g, k, full)
+    if cpu_binary is not None:
+        verify_cpu_vectors(vectors, cpu_binary, p, g)
+    if vectors_only:
+        return
     expected = f"LOGRATION_ENGINE_PASS P={p} G={g} KMAX={k}"
     verilator = shutil.which("verilator")
     if verilator:
@@ -180,6 +234,8 @@ def main():
     parser.add_argument("--vivado-root", type=Path)
     parser.add_argument("--syntax-only", action="store_true")
     parser.add_argument("--mutations", action="store_true")
+    parser.add_argument("--vectors-only", action="store_true",
+                        help="Compare the Python and Rust masks without running the simulator")
     parser.add_argument("--profile", type=int, choices=(1, 8, 16, 32))
     args = parser.parse_args()
     installed = shutil.which("vivado")
@@ -187,17 +243,24 @@ def main():
     root = ROOT / "build" / "rtl"
     root.mkdir(parents=True, exist_ok=True)
     if args.mutations:
-        if args.profile or args.full:
+        if args.profile or args.full or args.vectors_only:
             parser.error("--mutations uses its own fixed profile and directed cases")
         verify_mutations(root, vivado_root, args.syntax_only)
         return
     profiles = [profile for profile in PROFILES if args.profile in (None, profile[0])]
+    cpu_binary = None
+    if args.vectors_only or (args.full and not args.syntax_only):
+        argv = ["cargo", "build", "--locked", "--offline", "-p", "logration-hw-protocol",
+                "--example", "abi_check"]
+        execute(argv, ROOT)
+        cpu_binary = ROOT / "target/debug/examples" / ("abi_check.exe" if os.name == "nt" else "abi_check")
     failures = 0
     for profile in profiles:
         scratch = Path(tempfile.mkdtemp(prefix=f"p{profile[0]}-", dir=root))
         print(f"RTL profile P{profile[0]}/G{profile[1]}/K{profile[2]} raw artifacts: {scratch.relative_to(ROOT)}", flush=True)
         try:
-            verify_profile(profile, scratch, args.full, vivado_root, args.syntax_only)
+            verify_profile(profile, scratch, args.full, vivado_root, args.syntax_only,
+                           cpu_binary=cpu_binary, vectors_only=args.vectors_only)
         except (OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
             print(f"RTL profile P{profile[0]} failed: {exc}", file=sys.stderr, flush=True)
             failures += 1

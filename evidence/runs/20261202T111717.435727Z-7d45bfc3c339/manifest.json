@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T111717.435727Z-7d45bfc3c339",
+  "phase": "P10",
+  "task": "P10.1-metamorphic-rust-python-shared-vectors",
+  "started_at": "2026-12-02T11:17:17.435727+00:00",
+  "ended_at": "2026-12-02T11:17:20.675797+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "37475a9a339a3c765c37d074cab09ee8477cc368",
+  "dirty_diff_sha256": "3caa745e48a98b0590af410ec77034c0b7a090a333b97cdbe2795aedde9c6e5f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "8b566be21cab269c8f9aeb9ecd3b39fe70eacf02d814fc9187ad5f8765a2df1a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

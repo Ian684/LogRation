@@ -875,6 +875,41 @@
       "task": "P06.3-auth-splits-final",
       "status": "PASS",
       "sha256": "e9007ce08be78577ad1a5919a05e7baed007071fff73098e0f00c1ba86c39b36"
+    },
+    {
+      "run_id": "20261202T111550.465589Z-c253674b0953",
+      "phase": "P11",
+      "task": "P11.1-vivado-approved-native-probe",
+      "status": "FAIL",
+      "sha256": "7f9bbaac386c63ad3102f29e6058257a31ad99490de5be25a606715208594db4"
+    },
+    {
+      "run_id": "20261202T111618.871038Z-61898c5cedd4",
+      "phase": "P10",
+      "task": "P10.1-rust-python-full-shared-vectors",
+      "status": "PASS",
+      "sha256": "45426cd217dda0c6e333c00e21bdddff1299aea663fc50969b8ef25dd7f44e8c"
+    },
+    {
+      "run_id": "20261202T111717.435727Z-7d45bfc3c339",
+      "phase": "P10",
+      "task": "P10.1-metamorphic-rust-python-shared-vectors",
+      "status": "PASS",
+      "sha256": "593635a48d926346c22d5014a5bffd75b7a31b0831cad755bc03fd7253474554"
+    },
+    {
+      "run_id": "20261202T111812.703610Z-8d4868909d51",
+      "phase": "P10",
+      "task": "P10.1-axi-adversarial-syntax",
+      "status": "PASS",
+      "sha256": "1ecffa47feb3177b535dff3dc33ef2f16b948fcd3f0a8535923d30e1ebbe7244"
+    },
+    {
+      "run_id": "20261202T111812.704609Z-1d2e8d1e70b5",
+      "phase": "P10",
+      "task": "P10.2-formal-harness-syntax",
+      "status": "PASS",
+      "sha256": "74d29983e034c1346fab23110ab05b18e90984269c1c28909895fce101cafe80"
     }
   ]
 }

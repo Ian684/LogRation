@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:14:32Z.
+- Last update (UTC): 2026-12-02T11:18:37Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -33,3 +33,6 @@
 - Hosted main CI run 46862040505 passed both software jobs. Verilator flagged a combinational cycle between AXI write validation, engine clear and readiness. The control decoder now recognizes standalone clear/abort without depending on engine readiness and keeps the start-command validation. Vivado syntax passed after a directed mixed-command negative case was added (20261202T110909.763909Z-eb8cb106e641). Formal run 46862040505 timed out, and run 46867944255 was blocked by a release API HTTP 403. CI now uses the pinned upstream asset digest directly, reports streamed solver output and schedules the full RTL vector run. Hosted reruns are required.
 
 - P06: four commit- and hash-pinned Windows authentication captures downloaded (20261202T111140.477164Z-0aaf6cf74ca6). The frozen tuning and held-out partitions total 555 events and 199 baseline alert keys. The oracle matched keys, witness IDs and hot bytes for 36 policy replays. Six held-out loss witnesses reproduced and passed independent single-removal checks (20261202T111344.419601Z-9898ad1817c9). LANL's 2017 host dataset requires a download form with email and proposed use; its official documentation is at https://csr.lanl.gov/data/2017/. Representative background remains open.
+
+- Rust scalar, shared and optimized masks matched Python for the identical 100,104 generated RTL input vectors. The same full runner now invokes Rust verification before Verilator. Added group relabeling, policy permutation, timestamp relocation to u64 maximum, ignored traffic and further AXI negative cases. Local RTL and formal sources passed xvlog syntax. ABC BMC retains the 64-cycle bound and Z3 runs cover. Hosted result pending. Evidence 20261202T111717.435727Z-7d45bfc3c339, 20261202T111812.703610Z-8d4868909d51, 20261202T111812.704609Z-1d2e8d1e70b5.
+- Approved Vivado core probe still fails before part enumeration (20261202T111550.465589Z-c253674b0953). librdi_tcltasks.dll exists, pointing to a load or initialization problem rather than a missing file at that path.

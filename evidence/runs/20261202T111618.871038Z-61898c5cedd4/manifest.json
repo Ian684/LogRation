@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T111618.871038Z-61898c5cedd4",
+  "phase": "P10",
+  "task": "P10.1-rust-python-full-shared-vectors",
+  "started_at": "2026-12-02T11:16:18.871038+00:00",
+  "ended_at": "2026-12-02T11:16:22.112816+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "37475a9a339a3c765c37d074cab09ee8477cc368",
+  "dirty_diff_sha256": "bed4e0b43113c154367942a561e7b884948a1567234f7c599eda8fc5fd11a427",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "8b566be21cab269c8f9aeb9ecd3b39fe70eacf02d814fc9187ad5f8765a2df1a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

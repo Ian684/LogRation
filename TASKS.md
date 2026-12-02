@@ -30,10 +30,10 @@
 | P09.1 | P08 | PASS | Lane and bank behavior passed generated and directed vectors across four profiles | GitHub Actions 46868453100 / 143415970711 | Continue P10 formal checks |
 | P09.2 | P08, P09.1 | PASS | P32 AXI top testbench passed, including invalid combined control, backpressure, bad frame and reset isolation | GitHub Actions 46868453100 / 143415970711 | Continue P10 stress and coverage |
 | P09.3 | P08, P09.2 | PASS | Four Verilator profiles and AXI top completed with no lint error | GitHub Actions 46868453100 / 143415970711 | Reproduce with python scripts/run_rtl.py --full |
-| P10.1 | P09 | IN_PROGRESS | Verilator matched 100,020 per-event outputs including 100 random seeds; remaining adversarial and three-way differential scope | GitHub Actions 46868453100 / 143415970711 | Close remaining adversarial and three-way differential coverage |
-| P10.2 | P09, P10.1 | BLOCKED | Pack and fixed K=2 two-lane engine harnesses analyzed by xvlog; SBY/Yosys/Z3 unavailable | 20261202T091635.330140Z-77a5ad17f4ee; 20261202T091513.417488Z-2205be59725e | Verify formal harness on installed tools |
+| P10.1 | P09 | IN_PROGRESS | Verilator matched 100,020 per-event outputs including 100 random seeds; shared Rust/Python vectors and additional AXI and metamorphic cases prepared for hosted rerun | 20261202T111717.435727Z-7d45bfc3c339 | Confirm three-way and directed checks in hosted CI |
+| P10.2 | P09, P10.1 | BLOCKED | Prepared 64-cycle BMC using ABC and Z3 cover after slow hosted SMT BMC; local sources analyzed | 20261202T111812.704609Z-1d2e8d1e70b5 | Verify hosted ABC and Z3 jobs |
 | P10.3 | P09, P10.2 | BLOCKED | Verilator detected all three injected mutations; formal job still running | GitHub Actions 46868453100 / 143415970711 | Check formal result and coverage |
-| P11.1 | P09/P10 | BLOCKED | Overlay Tcl written; Vivado fails loading librdi_tcltasks.dll | 20261202T092004.442572Z-503d0967840e | python scripts/build_fpga.py --probe |
+| P11.1 | P09/P10 | BLOCKED | Vivado reports librdi_tcltasks.dll load failure even with approved access; DLL is present | 20261202T111550.465589Z-c253674b0953 | python scripts/build_fpga.py --probe |
 | P11.2 | P09/P10, P11.1 | BLOCKED | Profiles and report outputs defined; no timing, resources or bitstream | 20261202T082252.851263Z-0667d69fbe51 | Run original hardware design matrix |
 | P11.3 | P09/P10, P11.2 | BLOCKED | Python launcher and build-ID/hash receipts; complete build unverified | 20261202T082252.851263Z-0667d69fbe51 | python scripts/run.py fpga-build --profile p32_g64_k8_100mhz |
 | P12.1 | P11 | BLOCKED | Board doctor source; no approved LogRation host/profile | 20261202T092004.443572Z-dea8545e61fa | Supply an authorized local profile and dedicated board |

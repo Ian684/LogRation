@@ -8,7 +8,8 @@ cover: mode cover
 depth 64
 
 [engines]
-smtbmc z3
+bmc: abc bmc3
+cover: smtbmc z3
 
 [script]
 read -formal -sv state_bank.sv event_count_lane.sv policy_engine.sv engine_formal.sv

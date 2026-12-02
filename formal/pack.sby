@@ -8,7 +8,8 @@ cover: mode cover
 depth 64
 
 [engines]
-smtbmc z3
+bmc: abc bmc3
+cover: smtbmc z3
 
 [script]
 read -formal -sv pack.sv pack_formal.sv

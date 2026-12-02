@@ -64,6 +64,21 @@ module tb_top;
         @(negedge aclk); m_axis_tready = 0;
     endtask
 
+    task automatic expect_error(input logic [31:0] expected);
+        logic [31:0] observed;
+        do read_reg(`REG_STATUS, observed); while ((observed & `STATUS_ERROR) == 0);
+        read_reg(`REG_ERROR_CODE, observed);
+        if (observed !== expected) $fatal(1,"error code %h, expected %h",observed,expected);
+    endtask
+
+    task automatic restart_job;
+        logic [31:0] observed;
+        write_reg(`REG_CTRL, `CTRL_CLEAR, 4'hf, 0);
+        do read_reg(`REG_STATUS, observed); while ((observed & `STATUS_IDLE) == 0);
+        write_reg(`REG_CTRL, `CTRL_START_JOB, 4'hf, 0);
+        write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
+    endtask
+
     initial begin
         repeat (3) @(negedge aclk);
         aresetn = 1;
@@ -93,16 +108,23 @@ module tb_top;
         if (readback !== 2) $fatal(1,"outputs were dropped or duplicated");
         write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
         beat(3, 1);
-        do read_reg(`REG_STATUS, readback); while ((readback & `STATUS_ERROR) == 0);
-        read_reg(`REG_ERROR_CODE, readback);
-        if (readback !== `ERR_BAD_FRAME) $fatal(1,"unexpected frame error status");
-        write_reg(`REG_CTRL, `CTRL_CLEAR, 4'hf, 0);
-        do read_reg(`REG_STATUS, readback); while ((readback & `STATUS_IDLE) == 0);
-        write_reg(`REG_CTRL, `CTRL_START_JOB, 4'hf, 0);
-        write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
+        expect_error(`ERR_BAD_FRAME);
+        restart_job();
         event_record(4, 1000);
         read_beat(4, 0);
         read_beat(0, 1);
+        write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
+        event_record(5, 999);
+        expect_error(`ERR_BAD_TIME);
+        restart_job();
+        beat(6, 0); beat(0, 0); beat(64'h100000040, 0); beat(1, 1);
+        expect_error(`ERR_BAD_GROUP);
+        restart_job();
+        beat(7, 0); beat(0, 0); beat(64'h100000000, 0); beat(0, 1);
+        expect_error(`ERR_BAD_MASK);
+        restart_job();
+        beat(8, 0); beat(0, 0); beat(64'h200000000, 0); beat(1, 1);
+        expect_error(`ERR_BAD_FRAME);
         $display("LOGRATION_TOP_PASS");
         $finish;
     end
