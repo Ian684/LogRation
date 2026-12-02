@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T12:01:00Z.
+- Last update (UTC): 2026-12-02T12:21:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -64,3 +64,6 @@
 - Current local Windows preview `build/deliverables/LogRation-0.1.0-windows-preview-63c46cbc.zip` verified 165 files and the extracted executable's doctor, benchmark and JSON/CSV outputs (20261202T115429.124539Z-b760ca4bb72b). No separate GitHub release has been published.
 - External prerequisites remain: a working Vivado 2022.2 PYNQ-Z2 build host, an authorized dedicated board profile and permission to load the overlay, and the owner's original-code license choice. Resume with `python scripts/build_fpga.py --probe` and the read-only board doctor after the relevant prerequisites are supplied.
 - GitHub Actions at 63c46cb passed all five hosted jobs (run 46875789541). The extracted Windows preview also launched Studio and processed all 40 fixture events in real Edge with 21 baseline alerts and a CPU timing profile (20261202T120047.528648Z-6c23fdcbfa1d). The first runner attempt tried to read an API response after closing Playwright; its failure is retained separately.
+- The owner selected MIT for original code. The MIT LICENSE and separate third-party terms complete G15. CPU software reached SOFTWARE_READY.
+- The connected PYNQ-Z2 responds on local SSH and Jupyter. Existing host trust succeeded, but the configured login rejects the workstation key. The read-only doctor is blocked until an authorized key is available (20261202T121644.326373Z-d17c52af487d).
+- Native Windows Vivado's direct executable reproduced the Tcl-core load failure (20261202T121603.986245Z-8c02881c86c6); the official launcher invoked from built-in PowerShell found xc7z020clg400-1 (20261202T122037.973266Z-dd354846d556). Initial direct batch invocation had IP Integrator resource lookup failures even though the files exist. The PowerShell invocation progressed and exposed that Vivado 2022.2 requires a Verilog boundary for module references. With that boundary, real block design validation and target generation reached implementation preparation for P32. A routed timing report and overlay are still pending.

@@ -1,5 +1,8 @@
 LogRation local engineering snapshot
 
+Original LogRation code is distributed under the MIT License (see LICENSE).
+Third-party materials retain their upstream terms.
+
 The LANL authentication format preview in datasets/fixtures/lanl-doc
 comes from Alexander D. Kent, Comprehensive, Multi-Source
 Cyber-Security Events (2015), doi:10.17021/1179829.

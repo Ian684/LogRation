@@ -1,7 +1,7 @@
 # Third-party materials
 
-Original-code licensing remains pending a decision by the repository owner.
-MIT is the candidate recorded in P01.2.
+The repository owner selected the [MIT License](../LICENSE) for LogRation's
+original code. Third-party materials retain the terms documented below.
 
 The Cargo and npm lockfiles record exact dependency versions and content
 integrity. The npm lock was assembled using cached registry metadata

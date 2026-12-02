@@ -21,5 +21,5 @@ bounded optimization, CLI/API/Studio, and the FPGA event-count subset
 specified in P08–P13. The tool reads original data offline. It does not
 install production retention policies or connect to production ingestion.
 
-MIT is the candidate license for original code. Dataset, rule and vendor
-license decisions remain independent and are tracked under P15.2.
+LogRation's original code uses the [MIT License](../../LICENSE).
+Dataset, rule and vendor terms are documented in [third-party.md](../third-party.md).

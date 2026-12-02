@@ -70,7 +70,7 @@ The local current status is documented with actual vendor tool receipts.
 No tested overlay is bundled. See [docs/board.md](docs/board.md) for
 preconditions and supported analysis boundaries.
 
-This is a local engineering preview. Original-code licensing is awaiting
-the user's decision. See [NOTICE](NOTICE) for the included source material.
+This is a local engineering preview. LogRation's original code is available
+under the [MIT License](LICENSE). See [NOTICE](NOTICE) for included source material.
 The Windows preview ZIP includes source, the executable and built Studio
 assets. Raw verification receipts stay in the local Git worktree.
