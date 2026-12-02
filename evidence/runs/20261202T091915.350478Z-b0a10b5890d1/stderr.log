@@ -1,0 +1,9 @@
+warn: could not canonicalize path E:\Codex\LogRation
+    Checking logration-hw-protocol v0.1.0 (E:\Codex\LogRation\crates\hw-protocol)
+error[E0463]: can't find crate for `std`
+  |
+  = note: the `armv7-unknown-linux-gnueabihf` target may not be installed
+  = help: consider downloading the target with `rustup target add armv7-unknown-linux-gnueabihf`
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `logration-hw-protocol` (lib) due to 1 previous error

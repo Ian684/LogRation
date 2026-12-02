@@ -41,12 +41,13 @@ HTTP server. The in-app browser timed out. The same Rust router was
 verified in-process against the same CLI subprocess and a persisted
 run. Browser visual QA, screenshots and browser E2E remain pending.
 
-The Windows preview archive from source `53d1bf96` contains the compiled
-CLI, source and built Studio assets. Archive CRC and 145 file hashes
+The Windows preview archive from source `6b0030e` contains the compiled
+CLI, source and built Studio assets. Archive CRC and 147 file hashes
 were checked. The extracted CLI ran the synthetic demo and emitted
 21 baseline alerts across the two rules. Evidence
-`20261202T091319.422298Z-3acfd6f2641e`. Raw receipts are retained in the
-local repository.
+`20261202T091822.200931Z-5971eabb00d2`. The extracted CLI also verified
+the local demo inputs and Studio assets, wrote a replay profile and
+exported JSON and CSV. Raw receipts are retained in the local repository.
 
 ## Release labels
 

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091915.350478Z-b0a10b5890d1",
+  "phase": "P07",
+  "task": "P07.1-armv7-target-check",
+  "started_at": "2026-12-02T09:19:15.350478+00:00",
+  "ended_at": "2026-12-02T09:19:16.779268+00:00",
+  "status": "FAIL",
+  "exit_code": 101,
+  "git_commit": "6b0030e62192dbe80f3637b24aa64cc6385ec228",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "0a3e8fc02424e24df243a8344b86f402a4e944f94e645ac6844e4ba1b8184b35",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

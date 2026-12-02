@@ -47,15 +47,19 @@ function Studio() {
   const [capability, setCapability] = useState("Checking");
   const [error, setError] = useState("");
   const [job, setJob] = useState<Job>();
+  const [jobDataset, setJobDataset] = useState<string>();
   const [result, setResult] = useState<Export>();
   const [resultRun, setResultRun] = useState("");
   const [plans, setPlans] = useState<Pareto>();
+  const [plansDataset, setPlansDataset] = useState<string>();
   const [planDraft, setPlanDraft] = useState<unknown>();
   const [drop, setDrop] = useState(false);
   const [project, setProject] = useState(true);
   const [protect, setProtect] = useState(false);
   const [minimum, setMinimum] = useState(90);
+  const [maximumBytes, setMaximumBytes] = useState("");
   const [visiblePolicy, setVisiblePolicy] = useState("candidate");
+  const [ruleFilter, setRuleFilter] = useState("");
   const [selected, setSelected] = useState<AlertKey>();
   const [witness, setWitness] = useState<{id: string; witness: {events: {event_id: number}[];
     one_minimal: boolean; global_minimal: boolean}}>();
@@ -83,8 +87,12 @@ function Studio() {
         if (state.status === "completed") {
           const result = await request<Export | Pareto>(`/api/runs/${job.id}/export`);
           if (ignored) return;
-          if ("result" in result) { setPlans(result); setTab("Optimizer"); }
-          else { setResult(result); setResultRun(job.id); setVisiblePolicy(result.impacts.policies[1]?.policy_id ?? "keep_all"); setTab("Impact"); }
+          if ("result" in result) {
+            setPlans(result); setPlansDataset(jobDataset); setPlanDraft(undefined); setTab("Optimizer");
+          } else {
+            setResult(result); setResultRun(job.id); setRuleFilter("");
+            setVisiblePolicy(result.impacts.policies[1]?.policy_id ?? "keep_all"); setTab("Impact");
+          }
         } else if (state.status === "failed") {
           setError("The local job failed before producing a complete run.");
         }
@@ -94,7 +102,7 @@ function Studio() {
       }
     }, 150);
     return () => {ignored = true; clearTimeout(timer);};
-  }, [job, active]);
+  }, [job, jobDataset, active]);
 
   async function moreDatasets() {
     if (nextOffset === null) return;
@@ -118,8 +126,11 @@ function Studio() {
     finally { setImporting(false); }
   }
 
-  async function submit(kind: "replay" | "optimization", policy?: unknown) {
-    if (!data) return;
+  const hotLimit = maximumBytes === "" ? undefined : Number(maximumBytes);
+  const validBudget = hotLimit === undefined || (Number.isSafeInteger(hotLimit) && hotLimit >= 0);
+
+  async function submit(kind: "replay" | "optimization", policy?: unknown, dataset = data?.id) {
+    if (!dataset || (kind === "optimization" && !validBudget)) return;
     setError("");
     setSelected(undefined);
     setWitness(undefined);
@@ -131,9 +142,14 @@ function Studio() {
     const body = kind === "replay" ? {policies: [draft]} :
       {search: {actions: [{type: "remove_field", value: "fields.IpAddress"},
         {type: "remove_field", value: "fields.host"}, {type: "drop_event_type", value: "logon_failed"}],
-        min_retention_bps: Math.round(minimum * 100), max_new: 0, max_evaluations: 16, timeout_ms: 15000}};
+        min_retention_bps: Math.round(minimum * 100), max_hot_bytes: hotLimit,
+        max_new: 0, max_evaluations: 16, timeout_ms: 15000}};
     const endpoint = kind === "replay" ? "replays" : "optimizations";
-    try { setJob(await request<Job>(`/api/${endpoint}`, post({dataset: data.id, rules: "demo", ...body}))); }
+    try {
+      const created = await request<Job>(`/api/${endpoint}`, post({dataset, rules: "demo", ...body}));
+      setJobDataset(dataset);
+      setJob(created);
+    }
     catch (reason) { setError(reason instanceof Error ? reason.message : String(reason)); }
   }
 
@@ -153,6 +169,7 @@ function Studio() {
 
   const impactRow = result?.impacts.policies.find(row => row.policy_id === visiblePolicy);
   const costRow = result?.cost.policies.find(row => row.policy_id === visiblePolicy);
+  const lostKeys = impactRow?.impact.lost.filter(key => !ruleFilter || key.rule_id === ruleFilter) ?? [];
   return <>
     <header className="masthead"><div className="wordmark"><span className="mark" aria-hidden="true">LR</span>LogRation</div>
       <div className="connection">Local CPU workspace</div>
@@ -234,28 +251,37 @@ function Studio() {
               <tr key={name}><th>{name}</th><td>{value.lost.length}</td><td>{value.retained}</td>
                 <td>{value.new.length}</td><td>{value.witness_drift.length}</td></tr>)}</tbody></table>
           <h3>Lost alert evidence</h3>
-          {impactRow.impact.lost.length === 0 ? <p>No lost keys for this policy.</p> :
-            <div className="lost">{impactRow.impact.lost.map(key => <button key={JSON.stringify(key)}
+          <label>Rule <select value={ruleFilter} onChange={event => {
+            setRuleFilter(event.target.value); setSelected(undefined); setWitness(undefined);
+          }}><option value="">All rules</option>
+            {Object.keys(impactRow.per_rule).map(rule => <option key={rule}>{rule}</option>)}
+          </select></label>
+          {lostKeys.length === 0 ? <p>No lost keys match this selection.</p> :
+            <div className="lost">{lostKeys.map(key => <button key={JSON.stringify(key)}
               onClick={() => {setSelected(key); setWitness(undefined);}}>{key.rule_id} · event {key.trigger_event_id}</button>)}</div>}
           {selected && <><pre aria-label="Selected lost alert">{JSON.stringify(selected, null, 2)}</pre>
             <button onClick={inspectWitness}>Minimize witness</button></>}
           {witness && <><p>Events {witness.witness.events.map(item => item.event_id).join(", ")} ·
             {witness.witness.global_minimal ? " global minimum" : witness.witness.one_minimal ? " single-event minimal" : " search bounded"}</p>
-            <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a></>}
+            <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a>
+            <pre>logration reproduce --witness witness.json</pre></>}
           </>}
         </>}
       </section>}
       {tab === "Optimizer" && <section><h2>Policy budget search</h2>
         <div className="inline"><label>Minimum retention (%) <input type="number" min={0} max={100}
           value={minimum} onChange={event => setMinimum(event.currentTarget.valueAsNumber)}/></label>
-          <button className="primary" disabled={active || !data || !(minimum >= 0 && minimum <= 100)}
+          <label>Maximum hot bytes <input type="number" min={0} step={1} placeholder="No limit"
+            value={maximumBytes} onChange={event => setMaximumBytes(event.target.value)}/></label>
+          <button className="primary" disabled={active || !data || !validBudget || !(minimum >= 0 && minimum <= 100)}
             onClick={() => submit("optimization")}>Find policies</button></div>
-        {plans && <><p>{plans.result.evaluated} evaluated · {plans.result.outcome}</p>
+        {plans && <><p>{plansDataset} · {plans.result.evaluated} evaluated · {plans.result.outcome}</p>
           {plans.result.pareto.length === 0 ? <p>No feasible policy in the evaluated set.</p> :
             <table><thead><tr><th>Hot bytes</th><th>Retained alerts</th><th>New alerts</th><th>Policy</th></tr></thead>
               <tbody>{plans.result.pareto.map(plan => <tr key={plan.mask}><td>{pretty(plan.hot_bytes)}</td>
                 <td>{plan.retained}</td><td>{plan.new_alerts}</td><td><button onClick={() => setPlanDraft(plan.policy)}>Inspect</button>
-                  <button disabled={active} onClick={() => submit("replay", plan.policy)}>Replay</button></td></tr>)}</tbody></table>}
+                  <button disabled={active || !plansDataset}
+                    onClick={() => submit("replay", plan.policy, plansDataset)}>Replay</button></td></tr>)}</tbody></table>}
           {planDraft != null && <pre>{JSON.stringify(planDraft, null, 2)}</pre>}</>}
       </section>}
       {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {capability}</p>

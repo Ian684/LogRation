@@ -1,0 +1,13 @@
+Preparing worktree (detached HEAD 6b0030e)
+Updating files:  67% (421/624)Updating files:  68% (425/624)Updating files:  69% (431/624)Updating files:  70% (437/624)Updating files:  71% (444/624)Updating files:  72% (450/624)Updating files:  73% (456/624)Updating files:  74% (462/624)Updating files:  75% (468/624)Updating files:  76% (475/624)Updating files:  77% (481/624)Updating files:  78% (487/624)Updating files:  79% (493/624)Updating files:  80% (500/624)Updating files:  81% (506/624)Updating files:  82% (512/624)Updating files:  83% (518/624)Updating files:  84% (525/624)Updating files:  85% (531/624)Updating files:  86% (537/624)Updating files:  87% (543/624)Updating files:  88% (550/624)Updating files:  89% (556/624)Updating files:  90% (562/624)Updating files:  91% (568/624)Updating files:  92% (575/624)Updating files:  93% (581/624)Updating files:  94% (587/624)Updating files:  95% (593/624)Updating files:  96% (600/624)Updating files:  97% (606/624)Updating files:  98% (612/624)Updating files:  99% (618/624)Updating files: 100% (624/624)Updating files: 100% (624/624), done.
+npm error code ENOTCACHED
+npm error request to https://registry.npmjs.org/vite/-/vite-8.4.0.tgz failed: cache mode is 'only-if-cached' but no cached response is available.
+npm error A complete log of this run can be found in: C:\Users\anton\AppData\Local\Packages\openai.codex_2p2nqsd0c76g0\AC\#!sandbox.{***}\npm-cache\_logs\2026-12-02T09_18_24_201Z-debug-0.log
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 45, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\clean_check.py", line 41, in main
+    subprocess.run(command, cwd=destination, check=True)
+  File "C:\Users\anton\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Program Files\\nodejs\\npm.cmd', '--prefix', 'apps/studio', 'ci', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--cache', 'C:\\Users\\anton\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{8e131f8d-b777-4ba5-8caf-8da69e30410c}\\npm-cache']' returned non-zero exit status 1.

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091822.330985Z-98de55ba1a17",
+  "phase": "P15",
+  "task": "P15.3-current-clean-worktree",
+  "started_at": "2026-12-02T09:18:22.330985+00:00",
+  "ended_at": "2026-12-02T09:18:25.294077+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "6b0030e62192dbe80f3637b24aa64cc6385ec228",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "09e69f1f14b321f5346f02c960c2e72e5a49c4857166f89e9ca2c759530e724b",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

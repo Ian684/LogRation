@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T092052.697133Z-652d029e453b",
+  "phase": "P14",
+  "task": "P14.3-impact-optimizer-studio-build",
+  "started_at": "2026-12-02T09:20:52.697133+00:00",
+  "ended_at": "2026-12-02T09:20:54.554229+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "6b0030e62192dbe80f3637b24aa64cc6385ec228",
+  "dirty_diff_sha256": "28ba9da23abb33cf99bf3ec984c1c6984c3ab6fe266e51ee91356a0505daf5dd",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a764137f59e231ed0670213d1f8508c07c5c9cb2f0f23111a7b07cf7ecd951",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

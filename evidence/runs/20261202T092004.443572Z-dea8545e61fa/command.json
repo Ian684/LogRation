@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/board_test.py",
+    "--profile",
+    "local"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

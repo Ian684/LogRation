@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "scripts/build_fpga.py",
+    "--probe"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 40.0
+}

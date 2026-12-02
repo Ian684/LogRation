@@ -497,6 +497,118 @@
       "task": "P00",
       "status": "PASS",
       "sha256": "9c1288142529dbc8667514df7564e534ebedbbccc22fc54f1bde830522f66895"
+    },
+    {
+      "run_id": "20261202T091319.422298Z-3acfd6f2641e",
+      "phase": "P16",
+      "task": "P16.2-current-preview",
+      "status": "PASS",
+      "sha256": "1f381346331305ac7123603e88cda6609b53d4eec861715b8a2524e3c5e6cefc"
+    },
+    {
+      "run_id": "20261202T091410.989098Z-b73d36901799",
+      "phase": "P10",
+      "task": "P10-mutations-behavior",
+      "status": "FAIL",
+      "sha256": "947e9b28a20c0ab034aff4d5fb329b7031918346339f1e880c78e1457b9b5eb3"
+    },
+    {
+      "run_id": "20261202T091410.990099Z-5c9298212601",
+      "phase": "P10",
+      "task": "P10-mutations-syntax",
+      "status": "PASS",
+      "sha256": "69b5f7e9c911f6aecacef5b7ac405e781d8de06f2dbdd672680dbf31c83f7ebc"
+    },
+    {
+      "run_id": "20261202T091410.995100Z-d116cb34cf74",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "ea65abd751b5f39d55bedddbe1db3e64d47eb09319cac54b1ac00764b3f928e0"
+    },
+    {
+      "run_id": "20261202T091512.246764Z-5cb6bf01fa34",
+      "phase": "P10",
+      "task": "P10.2-formal-engine-source-syntax",
+      "status": "PASS",
+      "sha256": "395ef61272897eed1b5732ff30952fbb29358ec376980219d6a66e39301e2978"
+    },
+    {
+      "run_id": "20261202T091513.417488Z-2205be59725e",
+      "phase": "P10",
+      "task": "formal",
+      "status": "FAIL",
+      "sha256": "1ca3230f9f2cebec355efe66be879db831a1f0648a1e12e926699df759a770b5"
+    },
+    {
+      "run_id": "20261202T091635.330140Z-77a5ad17f4ee",
+      "phase": "P10",
+      "task": "P10.2-persistent-formal-syntax",
+      "status": "PASS",
+      "sha256": "708ed476b85f928c9c8cf057a5734ededef4a252ad311fde00fcf17665c1c64b"
+    },
+    {
+      "run_id": "20261202T091635.634575Z-2bbf0ffb5cb7",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "6f6d932384be04f569f659f3da9f8498f132120644c46d935a9741e52c417891"
+    },
+    {
+      "run_id": "20261202T091709.552058Z-543d865f0797",
+      "phase": "P07",
+      "task": "P07.2-benchmark-cli-rerun",
+      "status": "PASS",
+      "sha256": "81ddca216bd34162a9446c01a5b3d69d4920a84b5018063b97801ad152598874"
+    },
+    {
+      "run_id": "20261202T091822.200931Z-5971eabb00d2",
+      "phase": "P16",
+      "task": "P16.2-windows-preview-final-smoke",
+      "status": "PASS",
+      "sha256": "a3101b69d691318443ad7018dd1782b015e6d9088e2e9e01b488b3b8d8717f00"
+    },
+    {
+      "run_id": "20261202T091822.330985Z-98de55ba1a17",
+      "phase": "P15",
+      "task": "P15.3-current-clean-worktree",
+      "status": "FAIL",
+      "sha256": "4e625977be4a45ac3064f9889576ba2043803ea4348b67fee65fd165c915d501"
+    },
+    {
+      "run_id": "20261202T091836.076723Z-e88f1fbab932",
+      "phase": "P15",
+      "task": "P15.3-clean-worktree-existing-cache",
+      "status": "PASS",
+      "sha256": "31ce0f5f17169125cbcba3337f5280e2ca8ec6009cce841f8290889f4a5f9054"
+    },
+    {
+      "run_id": "20261202T091915.350478Z-b0a10b5890d1",
+      "phase": "P07",
+      "task": "P07.1-armv7-target-check",
+      "status": "FAIL",
+      "sha256": "0d5edf82afd6af2f568adfaa85862de845e3d124509a0d4abfa946cf5555c3ab"
+    },
+    {
+      "run_id": "20261202T092004.442572Z-503d0967840e",
+      "phase": "P11",
+      "task": "P11.1-vivado-device-rerun",
+      "status": "FAIL",
+      "sha256": "c9dde9a94b6d61365eb3d7d360144062d6c3a8f7e6d665440017248a91d7a22f"
+    },
+    {
+      "run_id": "20261202T092004.443572Z-dea8545e61fa",
+      "phase": "P12",
+      "task": "P12.1-board-profile-rerun",
+      "status": "FAIL",
+      "sha256": "10e97bc7fb4aaddb6d228129985f373114e75fd5b584d8e1f5673bb7767a06c6"
+    },
+    {
+      "run_id": "20261202T092052.697133Z-652d029e453b",
+      "phase": "P14",
+      "task": "P14.3-impact-optimizer-studio-build",
+      "status": "PASS",
+      "sha256": "437a6be9892c6eb1d7c14967ddcb898f3281a5e755ccfa865609b0b50630d534"
     }
   ]
 }

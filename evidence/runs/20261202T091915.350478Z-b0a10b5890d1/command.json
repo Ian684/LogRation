@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "cargo",
+    "check",
+    "--locked",
+    "--offline",
+    "--target",
+    "armv7-unknown-linux-gnueabihf",
+    "-p",
+    "logration-hw-protocol"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

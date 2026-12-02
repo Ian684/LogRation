@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T092004.443572Z-dea8545e61fa",
+  "phase": "P12",
+  "task": "P12.1-board-profile-rerun",
+  "started_at": "2026-12-02T09:20:04.443572+00:00",
+  "ended_at": "2026-12-02T09:20:04.691116+00:00",
+  "status": "FAIL",
+  "exit_code": 2,
+  "git_commit": "6b0030e62192dbe80f3637b24aa64cc6385ec228",
+  "dirty_diff_sha256": "62209ab426c789660db824629628aa4b7c9fecf8b8f992f2adda718d8bb8a49f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "c9b60d960de53e393a74dccdb98579e8120805bcaa34727b7f222e349bcadaec",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}
