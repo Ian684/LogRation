@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T112422.967816Z-8943ef666b26",
+  "phase": "P06",
+  "task": "P06.3-openssh-background-witnesses",
+  "started_at": "2026-12-02T11:24:22.967816+00:00",
+  "ended_at": "2026-12-02T11:24:31.638778+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "f474c2a8c5989dcd2e4ba9cd411b3465c02b1fe5",
+  "dirty_diff_sha256": "db355d7e76de28b4bfb04689e4b5e1fb2f67e22fb032c7bbd81e590d5876d606",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "datasets/manifests/loghub-openssh-v8.json",
+      "sha256": "2d5f0019e8687229653d1c9e5a7b8d2aea3820f14a48125d3d5a5dd6234ed023",
+      "bytes": 1100
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "16e20004f775cf46e90c4310a4e8c924bfb07ab60e97c3aa2999f6b069ca9414",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

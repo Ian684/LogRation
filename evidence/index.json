@@ -938,6 +938,20 @@
       "task": "P14.4-browser-rule-selection",
       "status": "PASS",
       "sha256": "e84eadfefbb7a29c3d4ed998249ee77c788fb00a926ece1d159c68962b96b492"
+    },
+    {
+      "run_id": "20261202T112350.204082Z-d927da7d8c81",
+      "phase": "P06",
+      "task": "P06.3-independent-openssh-background",
+      "status": "PASS",
+      "sha256": "7c1bceefe7b03af5652491c26f56b51c4bf384c4964ad7948202b36ffabe0aba"
+    },
+    {
+      "run_id": "20261202T112422.967816Z-8943ef666b26",
+      "phase": "P06",
+      "task": "P06.3-openssh-background-witnesses",
+      "status": "PASS",
+      "sha256": "3fb56e77fb7f932cecf6a362b5631737b7305c6d26fffbf777b113af1035c04e"
     }
   ]
 }

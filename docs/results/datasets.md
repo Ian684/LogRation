@@ -77,3 +77,40 @@ captures share one provider and contain no representative background.
 Run `python scripts/verify_auth_splits.py` after fetching the pinned
 entries in `datasets/manifests/splunk-auth-split.json`. See evidence
 `20261202T111302.495340Z-10b23998df23` for the observed results.
+
+## Independent OpenSSH background
+
+The LOGPAI Loghub OpenSSH v8 archive is available for research or academic
+use under the attribution requirements in the Zenodo record. The locked
+manifest records the upstream MD5, locally verified SHA-256, byte size and
+sampling rule. Raw logs and derived rows stay in the local cache and build
+directories. See [Loghub](https://github.com/logpai/loghub) and the
+[Loghub dataset and paper citation](https://doi.org/10.5281/zenodo.8196385).
+
+The experiment took the first 10,000 December and January records as
+separate tuning and held-out slices. The source has no year or timezone.
+A synthetic calendar preserves the within-slice offsets. The rule matches
+the third and subsequent failed authentications within 60 seconds on
+the same host. Raw message bodies are omitted from the normalized data.
+
+| Split | Events | Baseline alerts | Baseline hot bytes | Optimized hot bytes |
+|---|---:|---:|---:|---:|
+| December tuning | 10,000 | 2,709 | 3,616,878 | 946,453 |
+| January held-out | 10,000 | 1,851 | 3,649,624 | 666,741 |
+
+All 18 replay policy results matched independent alert keys, witness IDs
+and bytes. The exact optimizer considered eight combinations per split.
+Removing non-authentication SSH messages and projecting the process ID
+retained every baseline alert in both splits. Three held-out loss
+witnesses passed independent minimality checks and CLI reproduction.
+The source provides background server activity without attack or benign
+ground-truth labels. The Splunk capture and OpenSSH background are
+measured separately.
+
+```powershell
+curl.exe --fail --show-error --silent --max-filesize 8388608 --output datasets/cache/loghub-ssh-v8.tar.gz https://zenodo.org/records/8196385/files/SSH.tar.gz
+python scripts/verify_openssh_background.py
+```
+
+Evidence `20261202T112422.967816Z-8943ef666b26` includes all policy metrics
+and replay profiles.

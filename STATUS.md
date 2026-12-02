@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:18:37Z.
+- Last update (UTC): 2026-12-02T11:25:19Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -38,3 +38,5 @@
 - Approved Vivado core probe still fails before part enumeration (20261202T111550.465589Z-c253674b0953). librdi_tcltasks.dll exists, pointing to a load or initialization problem rather than a missing file at that path.
 
 - Studio selection stores configured rule subsets alongside the job so replay witnesses and optimizer follow-up runs reuse the correct rule set. Offline software regression and 13 Edge scenarios passed, including explicit rejection of unconfigured rule IDs (20261202T111949.703669Z-9955ab1be2dc, 20261202T112130.855097Z-8e6a0b23ea03). The 64-cycle ABC BMC and Z3 cover jobs for both formal harnesses passed in hosted run 46869939111 / job 143421134879.
+
+- G06: PASS. The versioned Splunk and LOGPAI OpenSSH manifests produced independent real-source replay evidence with separate tuning and held-out groups. OpenSSH contributed 20,000 normalized records and 18 oracle-verified policy replays. Held-out keep-all produced 1,851 alerts and 3,649,624 hot bytes. The optimizer retained every key at 666,741 bytes. Three OpenSSH held-out witnesses reproduced independently. Evidence 20261202T112422.967816Z-8943ef666b26.
