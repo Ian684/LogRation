@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T130850.623272Z-658d3f64c30a",
+  "phase": "P13",
+  "task": "P13.1.openssh-held-out-fixture",
+  "started_at": "2026-12-02T13:08:50.623272+00:00",
+  "ended_at": "2026-12-02T13:08:52.266859+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": "7f60c2fb6dc23926f1155527e394a5c7f0120e651b3fea110973f2d63445c2c5",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/openssh-background-r8fjffx3/held_out.jsonl",
+      "sha256": "db1cc9df751d4dafd19f193c3d078b98c9d82efa7be0e826f32021f366715720",
+      "bytes": 3649624
+    },
+    {
+      "id": "build/openssh-background-r8fjffx3/policies.json",
+      "sha256": "e234d607953fefbb2c63620139a0c14f7a03c8bb88925c676752ace1cdca3dbf",
+      "bytes": 990
+    },
+    {
+      "id": "build/openssh-background-r8fjffx3/rules.json",
+      "sha256": "d58f41728adce290d75e6c9180986c7516d1f46113e924c175e3d6364ebf43fb",
+      "bytes": 255
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "0cf694da1fd9fa143bdb985446d2362bee49f5fb31016a33f02f52605cf656b0",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

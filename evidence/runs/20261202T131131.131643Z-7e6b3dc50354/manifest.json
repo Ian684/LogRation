@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T131131.131643Z-7e6b3dc50354",
+  "phase": "P13",
+  "task": "P13.1.openssh-fpga",
+  "started_at": "2026-12-02T13:11:31.131643+00:00",
+  "ended_at": "2026-12-02T13:11:31.390805+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": "b2dc472746463c01e5fd335e2ec75a3fae5fa7a91f2411a8fa790d207c69a031",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-openssh-and-arm.zip",
+      "sha256": "a171687fb86eb47afca8bff960a99718c5e1456942989eee5f289d1889e10e02",
+      "bytes": 669982
+    },
+    {
+      "id": "build/z2-openssh-arm-receipt.json",
+      "sha256": "a341ace317e22b1b3f85a195cb6634b45f645f430ebe188da1c495e4d75916a7",
+      "bytes": 223455
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "b8f6081ed433f6eaf589198d7b7fc9b67b58e07f3c3dd95abee942aa65eaa901",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

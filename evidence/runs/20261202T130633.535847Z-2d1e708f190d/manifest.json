@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T130633.535847Z-2d1e708f190d",
+  "phase": "P12",
+  "task": "P12.3.golden-matrix",
+  "started_at": "2026-12-02T13:06:33.535847+00:00",
+  "ended_at": "2026-12-02T13:06:33.776340+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-golden-suite.zip",
+      "sha256": "725bb9bf57bf267c55e98962ddc53a955088d4e3d4fa0d59ef0626b2c3ae989c",
+      "bytes": 380247
+    },
+    {
+      "id": "build/z2-golden-suite-receipt.json",
+      "sha256": "b7b7701031359365518075c2926bab64cfd09d7796c9d172798690726b6dfc81",
+      "bytes": 34714
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "a3abf3af15ca762c2e9f5a0bda29b72612c5ccb99b3cd7c1a39908c63883c430",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -10,7 +10,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from board_transfer import BOARD_SOURCE, prepare
 from evidence import ROOT, digest
+from oracle import apply_policy
 from verify_abi import input_bytes, masks, output_bytes, rust
+from verify_openssh_background import expected as openssh_alerts
 
 
 def golden_jobs(p, g, kmax):
@@ -54,11 +56,107 @@ def stress_jobs(p, g, kmax):
         yield f"stress-seed-{seed}", threshold, window, active, batches, events
 
 
+def openssh_job(work, p, g, kmax):
+    """Project the already frozen P06 held-out case into the board ABI."""
+    evidence = ROOT / "evidence/runs/20261202T115525.041332Z-bb3c9a2ca42b/stdout.log"
+    held_out = next(row for row in map(json.loads, evidence.read_text(encoding="utf-8").splitlines())
+                    if row["split"] == "held_out")
+    inputs = {"held_out.jsonl": "dataset_sha256", "policies.json": "policies_sha256",
+              "rules.json": "rules_sha256"}
+    for name, key in inputs.items():
+        if digest(work / name) != held_out["profile"][key]:
+            raise ValueError(f"{name} differs from the frozen held-out evidence")
+    rows = list(map(json.loads, (work / "held_out.jsonl").read_text(encoding="utf-8").splitlines()))
+    rules = json.loads((work / "rules.json").read_bytes())
+    rule, = rules
+    settings = {"group": rule["group_by"][0], **rule["correlation"]}
+    policies = [{"policy_id": "keep_all"}, *json.loads((work / "policies.json").read_bytes())]
+    group_key = settings["group"].removeprefix("fields.")
+    groups = {host: index for index, host in enumerate(sorted({row["fields"][group_key] for row in rows}))}
+    if len(groups) > g or len(policies) > p or settings["threshold"] > kmax:
+        raise ValueError("held-out workload exceeds the physical overlay profile")
+    retained = {}
+    expected = {}
+    counts = []
+    for index, policy in enumerate(policies):
+        lane = 1 << index
+        for event in apply_policy(rows, policy):
+            if group_key in event["fields"]:
+                tag = event["event_id"]
+                retained[tag] = retained.get(tag, 0) | lane
+        alerts = openssh_alerts(rows, policy, settings)
+        counts.append(len(alerts))
+        for tag, _ in alerts:
+            expected[tag] = expected.get(tag, 0) | lane
+    if counts != [item["retained"] + item["new"] for item in held_out["policies"]] or not counts[0]:
+        raise ValueError("prepared workload disagrees with the frozen P06 rule results")
+    events = [(row["event_id"], row["ts_ms"], groups[row["fields"][group_key]],
+               int(row["event_type"] == "logon_failed"), retained[row["event_id"]]) for row in rows]
+    full, tail = divmod(len(events), 1024)
+    sizes = (1024,) * full + ((tail,) if tail else ())
+    job = ("loghub-openssh-v8-held-out", settings["threshold"], settings["window_ms"],
+           (1 << len(policies)) - 1, sizes, events)
+    reference = [output_bytes(row[0], expected.get(row[0], 0)) for row in events]
+    provenance = {"archive_sha256": held_out["archive_sha256"], "source_rows": held_out["source_rows"],
+                  "input_sha256": {name: held_out["profile"][key] for name, key in inputs.items()},
+                  "groups": len(groups), "policy_alerts": dict(zip((policy["policy_id"] for policy in policies), counts))}
+    return job, reference, provenance
+
+
+def tiled_jobs(p, g, kmax):
+    rng = random.Random(242024)
+    logical_lanes = 128
+    k, window = min(4, kmax), 1000
+    logical = [(index + 1, index // 2, (index // 4 % 2) * g + index % 2,
+                int(index % 7 != 0), rng.getrandbits(logical_lanes) | 1) for index in range(256)]
+    wide = sha256()
+    for event, mask in zip(logical, masks(logical, logical_lanes, k, window), strict=True):
+        wide.update(event[0].to_bytes(8, "little") + mask.to_bytes(16, "little"))
+    jobs, tiles = [], []
+    for group_partition in range(2):
+        partition = [row for row in logical if row[2] // g == group_partition]
+        for first in range(1, logical_lanes, p - 1):
+            count = min(p - 1, logical_lanes - first)
+            lane_mask = (1 << count) - 1
+            events = [(tag, ts, group % g, match, 1 | ((mask >> first) & lane_mask) << 1)
+                      for tag, ts, group, match, mask in partition]
+            jobs.append((f"group-{group_partition}-policy-{first}", k, window,
+                         (lane_mask << 1) | 1, (7, len(events) - 7), events))
+            tiles.append({"first":first, "count":count, "partition":group_partition})
+    return jobs, {"tiles":tiles, "logical_events":len(logical), "logical_policies":logical_lanes,
+                  "merged_sha256":wide.hexdigest()}
+
+
+def synthetic_jobs(p, g, kmax, size):
+    if p < 32 or g != 64 or kmax < 8:
+        raise ValueError("primary synthetic cells require the P32/G64/K8 overlay")
+    for policies in (8, 16, 32):
+        rng = random.Random(242024)
+        active = (1 << policies) - 1
+        events = []
+        timestamp = 0
+        for index in range(size):
+            timestamp += rng.randrange(3)
+            events.append((index + 1, timestamp, rng.randrange(g), rng.randrange(5) != 0,
+                           (rng.getrandbits(32) & active) | 1))
+        full, tail = divmod(size, 8192)
+        sizes = (8192,) * full + ((tail,) if tail else ())
+        yield f"synthetic-uniform-{size}-p{policies}", 8, 1000, active, sizes, events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--overlay", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--stress", action="store_true", help="Freeze 30 jobs and 1,020,000 prepared events instead of the golden matrix")
+    cases_group = parser.add_mutually_exclusive_group()
+    cases_group.add_argument("--stress", action="store_true",
+                             help="Freeze 30 jobs and 1,020,000 prepared events instead of the golden matrix")
+    cases_group.add_argument("--openssh-held-out", type=Path, metavar="P06_OUTPUT",
+                             help="Pack the hash-verified OpenSSH held-out event_count workload")
+    cases_group.add_argument("--tiled", action="store_true",
+                             help="Test 128 logical policies and two group partitions on the physical overlay")
+    cases_group.add_argument("--synthetic-size", type=int, choices=(100000, 1000000),
+                             help="Prepare uniform primary benchmark cells for 8, 16 and 32 active policies")
     args = parser.parse_args()
     _, configuration, payload = prepare(args.overlay)
     fields = ("policies", "groups", "kmax", "clock_mhz", "build_id", "hashes", "addresses", "dma_length_width")
@@ -66,17 +164,36 @@ def main():
     p, g, kmax = (profile[field] for field in ("policies", "groups", "kmax"))
     rust_binary = ROOT / "target/debug/examples" / ("abi_check.exe" if os.name == "nt" else "abi_check")
     jobs = []
+    provenance = {}
+    held_out_reference = None
+    if args.openssh_held_out:
+        job, held_out_reference, provenance = openssh_job(args.openssh_held_out, p, g, kmax)
+        cases = (job,)
+        reference = "rust-abi-checked/full-openssh-alert-keys"
+    elif args.stress:
+        cases = stress_jobs(p, g, kmax)
+        reference = "rust-abi-checked/prefix-128-oracle"
+    elif args.tiled:
+        cases, provenance = tiled_jobs(p, g, kmax)
+        reference = "rust-abi-checked/full-python-oracle-with-merged-masks"
+    elif args.synthetic_size:
+        cases = synthetic_jobs(p, g, kmax, args.synthetic_size)
+        reference = "rust-abi-checked/prefix-128-oracle"
+    else:
+        cases = golden_jobs(p, g, kmax)
+        reference = "rust-abi-checked/full-python-oracle"
     with ZipFile(args.out, "x", compression=ZIP_DEFLATED) as bundle:
         for name in ("logration.bit", "logration.hwh", "run.py", "protocol.py", "abi.py"):
             bundle.write(payload[name], name)
-        for name in ("run_suite.py", "doctor.py"):
+        for name in ("run_suite.py", "doctor.py", "benchmark.py"):
             bundle.write(BOARD_SOURCE / name, name)
-        cases = stress_jobs(p, g, kmax) if args.stress else golden_jobs(p, g, kmax)
         for index, (case, k, window, active, sizes, events) in enumerate(cases):
             expected = rust(rust_binary, events, p, g, k, window, active)
-            oracle_events = events[:128] if args.stress else events
-            oracle = [output_bytes(row[0], mask) for row, mask in zip(
-                oracle_events, masks(oracle_events, p, k, window), strict=True)]
+            oracle = held_out_reference
+            if oracle is None:
+                oracle_events = events[:128] if args.stress or args.synthetic_size else events
+                oracle = [output_bytes(row[0], mask) for row, mask in zip(
+                    oracle_events, masks(oracle_events, p, k, window), strict=True)]
             if expected[:len(oracle)] != oracle:
                 raise ValueError(f"Rust and the independent oracle disagree for {case}")
             if case == "appendix-b" and bytes.fromhex("".join(expected)) != (
@@ -99,10 +216,9 @@ def main():
             jobs.append({"case":case, "threshold":k, "window_ms":window,
                          "active_mask":active, "events":offset, "batches":batches})
         bundle.writestr("suite.json", json.dumps({"profile":profile, "jobs":jobs,
-                                                 "reference": "rust-abi-checked/prefix-128-oracle" if args.stress
-                                                 else "rust-abi-checked/full-python-oracle"}))
+                                                 "reference":reference, "provenance":provenance}))
     print(json.dumps({"bundle":args.out.as_posix(), "sha256":digest(args.out), "jobs":len(jobs),
-                      "events":sum(job["events"] for job in jobs)}))
+                      "events":sum(job["events"] for job in jobs), "provenance":provenance}))
 
 
 if __name__ == "__main__":

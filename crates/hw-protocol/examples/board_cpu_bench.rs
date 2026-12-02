@@ -13,8 +13,29 @@ fn decode(wire: &[u8]) -> Result<Vec<Input>, Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let args: Vec<_> = std::env::args().skip(1).collect();
-    let [p, g, k, w, active, input_file, expected_file] = args.as_slice() else {
-        return Err("expected P G K W ACTIVE_MASK input.bin expected.bin".into());
+    let [
+        p,
+        g,
+        k,
+        w,
+        active,
+        input_file,
+        expected_file,
+        remaining @ ..,
+    ] = args.as_slice()
+    else {
+        return Err("expected P G K W ACTIVE_MASK input.bin expected.bin [TRIAL]".into());
+    };
+    let (repetitions, warmups) = match remaining {
+        [] => (0..33, 3),
+        [trial] => {
+            let index: usize = trial.parse()?;
+            if index >= 33 {
+                return result_error();
+            }
+            (index..index + 1, 0)
+        }
+        _ => return result_error(),
     };
     let config = Job {
         policies: p.parse()?,
@@ -27,6 +48,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let expected = fs::read(expected_file)?;
     let input = decode(&wire)?;
     let prepared = config.prepare(&input)?;
+    let active_policies = config.active.count_ones();
     type Kernel = for<'a> fn(&Prepared<'a>) -> Vec<Output>;
     let kernels: [(&str, Kernel); 3] = [
         ("cpu_scalar", |job| job.scalar()),
@@ -35,7 +57,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     ];
 
     println!("iteration,backend,boundary,events,policies,threads,elapsed_ns");
-    for repetition in 0..33 {
+    for repetition in repetitions {
         for offset in 0..kernels.len() {
             let (backend, replay) = kernels[(repetition + offset) % kernels.len()];
             let started = Instant::now();
@@ -57,11 +79,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             if output != expected {
                 return Err(format!("{backend} wire output differs from the reference").into());
             }
-            if repetition >= 3 {
+            if repetition >= warmups {
                 for (boundary, elapsed) in [("kernel", kernel_ns), ("prepared_wire", wire_ns)] {
                     println!(
-                        "{},{backend},{boundary},{},{p},1,{elapsed}",
-                        repetition - 3,
+                        "{},{backend},{boundary},{},{active_policies},1,{elapsed}",
+                        repetition - warmups,
                         input.len()
                     );
                 }
@@ -69,4 +91,8 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
     }
     Ok(())
+}
+
+fn result_error() -> Result<(), Box<dyn Error>> {
+    Err("expected an optional trial index from 0 through 32".into())
 }

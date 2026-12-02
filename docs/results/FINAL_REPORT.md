@@ -54,9 +54,12 @@ bitstream and HWH and their digests are in [the Vivado results](fpga.md).
 The physical Z2 loaded that overlay from an authorized Jupyter console.
 Windows compared all 1,096 returned records with the independent reference
 buffers byte for byte. The hardware build ID, ABI and counters matched.
-This run covers four batches in one job. SSH unattended access, live clock
-measurement and the consecutive-job matrix remain open
-(`20261202T124856.901010Z-efe7a467c451`).
+Follow-up runs confirmed a live 100.0 MHz clock and 20 consecutive golden
+jobs with 1,160 matching outputs (`20261202T130633.535847Z-2d1e708f190d`).
+Thirty stress jobs matched 1,020,000 physical events
+(`20261202T130905.954839Z-61aa2899ee45`). The separate held-out workload
+and merged 128-policy case matched all masks. Unattended SSH and
+per-job memory monitoring remain open.
 
 Sixteen real Edge scenarios passed, including local import, selected
 rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
@@ -87,6 +90,6 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | SOFTWARE_READY | PASS: CPU gates verified and MIT original-code license recorded |
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
-| BOARD_CORRECT | IN_PROGRESS: 1,096 exact physical outputs, consecutive-job matrix and live clock pending |
-| ACCELERATION_DEMONSTRATED | NOT_RUN |
+| BOARD_CORRECT | IN_PROGRESS: golden, stress, held-out and tiled masks match; per-job stress memory monitoring pending |
+| ACCELERATION_DEMONSTRATED | IN_PROGRESS: OpenSSH kernel 1.34×, prepared wire 0.26×, full E2E unmeasured |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

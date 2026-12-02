@@ -94,5 +94,33 @@ input reading through report writing. Process times are retained separately.
 
 Five samples per cell support descriptive timings. The sample maximum is
 shown instead of interpreting a tail percentile. Raw timings and input hashes
-are in `20261202T113944.231948Z-2904f27be30e`. Physical ARM and FPGA timings
-remain unavailable.
+are in `20261202T113944.231948Z-2904f27be30e`. Same-board results appear below.
+
+## Same-board OpenSSH held-out benchmark
+
+The physical PYNQ-Z2 compared all 10,000 frozen held-out prepared events
+under the same nine active policies. The ARM kernels checked every
+output against the reference. The routed P32/G64/K8 overlay ran at
+100.0 MHz and its returned masks independently matched every event.
+The baseline rule triggered 1,851 times. Inputs and the original
+normalization, rule and policy hashes match the frozen P06 registration.
+
+The board ran three warmups and 30 measured paired trials using order
+seed 242024. The Cortex-A9 used one thread. Its fastest median path was
+the optimized Rust kernel. FPGA kernel time comes from cumulative
+batch-active engine cycles and contains RTL stalls. The prepared-wire
+path includes job setup, buffers, packing, DMA and validation on FPGA,
+and decoding, replay and output encoding on ARM. Both exclude disk and
+overlay startup. ARM process startup is outside its timed regions.
+
+| Boundary | ARM median (ms) | FPGA median (ms) | ARM/FPGA | Paired bootstrap 95% interval |
+|---|---:|---:|---:|---:|
+| Kernel | 3.037 | 2.260 | 1.344× | [1.339, 1.349] |
+| Prepared wire | 17.505 | 67.340 | 0.260× | [0.259, 0.262] |
+
+Sampling pairs by trial with seed 132024 and 2,000 draws estimates the
+ratio of medians for the selected ARM comparator. The raw JSON receipt
+at `build/z2-openssh-benchmark-receipt.json` contains the original CSV.
+Evidence `20261202T131637.571977Z-8e7e8b7fc65e` includes p95, p99, IQR,
+throughput, paired intervals and raw hashes. Full E2E, temperature,
+power and cold overlay timing were unmeasured in this experiment.

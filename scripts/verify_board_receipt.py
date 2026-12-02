@@ -2,8 +2,10 @@
 
 import argparse
 import base64
+from hashlib import sha256
 import json
 from pathlib import Path
+import struct
 from zipfile import ZipFile
 
 from evidence import digest
@@ -33,6 +35,30 @@ def verify_job(bundle, receipt, job, measured, prefix=""):
     return sum(expected_counts), names
 
 
+def verify_merge(receipt, jobs, provenance):
+    merged, baselines, partitions = {}, {}, {}
+    for index, (job, tile) in enumerate(zip(jobs, provenance["tiles"], strict=True)):
+        tag_set = set()
+        for batch in range(len(job["batches"])):
+            wire = base64.b64decode(receipt["files"][f"job-{index:02d}/actual-{batch}.bin"], validate=True)
+            for tag, mask, status in struct.iter_unpack("<QIH2x", wire):
+                require(status == 0 and tag not in tag_set, "invalid or duplicate tile output")
+                tag_set.add(tag)
+                baseline = mask & 1
+                require(baselines.setdefault(tag, baseline) == baseline, "baseline differs across tile passes")
+                merged[tag] = merged.get(tag, baseline) | (mask >> 1) << tile["first"]
+        require(partitions.setdefault(tile["partition"], tag_set) == tag_set, "tile tag set differs within partition")
+    require(sum(map(len, partitions.values())) == len(merged) == provenance["logical_events"],
+            "incomplete or overlapping group partitions")
+    checksum = sha256()
+    mask_bytes = (provenance["logical_policies"] + 7) // 8
+    for tag, mask in sorted(merged.items()):
+        checksum.update(tag.to_bytes(8, "little") + mask.to_bytes(mask_bytes, "little"))
+    require(checksum.hexdigest() == provenance["merged_sha256"], "merged wide-policy masks differ from oracle")
+    return {"logical_events":len(merged), "logical_policies":provenance["logical_policies"],
+            "merged_sha256":checksum.hexdigest()}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--bundle", type=Path, required=True)
@@ -58,6 +84,19 @@ def main():
                 names.update(files)
             require(records[-1] == {"passed_jobs": len(jobs), "total_events": total}, "board summary mismatch")
             measurement = {"runtime": records[0], "jobs": records[1:-1], **records[-1]}
+            if "peak_rss_bytes" in records[1]:
+                elapsed = [row["suite_elapsed_ns"] for row in records[1:-1]]
+                memory = [row["memory_available_bytes"] for row in records[1:-1]]
+                rss = [row["peak_rss_bytes"] for row in records[1:-1]]
+                require(0 < elapsed[0] and all(a < b for a, b in zip(elapsed, elapsed[1:])),
+                        "non-monotonic board suite elapsed time")
+                require(min(memory) > 0 and min(rss) > 0 and rss == sorted(rss), "invalid board memory samples")
+                measurement["suite_elapsed_ns"] = elapsed[-1]
+                measurement["peak_rss_bytes"] = max(rss)
+                measurement["min_available_memory_bytes"] = min(memory)
+            provenance = suite.get("provenance", {})
+            if "tiles" in provenance:
+                measurement["merge"] = verify_merge(receipt, jobs, provenance)
         else:
             measurement = records[-1]
             total, names = verify_job(bundle, receipt, json.loads(bundle.read("job.json")), measurement)

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T130905.954839Z-61aa2899ee45",
+  "phase": "P13",
+  "task": "P13.1.physical-stress",
+  "started_at": "2026-12-02T13:09:05.954839+00:00",
+  "ended_at": "2026-12-02T13:09:06.327784+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": "7f60c2fb6dc23926f1155527e394a5c7f0120e651b3fea110973f2d63445c2c5",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-stress-suite.zip",
+      "sha256": "1a181a31cd70bff2abd4423cd16f506863d890e2acd0a05db91b8d058c5549b1",
+      "bytes": 13557282
+    },
+    {
+      "id": "build/z2-stress-suite-receipt.json",
+      "sha256": "718f654d619ec87cfd1fa63b84c3b80f47dc45dea31dc02cb8bff0c7eb714cc9",
+      "bytes": 21821079
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "c4b8680cafbc4c5f3e0aae9494a42e088fd5ce1b5a32a69fece62119c7f4b753",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

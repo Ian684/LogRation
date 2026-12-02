@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T131335.823150Z-ff1001961568",
+  "phase": "P13",
+  "task": "P13.1.openssh-benchmark-input",
+  "started_at": "2026-12-02T13:13:35.823150+00:00",
+  "ended_at": "2026-12-02T13:13:37.362027+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": "3d380916b5a6b1afe8bc55f211a0e50003a88439850de9e2fd3c34620122615d",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/openssh-background-r8fjffx3/held_out.jsonl",
+      "sha256": "db1cc9df751d4dafd19f193c3d078b98c9d82efa7be0e826f32021f366715720",
+      "bytes": 3649624
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "77237a93bd6afae7c7d60d7bb8c366c0164eab46dada0c165a354e5a0764494e",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

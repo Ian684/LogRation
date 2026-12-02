@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_suite.py",
+    "--overlay",
+    "build/fpga/p32_g64_k8_100mhz-npcngcdv",
+    "--openssh-held-out",
+    "build/openssh-background-r8fjffx3",
+    "--out",
+    "build/deliverables/LogRation-P32-openssh-benchmark-input.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

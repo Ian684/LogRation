@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_board_bench.py",
+    "--bundle",
+    "build/deliverables/LogRation-P32-openssh-benchmark.zip",
+    "--receipt",
+    "build/z2-openssh-benchmark-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

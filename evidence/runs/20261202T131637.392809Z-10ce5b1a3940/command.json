@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "scripts/prepare_board_suite.py",
+    "--overlay",
+    "build/fpga/p32_g64_k8_100mhz-npcngcdv",
+    "--synthetic-size",
+    "1000000",
+    "--out",
+    "build/deliverables/LogRation-P32-synthetic-1m.zip"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 600.0
+}

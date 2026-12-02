@@ -4,11 +4,12 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 BOARD = Path(__file__).resolve().parents[1] / "fpga/pynq-z2/board"
 sys.path.insert(0, str(BOARD))
 import protocol
-from run import register_range
+from run import register_range, wait_until
 
 
 class BoardProtocolTests(unittest.TestCase):
@@ -37,6 +38,12 @@ class BoardProtocolTests(unittest.TestCase):
             protocol.transfer_bounds(8, 8)
         with self.assertRaises(ValueError):
             protocol.transfer_bounds(0, 8)
+
+    def test_finite_board_wait(self):
+        with patch("run.time.monotonic", side_effect=[0, 0.25, 1]), patch("run.time.sleep") as sleep:
+            with self.assertRaises(TimeoutError):
+                wait_until(lambda: False, 1)
+            sleep.assert_called_once()
 
     def test_invalid_group_and_mask(self):
         for descriptor, mask in [(3, 3), (1 << 33, 3), (0, 0), (0, 5)]:

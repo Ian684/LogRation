@@ -3,6 +3,8 @@
 import argparse
 import json
 from pathlib import Path
+import resource
+import time
 
 import doctor
 from run import open_runtime, run
@@ -18,9 +20,13 @@ def main():
     jobs = manifest["jobs"]
     doctor.main()
     runtime = open_runtime(Path("."), profile)
+    started = time.monotonic()
     for index, job in enumerate(jobs):
         record = run(Path("job-{:02d}".format(index)), dict(profile, **job), args.timeout, runtime=runtime)
-        print(json.dumps(dict(record, job=index, case=job["case"])), flush=True)
+        print(json.dumps(dict(record, job=index, case=job["case"],
+                              suite_elapsed_ns=int((time.monotonic() - started) * 1e9),
+                              peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024,
+                              memory_available_bytes=doctor.available_memory())), flush=True)
     print(json.dumps({"passed_jobs":len(jobs), "total_events":sum(job["events"] for job in jobs)}), flush=True)
 
 

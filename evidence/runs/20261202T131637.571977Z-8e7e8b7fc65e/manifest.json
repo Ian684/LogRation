@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T131637.571977Z-8e7e8b7fc65e",
+  "phase": "P13",
+  "task": "P13.2.openssh-paired",
+  "started_at": "2026-12-02T13:16:37.571977+00:00",
+  "ended_at": "2026-12-02T13:16:37.856159+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "2c06700f0c29a75085dad3c46c6ce1c314558e83",
+  "dirty_diff_sha256": "dd5418bc98afe7017dd0d878bb65d1215736e58f0e56394cc1620678f17349af",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-openssh-benchmark.zip",
+      "sha256": "cecfb833ee42898aff0ea27bab8edd9d9a151ccf93e8a9b7d2204441ab062d36",
+      "bytes": 672229
+    },
+    {
+      "id": "build/z2-openssh-benchmark-receipt.json",
+      "sha256": "978b184d58d9300f67615dbe726ce77dbe4746f08e9990c0a0c18e059bd40870",
+      "bytes": 234442
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "171f38694e4aaf41a20741e313032dfa27ad5832aba2e126e3d4254fa8afb260",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

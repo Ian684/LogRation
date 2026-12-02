@@ -72,10 +72,7 @@ def open_runtime(directory, configuration):
     return engine, overlay.dma, clock_mhz
 
 
-def run(directory, configuration, timeout, runtime=None):
-    from pynq import allocate
-    import numpy as np
-
+def prepare_job(directory, configuration):
     p, g, kmax = (configuration[name] for name in ("policies", "groups", "kmax"))
     k, window, active = (configuration[name] for name in ("threshold", "window_ms", "active_mask"))
     if not 1 <= k <= kmax or not 0 <= window < 1 << 64:
@@ -101,6 +98,17 @@ def run(directory, configuration, timeout, runtime=None):
     if not batches:
         raise ValueError("no batches provided")
 
+    return batches
+
+
+def run(directory, configuration, timeout, runtime=None, batches=None, retain_actual=True):
+    from pynq import allocate
+    import numpy as np
+
+    p, g, kmax = (configuration[name] for name in ("policies", "groups", "kmax"))
+    k, window, active = (configuration[name] for name in ("threshold", "window_ms", "active_mask"))
+    if batches is None:
+        batches = prepare_job(directory, configuration)
     engine, dma, clock_mhz = runtime if runtime is not None else open_runtime(directory, configuration)
     engine_profile = (engine.read(abi.REG_ABI_VERSION), engine.read(abi.REG_PARAM_P),
                       engine.read(abi.REG_PARAM_G), engine.read(abi.REG_PARAM_KMAX),
@@ -120,6 +128,8 @@ def run(directory, configuration, timeout, runtime=None):
             raise RuntimeError("DMA reported channel error")
         return all(status & 2 for status in states)
 
+    transfer_started = time.perf_counter()
+    checked_output_seconds = 0
     engine.write(abi.REG_CTRL, abi.CTRL_CLEAR)
     wait_until(lambda: check_engine(abi.STATUS_IDLE), timeout)
     for reg, value in ((abi.REG_W_LO, window & 0xffffffff), (abi.REG_W_HI, window >> 32),
@@ -151,10 +161,13 @@ def run(directory, configuration, timeout, runtime=None):
             receive.invalidate()
             actual = receive.tobytes()
             protocol.verify_output(actual, ids, active)
-            with (directory / ("actual-{}.bin".format(index))).open("xb") as raw:
-                raw.write(actual)
+            check_started = time.perf_counter()
+            if retain_actual:
+                with (directory / ("actual-{}.bin".format(index))).open("xb") as raw:
+                    raw.write(actual)
             if actual != expected:
                 raise RuntimeError("board output differs from expected per-record masks")
+            checked_output_seconds += time.perf_counter() - check_started
             events += len(ids)
             for lo, hi in ((abi.REG_IN_COUNT_LO, abi.REG_IN_COUNT_HI), (abi.REG_OUT_COUNT_LO, abi.REG_OUT_COUNT_HI)):
                 if reg64(engine.read, lo, hi) != events:
@@ -179,7 +192,9 @@ def run(directory, configuration, timeout, runtime=None):
             if not launched:
                 send.freebuffer()
                 receive.freebuffer()
+    transfer_ns = int((time.perf_counter() - transfer_started - checked_output_seconds) * 1e9)
     return {"events":events,"batches":outputs,"build_id":configuration["build_id"],
+            "prepared_wire_ns":transfer_ns,
             "clock_mhz":clock_mhz,"backend_actual":"fpga"}
 
 
