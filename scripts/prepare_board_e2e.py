@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import struct
+from string import ascii_letters, digits
 from zipfile import ZipFile, ZIP_DEFLATED
 
 from board_transfer import BOARD_SOURCE
@@ -18,20 +19,22 @@ def synthetic_inputs(source, job, wire_dir):
     case = job["case"]
     source_digest = sha256("".join(batch["sha256"] for batch in job["batches"]).encode()).hexdigest()
     policies = job["active_mask"].bit_count()
+    lane_names = (ascii_letters + digits)[:policies]
     payload = bytearray()
     for index, batch in enumerate(job["batches"]):
         blob = source.read(f"{wire_dir}/batch-{index}.bin")
         if sha256(blob).hexdigest() != batch["sha256"] or len(blob) != FRAME.size * batch["events"]:
             raise ValueError("source vector differs from its manifest")
         for tag, timestamp, group, match, mask in FRAME.iter_unpack(blob):
-            fields = {f"k{lane}": bool(mask & (1 << lane)) for lane in range(1, policies)}
-            row = event(tag, timestamp, group, host=f"{group:03}", match=bool(match), **fields)
+            lanes = "".join(name for lane, name in enumerate(lane_names) if mask & (1 << lane))
+            row = event(tag, timestamp, group, host=f"{group:03}", match=bool(match), lanes=lanes)
             row["provenance"]["source_file_sha256"] = source_digest
             row["provenance"]["dataset_id"] = case
             payload.extend(dump(row).encode() + b"\n")
     rules = [rule("synthetic-count", {"eq":["fields.match", True]}, group_by=["fields.host"],
                   source_scope="sample", correlation=count(job["window_ms"], job["threshold"]))]
-    policies = [policy(f"policy-{lane}", filters=[{"action":"drop", "when":{"eq":[f"fields.k{lane}", False]}}])
+    policies = [policy(f"policy-{lane}", filters=[{"action":"drop",
+                                                  "when":{"not":{"contains":["fields.lanes", lane_names[lane]]}}}])
                 for lane in range(1, policies)]
     return {"events.jsonl":bytes(payload), "rules.json":dump(rules).encode(), "policies.json":dump(policies).encode()}
 

@@ -2107,6 +2107,27 @@
       "task": "P13.2.verified-timings-plot",
       "status": "PASS",
       "sha256": "7ea4a65d8214f24cc1c14e4285a869993a7a5327a623192d9403f15da307633a"
+    },
+    {
+      "run_id": "20261202T151355.803989Z-97ec756782c5",
+      "phase": "P13",
+      "task": "P13.2.synthetic-p32-canonical-package",
+      "status": "PASS",
+      "sha256": "cb33eac54edba3cbb844d6e712c63a5251cda8771df659e74be976b061824f66"
+    },
+    {
+      "run_id": "20261202T151409.092631Z-11fe6464cfb4",
+      "phase": "P13",
+      "task": "P13.2.p32-canonical-report-fixture",
+      "status": "PASS",
+      "sha256": "7a39d1a413a5c5694bd23bff7b5609eff9137a85968926a80d3305f2f6045187"
+    },
+    {
+      "run_id": "20261202T151657.202256Z-dde9b6e21ab3",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "ab3bd405c9a99836562e2e4a62592e652ad59d2c0f2b0d56c2e5c8a1c0ec4efd"
     }
   ]
 }
