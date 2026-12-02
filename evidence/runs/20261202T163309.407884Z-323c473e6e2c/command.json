@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--release",
+    "--target",
+    "armv7-unknown-linux-musleabihf",
+    "--target-dir",
+    "build/board-arm-target"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300.0
+}

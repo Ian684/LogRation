@@ -2,7 +2,10 @@ use clap::{Args, Subcommand, ValueEnum};
 use logration_ingest::{Limits, normalize};
 use logration_ir::{Event, Policy, Rule};
 use logration_replay::optimize::{Search, Witness};
-use logration_replay::{baseline, impact, replay as execute, sigma, validate_rules, yaml};
+use logration_replay::{
+    Diagnostics, Impact, baseline, impact, replay as execute, sigma, validate_rules, yaml,
+};
+use serde::Serialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
@@ -64,6 +67,17 @@ enum Backend {
     Cpu,
     Fpga,
     Auto,
+}
+
+#[derive(Serialize)]
+struct PolicyImpact<'a> {
+    backend_actual: &'static str,
+    diagnostics: &'a Diagnostics,
+    impact: Impact,
+    per_rule: BTreeMap<&'a String, Impact>,
+    per_severity: BTreeMap<&'a str, Value>,
+    per_source: BTreeMap<&'a str, Value>,
+    policy_id: &'a str,
 }
 
 #[derive(Args)]
@@ -321,7 +335,6 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
     let Some(base) = results.first() else {
         return Err("baseline replay is missing".into());
     };
-    let mut impact_reports = Vec::new();
     let mut cost_reports = Vec::new();
     let mut backends = BTreeSet::new();
     let event_by_id: BTreeMap<_, _> = events.iter().map(|event| (event.event_id, event)).collect();
@@ -336,7 +349,9 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
         .collect();
     fs::create_dir(&args.out)?;
     let mut alert_output = open_new(&args.out.join("alerts.jsonl"))?;
-    for (policy, result) in policies.iter().zip(&results) {
+    let mut impact_output = open_new(&args.out.join("impacts.json"))?;
+    write!(impact_output, "{{\"policies\":[")?;
+    for (index, (policy, result)) in policies.iter().zip(&results).enumerate() {
         let backend = if args.scalar || !policy.projection.remove_fields.is_empty() {
             "cpu_scalar"
         } else {
@@ -380,11 +395,21 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
                 impact(&only(&base.alerts), &only(&result.alerts))?,
             );
         }
-        impact_reports.push(
-            json!({"policy_id":policy.policy_id,"impact": total,"per_rule":per_rule,
-                                   "per_source":per_source,"per_severity":per_severity,
-                                   "diagnostics":result.diagnostics,"backend_actual":backend}),
-        );
+        if index > 0 {
+            writeln!(impact_output, ",")?;
+        }
+        serde_json::to_writer(
+            &mut impact_output,
+            &PolicyImpact {
+                backend_actual: backend,
+                diagnostics: &result.diagnostics,
+                impact: total,
+                per_rule,
+                per_severity,
+                per_source,
+                policy_id: &policy.policy_id,
+            },
+        )?;
         let quote = policy.cost_model.as_ref().map(|model| {
             let scale = match model.unit { logration_ir::ByteUnit::GB => 1e9, logration_ir::ByteUnit::GiB => (1u64 << 30) as f64 };
             json!({"model":model,"estimated_hot_cost":result.hot_bytes as f64 / scale * f64::from(model.per_unit)})
@@ -398,10 +423,10 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
                           "backend_requested":backend_requested,"backend_actual":backends,"fallback_reason":fallback_reason,
                           "rule_coverage":{"total":rules.len()+unsupported.len()+invalid.len(),
                               "supported":rules.len(),"unsupported":unsupported,"invalid":invalid}});
-    save(
-        &args.out.join("impacts.json"),
-        &json!({"run":metadata,"policies":impact_reports}),
-    )?;
+    write!(impact_output, "],\"run\":")?;
+    serde_json::to_writer(&mut impact_output, &metadata)?;
+    writeln!(impact_output, "}}")?;
+    impact_output.flush()?;
     save(
         &args.out.join("policy-cost.json"),
         &json!({"run":metadata,"policies":cost_reports}),

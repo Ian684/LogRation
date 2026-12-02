@@ -23,12 +23,20 @@ def main():
     output = ROOT / "build" / "deliverables"
     output.mkdir(exist_ok=True, parents=True)
     commit = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT).decode().strip()
-    executable = ROOT / "target" / "release" / "logration.exe"
+    bundle = output / ("LogRation-0.1.0-windows-preview-" + commit[:8] + ".zip")
+    if bundle.exists() or bundle.with_suffix(".zip.sha256").exists():
+        raise FileExistsError(bundle)
+    subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", "Cargo.toml", "Cargo.lock",
+                    "crates", "apps/studio", "docs/results/board_status.json"], cwd=ROOT, check=True)
+    target = ROOT / "build" / "preview-target"
+    subprocess.run(["cargo", "build", "--release", "--locked", "--offline",
+                    "--target-dir", str(target)], cwd=ROOT, check=True)
+    subprocess.run(["npm.cmd", "--prefix", "apps/studio", "run", "build"], cwd=ROOT, check=True)
+    executable = target / "release" / "logration.exe"
     studio = ROOT / "apps" / "studio" / "dist"
     if not executable.is_file() or not (studio / "index.html").is_file():
-        raise RuntimeError("build the release binary and Studio assets before packaging")
+        raise RuntimeError("the release build did not produce the expected executable and Studio assets")
     archived = subprocess.check_output(["git","archive","--format=zip","--prefix=LogRation/",commit],cwd=ROOT)
-    bundle = output / ("LogRation-0.1.0-windows-preview-" + commit[:8] + ".zip")
     manifest = {"source_commit":commit,"version":"0.1.0","label":"local engineering preview","files":{}}
     board = prepare(args.overlay) if args.overlay else None
     with ZipFile(BytesIO(archived)) as source, ZipFile(bundle, "x", compression=ZIP_DEFLATED) as package:

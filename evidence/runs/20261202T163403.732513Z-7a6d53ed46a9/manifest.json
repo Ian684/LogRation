@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T163403.732513Z-7a6d53ed46a9",
+  "phase": "P13",
+  "task": "P13.2.streamed-impact-parity",
+  "started_at": "2026-12-02T16:34:03.732513+00:00",
+  "ended_at": "2026-12-02T16:34:52.907121+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "49d44f1f18b3ca1124c3841ad0e185198b4dca22",
+  "dirty_diff_sha256": "1a6ed3bc2c80ed692d9eb7158fe6e796d8d8eaa95a51fd322eb51f51da981e8f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "e26a8698101d253c25ce962f97353012ecf0a7848d872c2b35177afedf9f5806",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

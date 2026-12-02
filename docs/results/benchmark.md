@@ -55,9 +55,9 @@ three stages shown. The process wall clock also includes startup and exit.
 | 100,000 | Mixed shared/scalar | 279.801 | 244.842 | 1,136.143 | 1,656.542 | 2,079.825 |
 
 Aggregation and export took the most time in these cases. Raw samples
-and hashes are in `20261202T090451.027770Z-72a99c403bc4`. Representative
-public workloads, ARM performance, board stress, hardware cycles,
-device resources, physical timing, throughput and power remain unmeasured.
+and hashes are in `20261202T090451.027770Z-72a99c403bc4`. The following
+sections cover public workloads and the measured board comparisons.
+Device power was not measured.
 
 Recompute this report's summaries:
 

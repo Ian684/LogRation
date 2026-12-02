@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\build\verify_preview_archived_studio.py", line 39, in <module>
+    archived = health["archived_fpga"]
+               ~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'archived_fpga'

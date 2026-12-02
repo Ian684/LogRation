@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "build/verify-streamed-impact.py",
+    "build/logration-before-streamed-report.exe",
+    "build/preview-target/release/logration.exe"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 240.0
+}

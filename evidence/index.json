@@ -2205,6 +2205,41 @@
       "task": "P16.1.audit-evidence-links",
       "status": "PASS",
       "sha256": "d66c5f6c616a8e1099010fc3545faa0c61c2f1b7615ff4308a8549f259ed6cf7"
+    },
+    {
+      "run_id": "20261202T162838.417202Z-fa1ff0b27d2d",
+      "phase": "P16",
+      "task": "P16.2.archived-hardware-preview",
+      "status": "PASS",
+      "sha256": "c8d519a95923f3177716aa090be5bb695282bdb1aa69ca26b6937400d0765ee6"
+    },
+    {
+      "run_id": "20261202T162905.720799Z-eb48f919ae29",
+      "phase": "P16",
+      "task": "P16.2.packaged-hardware-browser",
+      "status": "FAIL",
+      "sha256": "4749f1342837d2c79b2c998fa2d2384f7221b75748d00954900817d6890c3bae"
+    },
+    {
+      "run_id": "20261202T163247.449002Z-f4de05c14bb9",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "8355aa13271702b1ea5387fb3ce3af752e74f13b0ff276be5366f6d1fae40b82"
+    },
+    {
+      "run_id": "20261202T163309.407884Z-323c473e6e2c",
+      "phase": "P13",
+      "task": "P13.2.arm-release-streamed-report",
+      "status": "PASS",
+      "sha256": "95b21556c6f7cbb9849d4ddd18c39fff168f3fa3bc75604e4d6d65a46b6b5867"
+    },
+    {
+      "run_id": "20261202T163403.732513Z-7a6d53ed46a9",
+      "phase": "P13",
+      "task": "P13.2.streamed-impact-parity",
+      "status": "PASS",
+      "sha256": "d84ac9f4ad1c9e57fd34397e1ec4a9ed69285eeb35237fbb3fd1b0ba17f6e207"
     }
   ]
 }
