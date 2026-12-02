@@ -384,7 +384,11 @@ async fn start(app: Arc<App>, headers: HeaderMap, request: Request, command: &'s
             .arg("--rules")
             .arg(rules_path);
         if command == "replay" {
-            child.args(["--backend", request.backend.as_deref().unwrap_or("cpu")]);
+            child.args([
+                "--backend",
+                request.backend.as_deref().unwrap_or("cpu"),
+                "--profile",
+            ]);
         }
         child
             .arg(if command == "replay" {
@@ -471,6 +475,10 @@ async fn run(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
 
 async fn impacts(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
     read(&run_path(&app, &id)?.join("impacts.json"))
+}
+
+async fn profile(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
+    read(&run_path(&app, &id)?.join("replay-profile.json"))
 }
 
 #[derive(Deserialize)]
@@ -709,6 +717,7 @@ pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
         .route("/api/jobs/{id}", get(job).delete(cancel))
         .route("/api/runs/{id}", get(run))
         .route("/api/runs/{id}/impacts", get(impacts))
+        .route("/api/runs/{id}/profile", get(profile))
         .route("/api/runs/{id}/alerts", get(alerts))
         .route("/api/runs/{id}/export", get(export))
         .route("/api/runs/{id}/export/{format}", get(export_text))

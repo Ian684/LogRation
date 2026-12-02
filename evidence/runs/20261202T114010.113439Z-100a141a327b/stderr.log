@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 167, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 115, in main
+    assert profile["events"] == 40 and profile["wall_ns"] > 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

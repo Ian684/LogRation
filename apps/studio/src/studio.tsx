@@ -24,6 +24,8 @@ type WitnessEvent = {event_id: number; ts_ms: number; source: string; event_type
 type AlertRecord = {alert: {key: AlertKey; witness_ids: number[]; backend: string};
   trigger_ts_ms?: number | null; source?: string | null};
 type AlertPage = {items: AlertRecord[]; next_offset: number | null};
+type ReplayProfile = {events: number; policies: number; wall_ns: number; read_and_normalize_ns: number;
+  configuration_ns: number; evaluation_ns: number; aggregate_and_export_ns: number};
 
 async function request<T>(url: string, config?: RequestInit): Promise<T> {
   const result = await fetch(url, config);
@@ -105,6 +107,7 @@ function Studio() {
   const [jobInputs, setJobInputs] = useState<{dataset: string; ruleIds: string[]}>();
   const [result, setResult] = useState<Export>();
   const [resultRun, setResultRun] = useState("");
+  const [profile, setProfile] = useState<ReplayProfile>();
   const [plans, setPlans] = useState<Pareto>();
   const [planInputs, setPlanInputs] = useState<typeof jobInputs>();
   const [planDraft, setPlanDraft] = useState<unknown>();
@@ -161,6 +164,16 @@ function Studio() {
     }, 150);
     return () => {ignored = true; clearTimeout(timer);};
   }, [job, jobInputs, active]);
+
+  useEffect(() => {
+    setProfile(undefined);
+    if (!resultRun) return;
+    const controller = new AbortController();
+    request<ReplayProfile>(`/api/runs/${resultRun}/profile`, {signal: controller.signal})
+      .then(value => {if (!controller.signal.aborted) setProfile(value);})
+      .catch(() => {});
+    return () => controller.abort();
+  }, [resultRun]);
 
   async function moreDatasets() {
     if (nextOffset === null) return;
@@ -376,7 +389,16 @@ function Studio() {
         {result && <dl><dt>Last replay</dt><dd><code>{resultRun}</code></dd>
           {result.impacts.policies.map(row => <div key={row.policy_id} style={{display: "contents"}}>
             <dt>{row.policy_id}</dt><dd>{row.backend_actual}</dd></div>)}</dl>}
-        <p>Studio replays use the local CPU. No FPGA throughput or timing results are available in this session.</p></section>}
+        <p>Studio replays use the local CPU. No FPGA throughput or timing results are available in this session.</p>
+        <h3>Local CPU measurements</h3>
+        {profile ? <><p>One replay · {pretty(profile.events)} events · {pretty(profile.policies)} policies · {pretty(profile.wall_ns / 1e6)} ms total</p>
+          <dl>{profile.wall_ns > 0 && <><dt>Throughput</dt><dd>{pretty(Math.round(profile.events * 1e9 / profile.wall_ns))} events/s</dd></>}
+            <dt>Read and normalize</dt><dd>{pretty(profile.read_and_normalize_ns / 1e6)} ms</dd>
+            <dt>Configure</dt><dd>{pretty(profile.configuration_ns / 1e6)} ms</dd>
+            <dt>Evaluate</dt><dd>{pretty(profile.evaluation_ns / 1e6)} ms</dd>
+            <dt>Aggregate and export</dt><dd>{pretty(profile.aggregate_and_export_ns / 1e6)} ms</dd></dl>
+          <p>Latency percentiles require repeated measurements.</p></> : <p>Run a replay to measure the local CPU pipeline.</p>}
+      </section>}
     </main>
   </>;
 }

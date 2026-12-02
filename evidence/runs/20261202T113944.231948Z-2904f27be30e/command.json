@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_openssh_background.py",
+    "--profile-release"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 240.0
+}

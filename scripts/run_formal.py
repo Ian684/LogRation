@@ -24,7 +24,7 @@ def check_source(vivado_root):
     env["RDI_CWD"] = str(directory)
     paths = ("rtl/core/state_bank.sv", "rtl/core/event_count_lane.sv", "rtl/core/policy_engine.sv",
              "rtl/stream/pack.sv", "formal/engine_formal.sv", "formal/pack_formal.sv")
-    execute([native / "xvlog.exe", "--sv", *(ROOT / path for path in paths)], directory, env)
+    execute([native / "xvlog.exe", "--sv", "--define", "FORMAL", *(ROOT / path for path in paths)], directory, env)
     print("Syntax-only: bounded checks were not run.")
     return 0
 

@@ -74,3 +74,25 @@ records stage times and input hashes. These are single profiles of
 normalized input and are kept separate from release-mode kernel
 measurements and board comparisons. Evidence
 `20261202T112821.227417Z-5983e01347d0`.
+
+## Frozen public-data release profile
+
+`python scripts/verify_openssh_background.py --profile-release` replays the
+registered OpenSSH samples on the local Windows x86-64 host. One warmup and
+five timed runs per split and CPU path, with path order alternating. The
+mixed path uses sharing when the policy allows it and scalar evaluation when
+field projection requires it. The complete alert stream, including witness
+IDs, agreed across both paths in every repetition. The profile times cover
+input reading through report writing. Process times are retained separately.
+
+| Split (10,000 events each) | CPU path | Median wall time (ms) | Maximum (ms) |
+|---|---|---:|---:|
+| Tuning | Scalar | 172.863 | 187.637 |
+| Tuning | Mixed | 173.824 | 313.322 |
+| Held out | Scalar | 140.755 | 143.099 |
+| Held out | Mixed | 130.965 | 145.073 |
+
+Five samples per cell support descriptive timings. The sample maximum is
+shown instead of interpreting a tail percentile. Raw timings and input hashes
+are in `20261202T113944.231948Z-2904f27be30e`. Physical ARM and FPGA timings
+remain unavailable.

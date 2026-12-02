@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T114143.699100Z-31957e30a69e",
+  "phase": "P10",
+  "task": "P10.3-coverage-source-syntax",
+  "started_at": "2026-12-02T11:41:43.699100+00:00",
+  "ended_at": "2026-12-02T11:41:44.682073+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "cd88cb562d03b84dc543f001011b76f6c77fdbca",
+  "dirty_diff_sha256": "4c392930315042916ee3d90e1239db9b4febc85467ddf267031e7c44623c05c7",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a0d138fdedbd32ef0c799e006200aca7797b7b346e81d5ca3a44f8ed3df7cf",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

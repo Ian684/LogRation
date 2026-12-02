@@ -1,0 +1,6 @@
+   Compiling ryu v1.0.23
+   Compiling form_urlencoded v1.2.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum v0.8.9
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `release` profile [optimized] target(s) in 6.93s

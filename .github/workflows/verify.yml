@@ -56,6 +56,16 @@ jobs:
       - run: python3 scripts/run_rtl.py --syntax-only
       - run: python3 scripts/run_rtl.py --full
       - run: python3 scripts/run_rtl.py --mutations
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rtl-coverage-and-witnesses
+          retention-days: 30
+          path: |
+            build/rtl/*/coverage-*.dat
+            build/rtl/*/coverage-*/*.sv
+            build/rtl/*/vectors.txt
+            build/rtl/*/failure.vcd
   formal:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -74,3 +84,12 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$name" -C "$RUNNER_TEMP"
           printf '%s\n' "$RUNNER_TEMP/oss-cad-suite/bin" >> "$GITHUB_PATH"
       - run: python3 -u scripts/run_formal.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: formal-logs-and-traces
+          retention-days: 30
+          path: |
+            build/formal/*/logfile.txt
+            build/formal/*/status
+            build/formal/*/engine_0/*.vcd

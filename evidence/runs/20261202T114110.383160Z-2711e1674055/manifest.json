@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T114110.383160Z-2711e1674055",
+  "phase": "P14",
+  "task": "P14.4-measured-replay-edge",
+  "started_at": "2026-12-02T11:41:10.383160+00:00",
+  "ended_at": "2026-12-02T11:41:14.075148+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "cd88cb562d03b84dc543f001011b76f6c77fdbca",
+  "dirty_diff_sha256": "52be05e5a53a923a1866b792467056a012acc07e38c377da4d65219699f1a3d3",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "fe54f6b538afb99a09c8d65931ff213323bbe113ae708cf09ff079719b686f7b",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

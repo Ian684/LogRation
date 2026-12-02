@@ -77,12 +77,14 @@ module tb_top;
     endtask
 
     task automatic check_batch(input int size, input int first);
+        int event_id;
         write_reg(`REG_BATCH_EVENTS, 32'(size), 4'hf, 0);
         write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
         for (int idx = 0; idx < size; idx++) begin
-            event_record(64'(first + idx), 64'(first + idx), idx == size - 1);
-            read_beat(64'(first + idx), 0);
-            read_beat(first + idx == 1 ? 64'd0 : 64'hffffffff, idx == size - 1);
+            event_id = first + idx;
+            event_record(64'(event_id), 64'(event_id), idx == size - 1);
+            read_beat(64'(event_id), 0);
+            read_beat(event_id == 1 ? 64'd0 : 64'hffffffff, idx == size - 1);
         end
         $display("AXI batch passed size=%0d first_event=%0d seed=3cf013d5", size, first);
     endtask

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T113938.686488Z-f84b9d940df9",
+  "phase": "P14",
+  "task": "P14.3-measured-hardware-screen",
+  "started_at": "2026-12-02T11:39:38.686488+00:00",
+  "ended_at": "2026-12-02T11:39:40.750904+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "cd88cb562d03b84dc543f001011b76f6c77fdbca",
+  "dirty_diff_sha256": "2011d3b526a23f862c0d68c6e2e69d26e51062422476aea3a97a84a823d4fb62",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "10a764137f59e231ed0670213d1f8508c07c5c9cb2f0f23111a7b07cf7ecd951",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

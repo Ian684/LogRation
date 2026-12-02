@@ -39,6 +39,18 @@ module event_count_lane #(
         .write_slot(head[group_id]), .timestamp(timestamp), .previous(oldest)
     );
 
+`ifdef FORMAL
+    // Job configuration is fixed by the engine harness until clear.
+    for (genvar group = 0; group < G; group++) begin : state_bounds
+        always @(posedge clk) begin
+            if (rst_n && !clearing && !clear) begin
+                assert(count[group] <= k);
+                assert(CW'(head[group]) < k);
+            end
+        end
+    end
+`endif
+
     always_ff @(posedge clk) begin
         if (!rst_n || clear) begin
             clearing <= 1'b1;

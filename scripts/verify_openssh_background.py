@@ -1,8 +1,9 @@
 """Map and replay the frozen Loghub OpenSSH samples without exporting raw logs."""
 
+import argparse
 from collections import Counter, defaultdict, deque
 from datetime import datetime, timezone
-from hashlib import file_digest
+from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import re
 import subprocess
 import tarfile
 import tempfile
+from time import perf_counter_ns
 
 from evidence import ROOT
 import oracle
@@ -56,7 +58,42 @@ def expected(events, candidate, settings):
     return alerts
 
 
+def profile_runs(binary, work, name, dataset, rules, policies):
+    reference = None
+    for repetition in range(6):
+        for scalar in (True, False) if repetition % 2 == 0 else (False, True):
+            backend = "scalar" if scalar else "mixed"
+            output = work / f"{name}-profile-{repetition}-{backend}"
+            argv = [binary, "benchmark", "--dataset", dataset, "--rules", rules,
+                    "--policies", policies, "--out", output]
+            if scalar:
+                argv.append("--scalar")
+            started = perf_counter_ns()
+            subprocess.run(argv, cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            elapsed = perf_counter_ns() - started
+            profile = json.loads((output / "replay-profile.json").read_bytes())
+            digest = sha256()
+            with (output / "alerts.jsonl").open(encoding="utf-8") as stream:
+                for line in stream:
+                    row = json.loads(line)
+                    row["alert"].pop("backend")
+                    row["alert"].pop("run_id")
+                    digest.update(json.dumps(row, sort_keys=True).encode() + b"\n")
+            checksum = digest.hexdigest()
+            if reference is None:
+                reference = checksum
+            if checksum != reference:
+                raise AssertionError("alert sequence differs across CPU paths or repetitions")
+            print(json.dumps({"split": name, "backend": backend, "sample": repetition,
+                              "warmup": repetition == 0, "build": "release", "process_wall_ns": elapsed,
+                              "canonical_alert_stream_sha256": checksum, "profile": profile}), flush=True)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile-release", action="store_true",
+                        help="Also record one warmup and five release-mode measurements per split and CPU path")
+    args = parser.parse_args()
     manifest = json.loads((ROOT / "datasets/manifests/loghub-openssh-v8.json").read_bytes())
     archive = ROOT / "datasets/cache" / manifest["file"]
     with archive.open("rb") as stream:
@@ -76,8 +113,12 @@ def main():
                 if all(len(rows) == selection["records_per_split"] for rows in samples.values()):
                     break
     assert all(len(rows) == selection["records_per_split"] for rows in samples.values())
-    subprocess.run(["cargo", "build", "--offline", "--locked", "-p", "logration"], cwd=ROOT, check=True)
-    binary = ROOT / "target/debug" / ("logration.exe" if os.name == "nt" else "logration")
+    argv = ["cargo", "build", "--offline", "--locked", "-p", "logration"]
+    if args.profile_release:
+        argv.append("--release")
+    subprocess.run(argv, cwd=ROOT, check=True)
+    build = "release" if args.profile_release else "debug"
+    binary = ROOT / "target" / build / ("logration.exe" if os.name == "nt" else "logration")
     work = Path(tempfile.mkdtemp(prefix="openssh-background-", dir=ROOT / "build"))
     settings = manifest["experiment"]
     rules = work / "rules.json"
@@ -162,6 +203,8 @@ def main():
                                         "pareto": [{k: plan[k] for k in ("mask", "retained", "hot_bytes")}
                                                    for plan in optimized["pareto"]] },
                           "local_artifacts": work.relative_to(ROOT).as_posix()}))
+        if args.profile_release:
+            profile_runs(binary, work, name, normalized, rules, policy_path)
 
 
 if __name__ == "__main__":

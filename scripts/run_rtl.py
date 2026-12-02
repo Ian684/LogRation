@@ -157,7 +157,7 @@ def verify_cpu_vectors(path, binary, p, g):
 
 
 def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOURCES,
-                   cpu_binary=None, vectors_only=False):
+                   cpu_binary=None, vectors_only=False, trace=False):
     p, g, k = profile
     bench = ROOT / "simulation" / "tb_engine.sv"
     bench_top = ROOT / "simulation" / "tb_top.sv"
@@ -175,10 +175,15 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOU
             execute([verilator, "--lint-only", "--timing", "--top-module", "tb_engine",
                      *options, *sources, bench, bench_top], scratch)
             return
-        execute([verilator, "--binary", "--timing", "--top-module", "tb_engine", *options, *sources, bench],
-                scratch)
+        flags = (["--coverage-line"] if full else []) + (["--trace"] if trace else [])
+        execute([verilator, "--binary", "--timing", "--top-module", "tb_engine", *flags,
+                 *options, *sources, bench], scratch)
         binary = "Vtb_engine.exe" if os.name == "nt" else "Vtb_engine"
-        output = execute([scratch / "obj_dir" / binary], scratch, engine=True)
+        arguments = ["+trace"] if trace else []
+        output = execute([scratch / "obj_dir" / binary, *arguments], scratch, engine=True)
+        if full:
+            execute(["verilator_coverage", "--annotate", "coverage-engine", "coverage.dat"], scratch)
+            (scratch / "coverage.dat").rename(scratch / "coverage-engine.dat")
     elif vivado_root:
         native, env = xilinx_environment(vivado_root)
         env["RDI_CWD"] = str(scratch)
@@ -198,10 +203,13 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOU
         raise RuntimeError("RTL testbench did not report a valid passing receipt")
     if p == 32:
         if verilator:
-            execute([verilator, "--binary", "--timing", "--top-module", "tb_top",
+            execute([verilator, "--binary", "--timing", "--top-module", "tb_top", *flags,
                      f"-I{RTL}", *sources, bench_top], scratch)
             binary = "Vtb_top.exe" if os.name == "nt" else "Vtb_top"
             top = execute([scratch / "obj_dir" / binary], scratch)
+            if full:
+                execute(["verilator_coverage", "--annotate", "coverage-top", "coverage.dat"], scratch)
+                (scratch / "coverage.dat").rename(scratch / "coverage-top.dat")
         else:
             execute([native / "xelab.exe", "work.tb_top", "--snapshot", "tb_top",
                      "--log", scratch / "xelab_top.log"], scratch, env)
@@ -218,7 +226,8 @@ def verify_mutations(root, vivado_root, syntax_only):
         scratch = Path(tempfile.mkdtemp(prefix=f"mutation-{name}-", dir=root))
         print(f"Mutation {name}, raw artifacts: {scratch.relative_to(ROOT)}", flush=True)
         try:
-            verify_profile(profile, scratch, False, vivado_root, syntax_only, mutated_sources(name, scratch))
+            verify_profile(profile, scratch, False, vivado_root, syntax_only,
+                           mutated_sources(name, scratch), trace=True)
         except EngineMismatch:
             print(f"Mutation {name}: detected by the engine oracle", flush=True)
         else:

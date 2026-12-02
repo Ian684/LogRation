@@ -30,6 +30,10 @@ module tb_engine;
         .out_id(result_id), .alerts(alerts)
     );
     initial begin
+        if ($test$plusargs("trace")) begin
+            $dumpfile("failure.vcd");
+            $dumpvars(0, tb_engine);
+        end
         repeat (3) @(negedge clk);
         rst_n = 1;
         fd = $fopen("vectors.txt", "r");
@@ -50,8 +54,10 @@ module tb_engine;
                 valid = 1;
                 @(negedge clk); valid = 0;
                 while (!out_valid) @(negedge clk);
-                if (alerts !== P'(expected) || result_id !== id)
+                if (alerts !== P'(expected) || result_id !== id) begin
+                    if ($test$plusargs("trace")) $dumpflush;
                     $fatal(1, "mismatch row %d: id %h/%h mask %h/%h", total, result_id, id, alerts, expected);
+                end
                 total = total+1;
             end
             jobs = jobs+1;

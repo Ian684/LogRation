@@ -20,6 +20,7 @@ witness generation.
 | GET or DELETE /api/jobs/{id} | Inspect or cancel a running job |
 | GET /api/runs/{id} | Completed replay metadata or optimization result |
 | GET /api/runs/{id}/impacts | Replay impact report |
+| GET /api/runs/{id}/profile | Completed replay wall time and stage timings in nanoseconds |
 | GET /api/runs/{id}/alerts | Replay alerts with trigger time, source and witness event IDs |
 | POST /api/runs/{id}/witnesses | Minimize a lost alert using `policy_id` and `key` |
 | GET /api/runs/{id}/witnesses/{witness} | Read a saved witness |

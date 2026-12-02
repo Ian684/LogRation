@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:37:00Z.
+- Last update (UTC): 2026-12-02T11:42:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -46,3 +46,8 @@
 - The board gate now has a read-only SSH runtime doctor. Command construction tests passed (20261202T112844.696135Z-c2ce85dd2b98). No board is configured or contacted (20261202T112750.494428Z-66155398afc6).
 - Hosted verification at adda36a passed all four jobs, including both 64-cycle formal harnesses with the expanded clear and group coverage (run 46871830304, formal job 143427719932). Directed sequential AXI batches of 1, 7, 64 and 1024 records now use fixed-seed input gaps and output stalls; local syntax passed (20261202T113548.549768Z-4aca2f883326). Hosted simulation of the new cases and ARMv7 emulation remain pending.
 - The alert timeline API and Studio display UTC trigger time, source and witness event IDs from actual replays. Older runs can omit trigger metadata. Added local witness field inspection and explicit optimizer budget outcomes. Live HTTP and 15 Edge cases passed, including real work cancellation and timeline pagination (20261202T113548.548765Z-2e9994a68a3f, 20261202T113659.230278Z-0404db3e87b6). The full locked Rust workspace tests, Clippy and Studio production build passed.
+- G07 x86-64 baseline passed. On the frozen OpenSSH splits, 20 timed release-mode runs and four warmups agreed on alert streams across scalar and mixed paths. Held-out medians were 140.755 ms scalar and 130.965 ms mixed. No same-board performance measurement exists. Evidence 20261202T113944.231948Z-2904f27be30e.
+- G14 CPU acceptance passed with 16 actual Edge scenarios. The hardware screen reports measured CPU throughput for the real replay and records FPGA as blocked. The first test assumed a combined fixture count for the Windows-only import. The corrected rerun compares the profile count to the imported dataset's catalog count (20261202T114010.113439Z-100a141a327b, 20261202T114110.383160Z-2711e1674055).
+- OSV checked 73 locked registry crates and npm registry audit checked the Studio lockfile. Both returned zero matching advisories (20261202T114144.195906Z-4d35fc67bdb8, 20261202T114011.441976Z-36249cf741cc). Original-code license choice is pending.
+- G10 regression run 46873166620 matched all engine vectors but Verilator rejected six width warnings in the expanded AXI testbench. The event ID is now computed at its native width before widening. The next CI run also records coverage, mutation traces and explicit ring count/head assertions.
+- Windows engineering preview for source cd88cb56 verified archive CRC, 162 member hashes, packaged doctor, benchmark and reports (20261202T113826.573472Z-64bd023a4d61). It is retained under build/deliverables. The formal release candidate remains blocked.

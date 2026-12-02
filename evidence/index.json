@@ -1029,6 +1029,167 @@
       "task": "P10.2-formal-clear-syntax",
       "status": "PASS",
       "sha256": "aa036ad3a940091c7b68af46e116ad442641e2bd7f292554a2ba510ee42ba883"
+    },
+    {
+      "run_id": "20261202T113015.637607Z-9855445a799c",
+      "phase": "P16",
+      "task": "P16.2-windows-release-build",
+      "status": "PASS",
+      "sha256": "b1c3c559ce2f364620ab36900d32db957f84679f84f181f9422a4e5365ce5772"
+    },
+    {
+      "run_id": "20261202T113342.556190Z-4efb7164ff76",
+      "phase": "P14",
+      "task": "P14.3-alert-timeline-studio",
+      "status": "PASS",
+      "sha256": "1cf3f3b0e5f26e9c69f4ba1e8404cf5f15cbf13fc99f355a54d0a3d0497a87dc"
+    },
+    {
+      "run_id": "20261202T113346.393821Z-604b285d37ff",
+      "phase": "P14",
+      "task": "P14.3-alert-timeline-cli",
+      "status": "FAIL",
+      "sha256": "0eacc069a3354245ae7c3bdcf31de8afb7fd8b43489849021d35ee4449f1dab0"
+    },
+    {
+      "run_id": "20261202T113400.326920Z-784b608e36c4",
+      "phase": "P14",
+      "task": "P14.3-alert-timeline-cli",
+      "status": "FAIL",
+      "sha256": "a4624e7917d9c964935d934de4b4aa2c39afc32d8f66c13b9b4a4eb36714d069"
+    },
+    {
+      "run_id": "20261202T113427.325110Z-8359b91b971c",
+      "phase": "P14",
+      "task": "P14.3-alert-timeline-cli",
+      "status": "PASS",
+      "sha256": "1a510674cdbb827a982ce126eb78565281d5911dda59921ebdca2bcb88181c49"
+    },
+    {
+      "run_id": "20261202T113456.842182Z-e3c8a248b0a1",
+      "phase": "P14",
+      "task": "P14.4-alert-timeline-edge",
+      "status": "PASS",
+      "sha256": "28fbe9eb8ff0f2ad2a763fca5147d143e999db6873ec4d1da0d6c591668fb6f4"
+    },
+    {
+      "run_id": "20261202T113548.548765Z-2e9994a68a3f",
+      "phase": "P14",
+      "task": "P14",
+      "status": "PASS",
+      "sha256": "81294aeeb2f617c597f9466f7d2a78feb931244f922a99240e938809c9ecd2b5"
+    },
+    {
+      "run_id": "20261202T113548.549768Z-4aca2f883326",
+      "phase": "P10",
+      "task": "P10.1-axi-batch-syntax",
+      "status": "PASS",
+      "sha256": "d4df6a29af1239f9e6029223466bd77aeb25622638505cbbecff7403cd6a8344"
+    },
+    {
+      "run_id": "20261202T113633.831660Z-14e749ef5592",
+      "phase": "P14",
+      "task": "P14.3-studio-build",
+      "status": "PASS",
+      "sha256": "0c1c7c662ec5d8a477415a80301f2921facd46782c50c4772d8cbc030aafcda0"
+    },
+    {
+      "run_id": "20261202T113638.446376Z-75ed6b9007d5",
+      "phase": "P15",
+      "task": "P15.1-current-software",
+      "status": "PASS",
+      "sha256": "6a2b620e54cb1373e17bb8bd09f616205e85b23021c9aa10186b03ae566312c5"
+    },
+    {
+      "run_id": "20261202T113659.230278Z-0404db3e87b6",
+      "phase": "P14",
+      "task": "P14.4-current-edge",
+      "status": "PASS",
+      "sha256": "150a7d4c1a7fc63e1d00e00c06b908ce3df0e25e92442e6be622b637034b4483"
+    },
+    {
+      "run_id": "20261202T113659.889852Z-d7556977ca0d",
+      "phase": "P15",
+      "task": "P15.1-current-clippy",
+      "status": "PASS",
+      "sha256": "e6912bcd98a537bb76aefb63635ac315945d8fd76fd5e7ed6e35347a545b678c"
+    },
+    {
+      "run_id": "20261202T113813.342230Z-54578f3e91f4",
+      "phase": "P16",
+      "task": "P16.2-current-release-build",
+      "status": "PASS",
+      "sha256": "cade7bc61a2a3db0f742875b044ca4dfa0edf8edbaef8e168a674e381d1b23ad"
+    },
+    {
+      "run_id": "20261202T113826.573472Z-64bd023a4d61",
+      "phase": "P16",
+      "task": "P16.2-current-windows-preview",
+      "status": "PASS",
+      "sha256": "922c053eb09df1112b7065ffb18da8f5606df767e3136161c65c2e5255c7315e"
+    },
+    {
+      "run_id": "20261202T113938.686488Z-f84b9d940df9",
+      "phase": "P14",
+      "task": "P14.3-measured-hardware-screen",
+      "status": "PASS",
+      "sha256": "7fa86d5808f9af9f9c3d32605fce5235e165d52dc404296514dd3a75671d2d45"
+    },
+    {
+      "run_id": "20261202T113944.075513Z-3a1ec671a4d4",
+      "phase": "P14",
+      "task": "P14.3-profile-cli",
+      "status": "PASS",
+      "sha256": "5ed22d82cab30c894f99a25b0c76598159753226d78522d527e0dcaebb01d95b"
+    },
+    {
+      "run_id": "20261202T113944.231948Z-2904f27be30e",
+      "phase": "P07",
+      "task": "P07.2-frozen-openssh-release-profiler",
+      "status": "PASS",
+      "sha256": "9d5f730be4f3b7712192897e5a8c3e7437e6ba60f1bf98872e924e2376fe5ab9"
+    },
+    {
+      "run_id": "20261202T114010.113439Z-100a141a327b",
+      "phase": "P14",
+      "task": "P14.4-measured-replay-edge",
+      "status": "FAIL",
+      "sha256": "3daecc0f4d2af294721b8945a6b40527b9cd355e76ead78601176eeec41fef9e"
+    },
+    {
+      "run_id": "20261202T114011.441976Z-36249cf741cc",
+      "phase": "P15",
+      "task": "P15.2-npm-registry-audit",
+      "status": "PASS",
+      "sha256": "d9c54351dbd68d0c9cefc456f51c3598d55bbd4c4fbe5ddd99aee01197a6e0ba"
+    },
+    {
+      "run_id": "20261202T114110.383160Z-2711e1674055",
+      "phase": "P14",
+      "task": "P14.4-measured-replay-edge",
+      "status": "PASS",
+      "sha256": "d507f30971284558288bd1d26376be94d1045f07b07ed05492fdc8baa92c69d9"
+    },
+    {
+      "run_id": "20261202T114110.411160Z-fb07f75ccbac",
+      "phase": "P10",
+      "task": "P10.2-state-bound-syntax",
+      "status": "PASS",
+      "sha256": "8b49a458483e2615f59b4ddd839a4461c92416ce67bea9f8fe62c76aded93a12"
+    },
+    {
+      "run_id": "20261202T114143.699100Z-31957e30a69e",
+      "phase": "P10",
+      "task": "P10.3-coverage-source-syntax",
+      "status": "PASS",
+      "sha256": "cc280362ac394fb2e00d01ea3bed69bd9fa60f0bcbcf54692eb85b09ea8a1856"
+    },
+    {
+      "run_id": "20261202T114144.195906Z-4d35fc67bdb8",
+      "phase": "P15",
+      "task": "P15.2-rust-lock-advisory-audit",
+      "status": "PASS",
+      "sha256": "922b19f80835f5a1798299087be1541d7c19455017bf48b5fa470a13433b9261"
     }
   ]
 }

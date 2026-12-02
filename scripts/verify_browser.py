@@ -110,6 +110,15 @@ def main():
             screenshot = work / "impact.png"
             page.screenshot(path=screenshot, full_page=True)
 
+            page.get_by_role("button", name="Hardware", exact=True).click()
+            profile = page.request.get(endpoint + f"/api/runs/{run_id}/profile").json()
+            catalog = page.request.get(endpoint + "/api/datasets").json()
+            actual_dataset = next(item for item in catalog["items"] if item["id"] == dataset_id)
+            assert profile["events"] == actual_dataset["records"] > 0 and profile["wall_ns"] > 0
+            throughput = round(profile["events"] * 1_000_000_000 / profile["wall_ns"])
+            expect(page.get_by_text(f"{throughput:,} events/s", exact=True)).to_be_visible()
+            checks.append("hardware screen shows measured CPU throughput from the real run")
+
             page.get_by_role("button", name="Optimizer", exact=True).click()
             page.get_by_label("Maximum hot bytes", exact=True).fill("0")
             page.get_by_role("button", name="Find policies", exact=True).click()

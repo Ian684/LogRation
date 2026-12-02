@@ -10,6 +10,13 @@ available on the development machine, validated by a fresh offline
 serde_json, clap, SHA-2, Axum, Tokio, React and React DOM. Rust compiler,
 Node, npm and Vite are development tools.
 
+On 2026-12-02 the [OSV public advisory API](https://google.github.io/osv.dev/post-v1-querybatch/)
+returned no matching advisories for the 73 registry packages in Cargo.lock.
+The npm registry audit returned zero advisories for the Studio lockfile.
+These results describe the locked versions and advisory databases at the
+time of the checks. Raw outputs are `20261202T114144.195906Z-4d35fc67bdb8`
+and `20261202T114011.441976Z-36249cf741cc`.
+
 LANL's data waiver and citation appear in
 [the official dataset documentation](https://csr.lanl.gov/data/cyber1/).
 The tracked public preview contains three rows from that page. Its
