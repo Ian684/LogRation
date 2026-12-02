@@ -19,6 +19,11 @@ type Catalog = {items: Dataset[]; next_offset: number | null};
 type Rule = {rule_id: string; predicate: object; group_by?: string[];
   correlation?: {window_ms: number; threshold: number}};
 type Job = {id: string; status: string};
+type WitnessEvent = {event_id: number; ts_ms: number; source: string; event_type: string;
+  fields: Record<string, unknown>};
+type AlertRecord = {alert: {key: AlertKey; witness_ids: number[]; backend: string};
+  trigger_ts_ms?: number | null; source?: string | null};
+type AlertPage = {items: AlertRecord[]; next_offset: number | null};
 
 async function request<T>(url: string, config?: RequestInit): Promise<T> {
   const result = await fetch(url, config);
@@ -35,6 +40,54 @@ const utc = (value: number | null) => {
 };
 const post = (data: unknown) => ({method: "POST", headers: {"Content-Type": "application/json"},
   body: JSON.stringify(data)});
+
+function predicateFields(predicate: object): string[] {
+  return Object.entries(predicate).flatMap(([operator, operand]) => {
+    if (operator === "always") return [];
+    if (operator === "and" || operator === "or") return (operand as object[]).flatMap(predicateFields);
+    if (operator === "not" || operator === "ascii_fold") return predicateFields(operand as object);
+    return typeof operand[0] === "string" ? [operand[0]] : [];
+  });
+}
+
+function AlertTimeline({run, policy, baseline, rule}: {run: string; policy: string; baseline: string; rule: string}) {
+  const [showBaseline, setShowBaseline] = useState(false);
+  const [offset, setOffset] = useState(0);
+  const [page, setPage] = useState<AlertPage>();
+  const [error, setError] = useState("");
+  const limit = 20;
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setPage(undefined);
+    setError("");
+    const query = new URLSearchParams({policy: showBaseline ? baseline : policy,
+      offset: String(offset), limit: String(limit)});
+    if (rule) query.set("rule", rule);
+    request<AlertPage>(`/api/runs/${run}/alerts?${query}`, {signal: controller.signal})
+      .then(value => {if (!controller.signal.aborted) setPage(value);})
+      .catch(reason => {if (!controller.signal.aborted) setError(String(reason.message));});
+    return () => controller.abort();
+  }, [run, policy, baseline, rule, showBaseline, offset]);
+
+  return <section aria-label="Alert timeline"><h3>Alert timeline</h3>
+    {policy !== baseline && <label><input type="checkbox" checked={showBaseline} onChange={event => {
+      setShowBaseline(event.target.checked); setOffset(0);
+    }}/> Show baseline alerts</label>}
+    {error ? <p role="alert">{error}</p> : !page ? <p role="status">Loading alerts…</p> :
+      page.items.length === 0 ? <p>No alerts match this selection.</p> : <>
+        <div className="table-scroll"><table><thead><tr><th>Triggered (UTC)</th><th>Rule</th><th>Source</th>
+          <th>Event</th><th>Witness event IDs</th></tr></thead>
+          <tbody>{page.items.map(item => <tr key={JSON.stringify(item.alert.key)}>
+            <td>{utc(item.trigger_ts_ms ?? null)}</td><td>{item.alert.key.rule_id}</td>
+            <td>{item.source ?? "Unavailable"}</td><td>{item.alert.key.trigger_event_id}</td>
+            <td>{item.alert.witness_ids.join(", ")}</td></tr>)}</tbody></table></div>
+        <p>Alerts {offset + 1}–{offset + page.items.length}</p>
+        <button disabled={!offset} onClick={() => setOffset(offset - limit)}>Previous alerts</button>{" "}
+        <button disabled={page.next_offset === null} onClick={() => setOffset(page.next_offset ?? offset)}>Next alerts</button>
+      </>}
+  </section>;
+}
 
 function Studio() {
   const [data, setData] = useState<Dataset>();
@@ -63,7 +116,7 @@ function Studio() {
   const [visiblePolicy, setVisiblePolicy] = useState("candidate");
   const [ruleFilter, setRuleFilter] = useState("");
   const [selected, setSelected] = useState<AlertKey>();
-  const [witness, setWitness] = useState<{id: string; witness: {events: {event_id: number}[];
+  const [witness, setWitness] = useState<{id: string; witness: {events: WitnessEvent[];
     one_minimal: boolean; global_minimal: boolean}}>();
   const [copyStatus, setCopyStatus] = useState("");
   const active = job?.status === "running" || job?.status === "canceling";
@@ -254,6 +307,8 @@ function Studio() {
             setSelectedRules(current => checked ? [...current, rule.rule_id] : current.filter(id => id !== rule.rule_id));
           }}/>{rule.rule_id}</label>
           <details><summary>Rule details</summary>
+          <p>Supported · {result?.impacts.policies[0]?.per_rule[rule.rule_id]?.baseline ?? "—"} baseline alerts</p>
+          <p>Fields · {[...new Set([...predicateFields(rule.predicate), ...(rule.group_by ?? [])])].join(", ") || "None"}</p>
           {rule.correlation && <p>At least {rule.correlation.threshold} matches in {rule.correlation.window_ms} ms</p>}
           <pre>{JSON.stringify(rule.predicate, null, 2)}</pre></details></div>)}</section>
       </div>}
@@ -271,12 +326,14 @@ function Studio() {
             <tbody>{Object.entries(impactRow.per_rule).map(([name, value]) =>
               <tr key={name}><th>{name}</th><td>{value.lost.length}</td><td>{value.retained}</td>
                 <td>{value.new.length}</td><td>{value.witness_drift.length}</td></tr>)}</tbody></table>
-          <h3>Lost alert evidence</h3>
           <label>Rule <select value={ruleFilter} onChange={event => {
             setRuleFilter(event.target.value); setSelected(undefined); setWitness(undefined);
           }}><option value="">All rules</option>
             {Object.keys(impactRow.per_rule).map(rule => <option key={rule}>{rule}</option>)}
           </select></label>
+          <AlertTimeline key={JSON.stringify([resultRun, visiblePolicy, ruleFilter])} run={resultRun}
+            policy={visiblePolicy} baseline={result.impacts.policies[0].policy_id} rule={ruleFilter}/>
+          <h3>Lost alert evidence</h3>
           {lostKeys.length === 0 ? <p>No lost keys match this selection.</p> :
             <div className="lost">{lostKeys.map(key => <button key={JSON.stringify(key)}
               onClick={() => {setSelected(key); setWitness(undefined);}}>{key.rule_id} · event {key.trigger_event_id}</button>)}</div>}
@@ -284,6 +341,12 @@ function Studio() {
             <button onClick={inspectWitness}>Minimize witness</button></>}
           {witness && <><p>Events {witness.witness.events.map(item => item.event_id).join(", ")} ·
             {witness.witness.global_minimal ? " global minimum" : witness.witness.one_minimal ? " single-event minimal" : " search bounded"}</p>
+            <details><summary>Show local witness event fields</summary>
+              {witness.witness.events.map(event => <div key={event.event_id}>
+                <p>Event {event.event_id} · {event.source} · {event.event_type} · {utc(event.ts_ms)}</p>
+                <pre>{JSON.stringify(event.fields, null, 2)}</pre>
+              </div>)}
+            </details>
             <a href={`/api/runs/${resultRun}/witnesses/${witness.id}`} download="witness.json">Download witness</a>
             <p><button onClick={copyWitnessCommand}>Copy replay command</button></p>
             <span role="status">{copyStatus}</span>
@@ -298,7 +361,9 @@ function Studio() {
             value={maximumBytes} onChange={event => setMaximumBytes(event.target.value)}/></label>
           <button className="primary" disabled={active || !data || !selectedRules.length || !validBudget || !(minimum >= 0 && minimum <= 100)}
             onClick={() => submit("optimization")}>Find policies</button></div>
-        {plans && <><p>{planInputs?.dataset} · {plans.result.evaluated} evaluated · {plans.result.outcome}</p>
+        {plans && <><p>{planInputs?.dataset} · {plans.result.evaluated} evaluated · {plans.result.outcome}
+          {plans.result.optimum_proven ? " · exact optimum" : " · optimum unproven"}
+          {plans.result.timed_out ? " · timed out" : ""}{plans.result.budget_exhausted ? " · evaluation budget exhausted" : ""}</p>
           {plans.result.pareto.length === 0 ? <p>No feasible policy in the evaluated set.</p> :
             <table><thead><tr><th>Hot bytes</th><th>Retained alerts</th><th>New alerts</th><th>Policy</th></tr></thead>
               <tbody>{plans.result.pareto.map(plan => <tr key={plan.mask}><td>{pretty(plan.hot_bytes)}</td>
@@ -308,6 +373,9 @@ function Studio() {
           {planDraft != null && <pre>{JSON.stringify(planDraft, null, 2)}</pre>}</>}
       </section>}
       {tab === "Hardware" && <section><h2>Hardware availability</h2><p>FPGA status · {capability}</p>
+        {result && <dl><dt>Last replay</dt><dd><code>{resultRun}</code></dd>
+          {result.impacts.policies.map(row => <div key={row.policy_id} style={{display: "contents"}}>
+            <dt>{row.policy_id}</dt><dd>{row.backend_actual}</dd></div>)}</dl>}
         <p>Studio replays use the local CPU. No FPGA throughput or timing results are available in this session.</p></section>}
     </main>
   </>;

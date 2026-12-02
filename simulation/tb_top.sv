@@ -16,6 +16,8 @@ module tb_top;
     logic s_axis_tvalid = 0, s_axis_tlast = 0, s_axis_tready;
     logic m_axis_tvalid, m_axis_tlast, m_axis_tready = 0;
     logic [31:0] readback;
+    logic [31:0] random_state = 32'h3cf013d5;
+    bit stagger = 0;
     always #5 aclk = ~aclk;
     logration_top #(.P(32), .G(64), .KMAX(8), .BUILD_ID(64'h123456789abcdef0)) dut (.*);
 
@@ -41,27 +43,48 @@ module tb_top;
     endtask
 
     task automatic beat(input logic [63:0] payload, input logic last);
+        if (stagger) repeat (gap()) @(negedge aclk);
         @(negedge aclk); s_axis_tdata = payload; s_axis_tlast = last; s_axis_tvalid = 1;
         do @(posedge aclk); while (!s_axis_tready);
         @(negedge aclk); s_axis_tvalid = 0;
     endtask
 
-    task automatic event_record(input logic [63:0] id, input logic [63:0] ts);
+    function automatic int gap();
+        random_state ^= random_state << 13;
+        random_state ^= random_state >> 17;
+        random_state ^= random_state << 5;
+        return int'(random_state[2:0]);
+    endfunction
+
+    task automatic event_record(input logic [63:0] id, input logic [63:0] ts, input logic last = 1);
         beat(id, 0);
         beat(ts, 0);
         beat(64'h100000000, 0);
-        beat(64'hffffffff, 1);
+        beat(64'hffffffff, last);
     endtask
 
     task automatic read_beat(input logic [63:0] expected, input logic last);
         while (!m_axis_tvalid) @(negedge aclk);
-        repeat (4) begin
+        repeat (stagger ? gap() : 4) begin
             @(negedge aclk);
             if (!m_axis_tvalid || m_axis_tdata !== expected || m_axis_tlast !== last ||
                 m_axis_tkeep !== 8'hff) $fatal(1,"unstable or incorrect output data %h/%h",m_axis_tdata,expected);
         end
+        if (!m_axis_tvalid || m_axis_tdata !== expected || m_axis_tlast !== last ||
+            m_axis_tkeep !== 8'hff) $fatal(1,"incorrect output before transfer %h/%h",m_axis_tdata,expected);
         m_axis_tready = 1;
         @(negedge aclk); m_axis_tready = 0;
+    endtask
+
+    task automatic check_batch(input int size, input int first);
+        write_reg(`REG_BATCH_EVENTS, 32'(size), 4'hf, 0);
+        write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
+        for (int idx = 0; idx < size; idx++) begin
+            event_record(64'(first + idx), 64'(first + idx), idx == size - 1);
+            read_beat(64'(first + idx), 0);
+            read_beat(first + idx == 1 ? 64'd0 : 64'hffffffff, idx == size - 1);
+        end
+        $display("AXI batch passed size=%0d first_event=%0d seed=3cf013d5", size, first);
     endtask
 
     task automatic expect_error(input logic [31:0] expected);
@@ -126,11 +149,33 @@ module tb_top;
         beat(8, 0); beat(0, 0); beat(64'h200000000, 0);
         expect_error(`ERR_BAD_FRAME);
         if (s_axis_tready) $fatal(1,"input still ready after a malformed beat");
+        write_reg(`REG_CTRL, `CTRL_CLEAR, 4'hf, 0);
+        do read_reg(`REG_STATUS, readback); while ((readback & `STATUS_IDLE) == 0);
+        write_reg(`REG_CTRL, `CTRL_START_JOB, 4'hf, 0);
+        stagger = 1;
+        check_batch(1, 1);
+        check_batch(7, 2);
+        check_batch(64, 9);
+        check_batch(1024, 73);
+        read_reg(`REG_OUT_COUNT_LO, readback);
+        if (readback !== 1096) $fatal(1,"batch outputs were dropped or duplicated");
+        write_reg(`REG_BATCH_EVENTS, 1, 4'hf, 0);
+        write_reg(`REG_CTRL, `CTRL_START_BATCH, 4'hf, 0);
+        beat(1111, 0);
+        @(negedge aclk); aresetn = 0;
+        repeat (3) @(negedge aclk);
+        aresetn = 1;
+        do read_reg(`REG_STATUS, readback); while ((readback & `STATUS_IDLE) == 0);
+        if (m_axis_tvalid || s_axis_tready) $fatal(1,"partial record survived reset");
+        write_reg(`REG_K, 0, 4'hf, 0);
+        write_reg(`REG_ACTIVE_MASK, 1, 4'hf, 0);
+        write_reg(`REG_CTRL, `CTRL_START_JOB, 4'hf, 0);
+        expect_error(`ERR_BAD_CONFIG);
         $display("LOGRATION_TOP_PASS");
         $finish;
     end
     initial begin
-        #200000;
+        #2000000;
         $fatal(1,"top test timed out");
     end
 endmodule

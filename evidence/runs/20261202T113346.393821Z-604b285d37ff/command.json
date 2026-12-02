@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "-p",
+    "logration-cli"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

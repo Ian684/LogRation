@@ -14,7 +14,7 @@ use sha2::{Digest, Sha256};
 use std::collections::BTreeMap;
 use std::error::Error;
 use std::fs;
-use std::io::Write;
+use std::io::{BufRead, BufReader, Write};
 use std::path::{Path as FsPath, PathBuf};
 use std::process::{ExitCode, Stdio};
 use std::sync::{
@@ -473,6 +473,60 @@ async fn impacts(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
     read(&run_path(&app, &id)?.join("impacts.json"))
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AlertPage {
+    policy: String,
+    rule: Option<String>,
+    offset: Option<usize>,
+    limit: Option<usize>,
+}
+
+async fn alerts(
+    State(app): State<Arc<App>>,
+    Path(id): Path<String>,
+    query: Result<axum::extract::Query<AlertPage>, axum::extract::rejection::QueryRejection>,
+) -> Api {
+    let invalid = || error(StatusCode::BAD_REQUEST, "invalid alert page parameters");
+    let axum::extract::Query(query) = query.map_err(|_| invalid())?;
+    let offset = query.offset.unwrap_or(0);
+    let limit = query.limit.unwrap_or(50);
+    if query.policy.is_empty() || !(1..=100).contains(&limit) {
+        return Err(invalid());
+    }
+    let path = run_path(&app, &id)?.join("alerts.jsonl");
+    tokio::task::spawn_blocking(move || {
+        let input = BufReader::new(fs::File::open(path).map_err(|err| match err.kind() {
+            std::io::ErrorKind::NotFound => absent(),
+            _ => internal(),
+        })?);
+        let mut items = Vec::new();
+        let mut skipped = 0;
+        for line in input.lines() {
+            let alert: Value =
+                serde_json::from_str(&line.map_err(|_| internal())?).map_err(|_| internal())?;
+            if alert["policy_id"] != query.policy
+                || query
+                    .rule
+                    .as_ref()
+                    .is_some_and(|rule| alert["alert"]["key"]["rule_id"] != *rule)
+            {
+                continue;
+            }
+            if skipped < offset {
+                skipped += 1;
+            } else if items.len() == limit {
+                return Ok(Json(json!({"items":items,"next_offset":offset + limit})));
+            } else {
+                items.push(alert);
+            }
+        }
+        Ok(Json(json!({"items":items,"next_offset":null})))
+    })
+    .await
+    .map_err(|_| internal())?
+}
+
 async fn export(State(app): State<Arc<App>>, Path(id): Path<String>) -> Api {
     Ok(Json(
         crate::report::export_value(&run_path(&app, &id)?).map_err(|_| internal())?,
@@ -655,6 +709,7 @@ pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
         .route("/api/jobs/{id}", get(job).delete(cancel))
         .route("/api/runs/{id}", get(run))
         .route("/api/runs/{id}/impacts", get(impacts))
+        .route("/api/runs/{id}/alerts", get(alerts))
         .route("/api/runs/{id}/export", get(export))
         .route("/api/runs/{id}/export/{format}", get(export_text))
         .route("/api/runs/{id}/witnesses", post(create_witness))

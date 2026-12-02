@@ -1,0 +1,10 @@
+     Locking 3 packages to highest Rust 1.100 compatible versions
+      Adding form_urlencoded v1.2.3
+      Adding ryu v1.0.23
+      Adding serde_urlencoded v0.7.1
+   Compiling form_urlencoded v1.2.3
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum v0.8.9
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.47s

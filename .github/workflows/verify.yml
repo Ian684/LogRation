@@ -32,6 +32,19 @@ jobs:
       - run: python scripts/run.py phase P08
       - run: python scripts/run.py phase P14
       - run: python scripts/run.py evidence-verify
+  armv7:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-linux-gnueabihf qemu-user
+      - run: rustup target add armv7-unknown-linux-gnueabihf
+      - run: cargo test --release --locked --target armv7-unknown-linux-gnueabihf -p logration-replay -p logration-hw-protocol
+        env:
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: arm-linux-gnueabihf-gcc
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_RUNNER: qemu-arm -cpu cortex-a9 -L /usr/arm-linux-gnueabihf
+          CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_RUSTFLAGS: -C target-cpu=cortex-a9
   rtl:
     runs-on: ubuntu-24.04
     steps:

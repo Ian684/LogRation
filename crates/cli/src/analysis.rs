@@ -324,10 +324,7 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
     let mut impact_reports = Vec::new();
     let mut cost_reports = Vec::new();
     let mut backends = BTreeSet::new();
-    let sources: BTreeMap<_, _> = events
-        .iter()
-        .map(|event| (event.event_id, event.source.as_str()))
-        .collect();
+    let event_by_id: BTreeMap<_, _> = events.iter().map(|event| (event.event_id, event)).collect();
     let severities: BTreeMap<_, _> = rules
         .iter()
         .map(|rule| {
@@ -347,17 +344,20 @@ pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
         };
         backends.insert(backend);
         for alert in &result.alerts {
+            let trigger = event_by_id.get(&alert.key.trigger_event_id);
             serde_json::to_writer(
                 &mut alert_output,
-                &json!({"policy_id":policy.policy_id,"alert":alert}),
+                &json!({"policy_id":policy.policy_id,"alert":alert,
+                        "trigger_ts_ms":trigger.map(|event| event.ts_ms),
+                        "source":trigger.map(|event| event.source.as_str())}),
             )?;
             writeln!(alert_output)?;
         }
         let total = impact(&base.alerts, &result.alerts)?;
         let per_source = breakdown(&base.alerts, &total, |key| {
-            sources
+            event_by_id
                 .get(&key.trigger_event_id)
-                .copied()
+                .map(|event| event.source.as_str())
                 .unwrap_or("unknown")
         });
         let per_severity = breakdown(&base.alerts, &total, |key| {

@@ -1,0 +1,3 @@
+warn: could not canonicalize path E:\Codex\LogRation
+   Compiling logration v0.1.0 (E:\Codex\LogRation\crates\cli)
+    Finished `release` profile [optimized] target(s) in 4.88s

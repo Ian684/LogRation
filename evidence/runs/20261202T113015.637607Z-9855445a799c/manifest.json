@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T113015.637607Z-9855445a799c",
+  "phase": "P16",
+  "task": "P16.2-windows-release-build",
+  "started_at": "2026-12-02T11:30:15.637607+00:00",
+  "ended_at": "2026-12-02T11:30:20.700756+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "adda36ab8d99de97c508746c1a56809ffa71a0a8",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "479e39262e1cf2b64b8754f1107d40b757b52268e42b245f270c9f0cf95b956a",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

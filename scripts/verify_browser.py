@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 
 from playwright.sync_api import expect, sync_playwright
 from evidence import ROOT
@@ -68,9 +69,26 @@ def main():
             expect(page.locator(".metrics > div").nth(2).locator("strong")).to_have_text(str(len(row["lost"])))
             assert row["lost"]
             checks.append("UI counts match real run API")
+            timeline = page.get_by_role("region", name="Alert timeline", exact=True)
+            expect(timeline.get_by_text("No alerts match this selection.")).to_be_visible()
+            timeline_url = endpoint + f"/api/runs/{run_id}/alerts"
+            query = {"policy": "keep_all", "rule": "failed_logon", "limit": "1"}
+            first = page.request.get(timeline_url, params=query).json()
+            next_page = page.request.get(timeline_url, params={**query, "offset": "1"}).json()
+            assert first["next_offset"] == 1 and len(first["items"]) == len(next_page["items"]) == 1
+            assert first["items"][0]["trigger_ts_ms"] > 0
+            assert first["items"][0]["alert"]["key"] != next_page["items"][0]["alert"]["key"]
+            assert page.request.get(timeline_url, params={**query, "limit": "101"}).status == 400
+            timeline.get_by_role("checkbox", name="Show baseline alerts", exact=True).check()
+            expect(timeline.get_by_role("row").nth(1).get_by_role("cell").nth(0)).to_have_text(
+                datetime.fromtimestamp(first["items"][0]["trigger_ts_ms"] / 1000,
+                    timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"))
+            checks.append("real alert timeline, rule filter, UTC time and API pagination")
             page.locator(".lost button").first.click()
             page.get_by_role("button", name="Minimize witness", exact=True).click()
             expect(page.get_by_role("link", name="Download witness", exact=True)).to_be_visible()
+            page.get_by_text("Show local witness event fields", exact=True).click()
+            expect(page.get_by_text("logon_failed", exact=False).first).to_be_visible()
             with page.expect_download() as download:
                 page.get_by_role("link", name="Download witness", exact=True).click()
             witness = work / "witness.json"
@@ -111,6 +129,24 @@ def main():
             expect(page.get_by_role("heading", name="Detection impact", exact=True)).to_be_visible()
             expect(page.locator(".metrics > div").nth(1).locator("strong")).to_have_text("N/A")
             checks.append("zero-baseline UI displays N/A")
+
+            def expand_search(route):
+                body = route.request.post_data_json
+                body["search"].update(actions=[{"type":"remove_field", "value":f"fields.optional_{i}"}
+                    for i in range(12)], max_evaluations=4096)
+                route.continue_(post_data=json.dumps(body))
+
+            page.route("**/api/optimizations", expand_search)
+            page.get_by_role("button", name="Optimizer", exact=True).click()
+            page.get_by_label("Minimum retention (%)", exact=True).fill("100")
+            page.get_by_role("button", name="Find policies", exact=True).click()
+            cancel = page.get_by_role("button", name="Cancel job", exact=True)
+            expect(cancel).to_be_enabled()
+            canceled_id = page.locator(".notice code").inner_text()
+            cancel.click()
+            expect(page.locator(".notice")).to_contain_text("canceled")
+            assert page.request.get(endpoint + f"/api/runs/{canceled_id}/export").status == 404
+            checks.append("browser cancels a real optimization without exposing a partial run")
             browser.close()
         print(json.dumps({"checks": checks, "passed": len(checks), "run_id": run_id,
             "browser": "installed Edge headless", "artifacts": work.relative_to(ROOT).as_posix(),

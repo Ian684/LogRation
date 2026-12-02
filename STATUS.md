@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:25:19Z.
+- Last update (UTC): 2026-12-02T11:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -44,3 +44,5 @@
 - Hosted CI at 5445fe7 passed Linux and Windows software, 64-cycle formal BMC and cover, and the full RTL job (run 46871161865). Rust, Python and Verilator matched 100,104 vectors. AXI fault handling and all three mutations passed. Added symbolic clear and post-clear/group-wrap cover targets for the next formal run.
 - The public CPU benchmark command now runs on frozen OpenSSH input (20261202T112821.227417Z-5983e01347d0). Fixed three stray Tcl arguments and checked block-design command structure with a stubbed Tcl interpreter (20261202T112714.603603Z-f07d93417b3d). Actual Vivado attempts at P8, P16 and P32 still stop during core library loading (20261202T112718.594369Z-765f75e9193f, 20261202T112720.416256Z-a3c1c96f38bd, 20261202T112722.118615Z-73ac2bdd5389).
 - The board gate now has a read-only SSH runtime doctor. Command construction tests passed (20261202T112844.696135Z-c2ce85dd2b98). No board is configured or contacted (20261202T112750.494428Z-66155398afc6).
+- Hosted verification at adda36a passed all four jobs, including both 64-cycle formal harnesses with the expanded clear and group coverage (run 46871830304, formal job 143427719932). Directed sequential AXI batches of 1, 7, 64 and 1024 records now use fixed-seed input gaps and output stalls; local syntax passed (20261202T113548.549768Z-4aca2f883326). Hosted simulation of the new cases and ARMv7 emulation remain pending.
+- The alert timeline API and Studio display UTC trigger time, source and witness event IDs from actual replays. Older runs can omit trigger metadata. Added local witness field inspection and explicit optimizer budget outcomes. Live HTTP and 15 Edge cases passed, including real work cancellation and timeline pagination (20261202T113548.548765Z-2e9994a68a3f, 20261202T113659.230278Z-0404db3e87b6). The full locked Rust workspace tests, Clippy and Studio production build passed.

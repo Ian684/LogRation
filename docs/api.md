@@ -20,6 +20,7 @@ witness generation.
 | GET or DELETE /api/jobs/{id} | Inspect or cancel a running job |
 | GET /api/runs/{id} | Completed replay metadata or optimization result |
 | GET /api/runs/{id}/impacts | Replay impact report |
+| GET /api/runs/{id}/alerts | Replay alerts with trigger time, source and witness event IDs |
 | POST /api/runs/{id}/witnesses | Minimize a lost alert using `policy_id` and `key` |
 | GET /api/runs/{id}/witnesses/{witness} | Read a saved witness |
 | GET /api/runs/{id}/export | JSON impact and cost or Pareto export |
@@ -27,6 +28,9 @@ witness generation.
 
 Catalog responses use `items`, `total` and `next_offset`. Query with
 `offset` (default 0) and `limit` (default 50, maximum 100).
+Alert pages use `items` and `next_offset` with the same controls. Pass
+the required `policy` ID and optionally a `rule` ID. A missing trigger
+timestamp or source indicates an older replay whose alert records omit it.
 Import accepts the raw file body up to 4 MiB. It returns the opaque
 dataset ID, source SHA-256 and normalization counts and range. Empty
 input returns 400, oversized input 413, and input with rejected rows

@@ -38,6 +38,8 @@ dd{margin:0;font-weight:620}
 .metrics span{display:block;color:var(--muted);font-size:.85rem}
 .metrics strong{font-size:1.7rem;font-variant-numeric:tabular-nums}
 table{width:100%;border-collapse:collapse;margin:1rem 0;text-align:left;font-variant-numeric:tabular-nums}
+.table-scroll{overflow-x:auto}
+[aria-label="Alert timeline"]{margin:1rem 0}
 th,td{padding:.5rem;border-bottom:1px solid var(--border);font-size:.91rem}
 th{font-weight:650}
 pre{background:#edf4f6;padding:.8rem;border-radius:.35rem;overflow:auto}
