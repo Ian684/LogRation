@@ -123,8 +123,9 @@ module tb_top;
         beat(7, 0); beat(0, 0); beat(64'h100000000, 0); beat(0, 1);
         expect_error(`ERR_BAD_MASK);
         restart_job();
-        beat(8, 0); beat(0, 0); beat(64'h200000000, 0); beat(1, 1);
+        beat(8, 0); beat(0, 0); beat(64'h200000000, 0);
         expect_error(`ERR_BAD_FRAME);
+        if (s_axis_tready) $fatal(1,"input still ready after a malformed beat");
         $display("LOGRATION_TOP_PASS");
         $finish;
     end

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T112556.482276Z-0f3b1ae1634e",
+  "phase": "P10",
+  "task": "P10.1-stop-at-rejected-axi-beat",
+  "started_at": "2026-12-02T11:25:56.482276+00:00",
+  "ended_at": "2026-12-02T11:25:57.628046+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "d8cbcef0a66cd3939aa516774596b1846f4cdff9",
+  "dirty_diff_sha256": "f5a810c0f2bc3b54293306436e1ea1520cd55ef3999017d7cf2543de5ebf1743",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "fdaa5441172e24397464833945635dc0c683ed16ce06e3872447109811234c81",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

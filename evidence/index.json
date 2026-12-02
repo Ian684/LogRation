@@ -952,6 +952,13 @@
       "task": "P06.3-openssh-background-witnesses",
       "status": "PASS",
       "sha256": "3fb56e77fb7f932cecf6a362b5631737b7305c6d26fffbf777b113af1035c04e"
+    },
+    {
+      "run_id": "20261202T112556.482276Z-0f3b1ae1634e",
+      "phase": "P10",
+      "task": "P10.1-stop-at-rejected-axi-beat",
+      "status": "PASS",
+      "sha256": "882b48463c2a57efebea78beec5c5d17221869a092525f7644d0ecde34209ccd"
     }
   ]
 }
