@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T140856.268599Z-ae267c2a0d34",
+  "phase": "P13",
+  "task": "P13.2",
+  "started_at": "2026-12-02T14:08:56.268599+00:00",
+  "ended_at": "2026-12-02T14:08:56.607769+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "8a25e2d93a0b4a9cf6a14d2a7f1e63b98fdf8d9a",
+  "dirty_diff_sha256": "412be1ea63af0fe7821188da766c2984e5396489982be01f117813362d1f2d25",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P16-crossover-board.zip",
+      "sha256": "eb6615076f0a2150a7aaa5c96bf666f467f72ba99a7de0b0031d99a7c7520e50",
+      "bytes": 514498
+    },
+    {
+      "id": "build/z2-followup-p16-crossover-receipt.json",
+      "sha256": "1bbd6f1d161a66d36dbfffb68c9ba22a31341f1163912fca0b1d1158c51a5c51",
+      "bytes": 54540
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "d05d656eb3843d30ee367bb1b7177c4abe47b6df727b6f6630e5e1c30d4da1fa",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

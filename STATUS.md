@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T13:51:00Z.
+- Last update (UTC): 2026-12-02T14:09:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -91,3 +91,10 @@
 
 - P13.2: froze the registered 100,000- and 1,000,000-event 128-policy cells as five P32 passes, keeping exact baseline duplication and an independently checked oracle prefix (20261202T134431.615933Z-daad588e2caa; 20261202T134531.291594Z-2b8d62c89298). The Windows CPU trial and array merge matched the 100,000-event reference (20261202T134635.197308Z-691d097d74e0). ADR 0004 records ten measured trials for the 1,000,000-event wide cell and thirty for the 100,000-event wide cell. These are prepared workloads. The Z2 benchmark process remains active on the 8/16/32-lane million-event cells.
 - The Windows verifier can recover compressed raw masks with bounded expansion. Re-decoding the archived physical 128-policy result reproduced the same verified merged digest (20261202T134817.277860Z-85e2abd07ae4). Hardware-crate strict Clippy, cross-language ABI and host board regression passed after the new runner changes (20261202T134758.297465Z-d98df14d4ec9; 20261202T134816.872901Z-5dd8c5157448; 20261202T134822.750723Z-107367ce8ab1).
+
+- P13.2: the 1,000,000-event paired matrix finished at 8, 16 and 32 active policies. Verified 3,000,000 physical outputs against the reference, with zero differences, and kept 720 raw timing samples (20261202T140728.230704Z-293fd3a0fc57). The kernel ratios were 5.578×, 9.472× and 17.627×. Prepared-wire ratios were 0.527×, 0.561× and 0.713×. The hardware released the queued follow-up experiments after the Windows receipt passed.
+- The authenticated board console confirmed SSH public-key authentication and strict mode are enabled, the configured keys file includes .ssh/authorized_keys, and the xilinx account has the expected home and shell. The filtered SSH log gave no matching rejection detail. The latest pinned client attempt is still rejected. No SSH authentication settings were changed.
+- The local preview from 8a25e2d9 verified 185 archive members, ran the packaged CPU replay and includes the verified P32 overlay (20261202T140306.258238Z-6b90f10459e6).
+
+- G12 and G13a passed. The 30-job stress rerun again gave 1,020,000 exact outputs at 100.0 MHz. The suite took 26.057 s, cold verified overlay load took 1.632 s, process peak RSS was 35418112 bytes and available memory stayed above 391585792 bytes. This closes board correctness with the golden, held-out and tile-merge checks (`20261202T140831.268301Z-fd5493fd87b4`). SSH remains separately blocked.
+- P13.3: measured real P8, P16 and P32 overlays on the same 1/32/256-event cases with eight active policies. FPGA prepared-wire throughput at 256 events was approximately 54.0k, 53.7k and 53.4k events/s. The exact optimizer comparison is queued (`20261202T140843.768047Z-6f7547e49c30`, `20261202T140856.268599Z-ae267c2a0d34`, `20261202T140908.752365Z-5501b7d479be`).

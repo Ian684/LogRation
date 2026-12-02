@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T140831.268301Z-fd5493fd87b4",
+  "phase": "P13",
+  "task": "P13.1.stress-memory",
+  "started_at": "2026-12-02T14:08:31.268301+00:00",
+  "ended_at": "2026-12-02T14:08:31.619688+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "8a25e2d93a0b4a9cf6a14d2a7f1e63b98fdf8d9a",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/deliverables/LogRation-P32-stress-memory-board-v2.zip",
+      "sha256": "337684e03e8d0ee419d7b98c92a4a183dfd90cfab0d83fe2b3a6a73c756bbe20",
+      "bytes": 13560016
+    },
+    {
+      "id": "build/z2-followup-stress-memory-receipt.json",
+      "sha256": "5d67ebd2899837eb802cc65f8c4475297d07c2a3fbee674c464248a7fce12cf2",
+      "bytes": 5313508
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "51d72dd0eec57b1bef606ebda3941c9d6fa116263d14a7a63255c419beb826f9",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

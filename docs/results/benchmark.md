@@ -159,3 +159,21 @@ mask buffers before reporting timing statistics.
 ```powershell
 python scripts/run.py benchmark --suite synthetic --backend fpga --board-bundle build/deliverables/LogRation-P32-synthetic-100k-board.zip --board-receipt build/z2-synthetic-100k-receipt.json
 ```
+
+## Same-board 1,000,000-event synthetic benchmark
+
+The million-event suite repeated the registered 8/16/32 active-width
+comparisons on the physical P32 overlay. Each cell has three warmups and
+thirty paired trials. All 3,000,000 physical verification outputs matched
+the independent cohort-specific references. The optimized Cortex-A9 path
+was fastest at both boundaries in every cell.
+
+| Active policies | Kernel ARM/FPGA | Prepared-wire ARM/FPGA |
+|---:|---:|---:|
+| 8 | 5.578× [5.571, 5.601] | 0.527× [0.526, 0.528] |
+| 16 | 9.472× [9.442, 9.513] | 0.561× [0.559, 0.564] |
+| 32 | 17.627× [17.586, 17.765] | 0.713× [0.708, 0.720] |
+
+Evidence `20261202T140728.230704Z-293fd3a0fc57` records the checksum of
+`build/z2-synthetic-1m-receipt.json`, the 720 raw timing samples, three
+million verified event records and all summary statistics.

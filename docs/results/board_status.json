@@ -1,14 +1,28 @@
 {
   "backend_requested": "fpga",
-  "backend_actual": null,
-  "board_correct": false,
-  "status": "BLOCKED",
-  "reason": "No verified overlay or authorized LogRation board profile.",
-  "bitstream_sha256": null,
-  "measured_board_events": null,
-  "mismatch": null,
+  "backend_actual": "fpga",
+  "board_correct": true,
+  "status": "BOARD_CORRECT",
+  "reason": null,
+  "bitstream_sha256": "eb4a5fb145a822fcef357ed86a6cd895cfa608bd1dae8f34476e3ff57a815dd5",
+  "measured_board_events": 1020000,
+  "mismatch": 0,
   "power_w": null,
   "e2e_speedup": null,
-  "kernel_speedup": null,
-  "evidence": ["20261202T082454.422642Z-95342e6a65d3"]
+  "kernel_speedup": 17.627142872420976,
+  "evidence": [
+    "20261202T130633.535847Z-2d1e708f190d",
+    "20261202T130905.954839Z-61aa2899ee45",
+    "20261202T131131.131643Z-7e6b3dc50354",
+    "20261202T131236.971253Z-a8f56d1ff3ce",
+    "20261202T140728.230704Z-293fd3a0fc57",
+    "20261202T140831.268301Z-fd5493fd87b4"
+  ],
+  "kernel_speedup_case": "synthetic-uniform-1000000-p32",
+  "clock_mhz": 100.0,
+  "stress_jobs": 30,
+  "stress_wall_seconds": 26.057370261,
+  "peak_rss_bytes": 35418112,
+  "min_available_memory_bytes": 391585792,
+  "ssh_automation": "BLOCKED: configured public key rejected"
 }

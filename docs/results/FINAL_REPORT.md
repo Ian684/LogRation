@@ -58,8 +58,9 @@ Follow-up runs confirmed a live 100.0 MHz clock and 20 consecutive golden
 jobs with 1,160 matching outputs (`20261202T130633.535847Z-2d1e708f190d`).
 Thirty stress jobs matched 1,020,000 physical events
 (`20261202T130905.954839Z-61aa2899ee45`). The separate held-out workload
-and merged 128-policy case matched all masks. Unattended SSH and
-per-job memory monitoring remain open.
+and merged 128-policy case matched all masks. A second 30-job stress run
+recorded cold startup, per-job memory and exact output hashes
+(`20261202T140831.268301Z-fd5493fd87b4`). Unattended SSH remains blocked.
 
 Sixteen real Edge scenarios passed, including local import, selected
 rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
@@ -99,6 +100,6 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | SOFTWARE_READY | PASS: CPU gates verified and MIT original-code license recorded |
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
-| BOARD_CORRECT | IN_PROGRESS: golden, stress, held-out and tiled masks match; per-job stress memory monitoring pending |
-| ACCELERATION_DEMONSTRATED | IN_PROGRESS: measured kernel ratios range from 1.34× to 17.35×; prepared-wire ratios range from 0.26× to 0.63×; E2E remains open |
+| BOARD_CORRECT | PASS: golden, two stress runs, held-out and merged 128-policy masks match |
+| ACCELERATION_DEMONSTRATED | IN_PROGRESS: measured primary kernel ratios range from 1.34× to 17.63×; primary prepared-wire ratios range from 0.26× to 0.71×; E2E remains open |
 | RELEASE_CANDIDATE | BLOCKED: hardware acceptance gates remain open |

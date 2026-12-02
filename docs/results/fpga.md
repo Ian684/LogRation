@@ -45,3 +45,20 @@ Resource counts come from the routed Vivado reports. Time covers the
 registered Windows build command. The P8 elapsed value is from the successful
 retry. Board timings for the 100,000-event active-lane experiment use the same
 physical P32 overlay throughout. Power is `not_measured`.
+
+All three physical overlays subsequently ran the same eight-policy
+crossover input with batches of 1, 32 and 256 events. Each cell kept
+30 paired samples after three warmups and checked all output masks.
+The board returned 100.0 MHz for every overlay.
+
+| Physical profile | 256-event kernel median (µs) | 256-event prepared-wire median (ms) | 256-event prepared-wire events/s |
+|---|---:|---:|---:|
+| P8/G64/K8 | 158.26 | 4.738 | 54,037 |
+| P16/G64/K8 | 162.40 | 4.771 | 53,652 |
+| P32/G64/K8 | 161.15 | 4.794 | 53,401 |
+
+With 256 events the prepared-wire times span about 1.2% across the
+three physical widths. The larger P32 bitstream occupies more BRAM
+while this fixed eight-policy case uses the same number of active lanes.
+The evidence IDs are `20261202T140843.768047Z-6f7547e49c30`,
+`20261202T140856.268599Z-ae267c2a0d34`, and `20261202T140908.752365Z-5501b7d479be`.

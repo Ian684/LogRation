@@ -142,7 +142,7 @@ def tiled_jobs(p, g, kmax):
                   "merged_sha256":wide.hexdigest()}
 
 
-def synthetic_jobs(p, g, kmax, size, widths):
+def synthetic_jobs(p, g, kmax, size, widths, skew=False):
     if p < max(widths) or g != 64 or kmax < 8:
         raise ValueError("synthetic fixture requires G64/K8 and enough physical policies")
     for policies in widths:
@@ -152,11 +152,14 @@ def synthetic_jobs(p, g, kmax, size, widths):
         timestamp = 0
         for index in range(size):
             timestamp += rng.randrange(3)
-            events.append((index + 1, timestamp, rng.randrange(g), rng.randrange(5) != 0,
-                           (rng.getrandbits(32) & active) | 1))
+            group = rng.randrange(g)
+            if skew and index % 2:
+                group = g - 1
+            events.append((index + 1, timestamp, group, rng.randrange(5) != 0, (rng.getrandbits(32) & active) | 1))
         full, tail = divmod(size, 8192)
         sizes = (8192,) * full + ((tail,) if tail else ())
-        yield f"synthetic-uniform-{size}-p{policies}", 8, 1000, active, sizes, events
+        distribution = "skewed" if skew else "uniform"
+        yield f"synthetic-{distribution}-{size}-p{policies}", 8, 1000, active, sizes, events
 
 
 def wide_synthetic_jobs(p, g, kmax, size):
@@ -204,6 +207,8 @@ def main():
                              help="Prepare the 1, 32 and 256 event crossover cases with eight active policies")
     cases_group.add_argument("--wide-synthetic-size", type=int, choices=(100000, 1000000),
                              help="Prepare the registered 128-policy synthetic cell as verified P32 tiles")
+    cases_group.add_argument("--group-skew", action="store_true",
+                             help="Prepare matched uniform and skewed 100,000-event P32 cases")
     args = parser.parse_args()
     _, configuration, payload = prepare(args.overlay)
     fields = ("policies", "groups", "kmax", "clock_mhz", "build_id", "hashes", "addresses", "dma_length_width")
@@ -242,6 +247,9 @@ def main():
     elif args.crossover:
         cases = (job for size in (1, 32, 256) for job in synthetic_jobs(p, g, kmax, size, (8,)))
         reference = "rust-abi-checked/full-python-oracle"
+    elif args.group_skew:
+        cases = (job for skew in (False, True) for job in synthetic_jobs(p, g, kmax, 100000, (32,), skew=skew))
+        reference = "rust-abi-checked/prefix-128-oracle"
     else:
         cases = golden_jobs(p, g, kmax)
         reference = "rust-abi-checked/full-python-oracle"
@@ -257,7 +265,8 @@ def main():
             expected = rust(rust_binary, events, p, g, k, window, active)
             oracle = held_out_reference
             if oracle is None:
-                oracle_events = events[:128] if args.stress or args.synthetic_size or args.wide_synthetic_size else events
+                large_case = args.stress or args.synthetic_size or args.wide_synthetic_size or args.group_skew
+                oracle_events = events[:128] if large_case else events
                 oracle = [output_bytes(row[0], mask) for row, mask in zip(
                     oracle_events, masks(oracle_events, p, k, window), strict=True)]
             if expected[:len(oracle)] != oracle:

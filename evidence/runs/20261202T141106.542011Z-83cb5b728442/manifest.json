@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T141106.542011Z-83cb5b728442",
+  "phase": "P13",
+  "task": "P13.3.group-skew-fixture",
+  "started_at": "2026-12-02T14:11:06.542011+00:00",
+  "ended_at": "2026-12-02T14:11:11.717118+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "8a25e2d93a0b4a9cf6a14d2a7f1e63b98fdf8d9a",
+  "dirty_diff_sha256": "d4b50f4d8490124b7ed3926e790b7a1a1a7ffec6fc2bcfb40a88606872c4ca71",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "7034e5ae4d4eb7bd6a84ea8974d9bd8c9e023de2fa4fd8767a9a2df1b6e225b7",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/summarize_board_bench.py",
+    "--bundle",
+    "build\\deliverables\\LogRation-P8-crossover-board.zip",
+    "--receipt",
+    "build\\z2-followup-p8-crossover-receipt.json"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}
