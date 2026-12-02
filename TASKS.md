@@ -2,7 +2,7 @@
 
 | Task | Dependencies | Status | Artifact | Evidence | Next action |
 |---|---|---|---|---|---|
-| P00.1 | — | PASS | Local worktree, state, ledger and config template | Git `409b521` | `git worktree list` |
+| P00.1 | — | PASS | Local worktree, ledger, config template and authorized origin/log-ration tracking | Git `409b521`; first remote push `47641d2` | `git worktree list` |
 | P00.2 | P00.1 | PASS | Environment doctor and part probe | `20261202T074156.210972Z-01f11e627f2e` | `python scripts/doctor.py --json` |
 | P00.3 | P00.2 | PASS | Command runner, evidence verifier and Windows batch refusal receipts | `20261202T091301.806434Z-ca69a16702c5`; `20261202T091301.563619Z-1018fce2a5c8` | `python scripts/run.py phase P00` |
 | P01.1 | P00 | PASS | Eight primary-source comparisons and three SOC scenarios | `20261202T075142.612992Z-2ee028010941` | See RELATED_WORK.md |
