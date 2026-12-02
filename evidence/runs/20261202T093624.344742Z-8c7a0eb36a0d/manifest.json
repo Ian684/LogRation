@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T093624.344742Z-8c7a0eb36a0d",
+  "phase": "P02",
+  "task": "P02.3-xml-converter-tests",
+  "started_at": "2026-12-02T09:36:24.344742+00:00",
+  "ended_at": "2026-12-02T09:36:25.980026+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "00db5ae764c9ec7c0046c2188cf082feaa492ed3",
+  "dirty_diff_sha256": "dff77a46b5c16c01ec74f725f5f9acba3d8aa9af6a771d5d3956557e2b33af45",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "4f37217683f4451a3489107f2cd21e71f4093c9da73b3d5d23788118b2bf15b7",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

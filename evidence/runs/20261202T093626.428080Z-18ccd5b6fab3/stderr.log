@@ -1,0 +1,3 @@
+warn: could not canonicalize path E:\Codex\LogRation
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.90s
+     Running `target\debug\logration.exe normalize datasets/cache/splunk-account-lockout-v1/manifest.json --out datasets/cache/splunk-account-lockout-v1/normalized.jsonl`

@@ -7,7 +7,7 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 |---|---|---|---|
 | G00 | Environment doctor, workspace, failure/timeout evidence | `20261202T074156.210972Z-01f11e627f2e`, `20261202T074158.193167Z-393e3c3cdb3c` | PASS |
 | G01 | Primary-source comparison, specs, preregistration | `20261202T075142.612992Z-2ee028010941`, RELATED_WORK.md | PASS |
-| G02 | Rust IR, deterministic normalization, two real sources | 41 parser/IR tests, 40 synthetic records, 3 LANL preview rows. `20261202T075346.715837Z-3ed4e87ee2f2` | BLOCKED |
+| G02 | Rust IR, deterministic normalization, two real sources | 41 parser/IR tests, 40 synthetic records, 3 LANL documentation rows and 6 real Windows capture records. Independent per-record normalization and repeat bytes match. `20261202T093737.756787Z-5f590c935d74` | PASS |
 | G03 | Sigma subset, reference semantics and public comparisons | 50 restricted-profile compiler cases and 100 seeded differential replay cases. Full public rule cross-check incomplete. `20261202T080153.365601Z-c48b5109605f` | IN_PROGRESS |
 | G04 | Replay, impact, cost, scalar/shared/oracle comparison | 200 seeds plus hand-calculated fixture, matching keys and witnesses. Per-rule, source, severity, coverage and byte exports. `20261202T083807.869337Z-9854498cd6fa` | PASS |
 | G05 | Exact Pareto, verified witnesses and representative experiment | 50 exact instances and 20 witnesses under independent enumeration. Public-data optimization pending. `20261202T080452.794721Z-4129f90a79b8` | BLOCKED |

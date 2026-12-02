@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "cargo",
+    "run",
+    "--locked",
+    "--offline",
+    "-p",
+    "logration",
+    "--",
+    "normalize",
+    "datasets/cache/splunk-account-lockout-v1/manifest.json",
+    "--out",
+    "datasets/cache/splunk-account-lockout-v1/normalized.jsonl"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

@@ -9,7 +9,7 @@
 | P01.2 | P00, P01.1 | PASS | Five spec documents and H1–H4 registration | `20261202T075142.612992Z-2ee028010941` | `python scripts/run.py phase P01` |
 | P02.1 | P00/P01 | PASS | Rust workspace, lockfile and v1 schemas | `20261202T075142.983444Z-f6e1e76ed4b4` | `cargo test --workspace --locked --offline` |
 | P02.2 | P00/P01, P02.1 | PASS | Windows JSONL, LANL CSV, strict/quarantine CLI | `20261202T075346.715837Z-3ed4e87ee2f2` | `python scripts/run.py phase P02` |
-| P02.3 | P00/P01, P02.2 | BLOCKED | 40 synthetic records and three LANL published rows verified; second real source not acquired | `20261202T075346.715837Z-3ed4e87ee2f2` | Obtain authorized Windows capture, then rerun normalization |
+| P02.3 | P00/P01, P02.2 | PASS | 40 authored records, 3 LANL documentation records and 6 real Splunk Security records match independent normalization | 20261202T093737.756787Z-5f590c935d74 | Preserve tiny-capture and selection limits |
 | P03.1 | P02 | IN_PROGRESS | Restricted Sigma/YAML compiler, 50 profile tests; public rules and pySigma cross-check pending | 20261202T080150.322529Z-0dabfa35b3c3 | Compare pinned public rule pack with pySigma |
 | P03.2 | P02, P03.1 | PASS | Native event_count and temporal_ordered with typed groups | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
 | P03.3 | P02, P03.2 | PASS | Independent Python oracle, handwritten Appendix B, 100 seeds | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
@@ -19,9 +19,9 @@
 | P05.1 | P04 | PASS | Witness output and independently verified 1-minimal/global checks | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
 | P05.2 | P04, P05.1 | PASS | Bounded exact and heuristic optimization with hard constraints | 20261202T080452.794721Z-4129f90a79b8 | python scripts/run.py phase P05 |
 | P05.3 | P04, P05.2 | BLOCKED | 50 synthetic exact cases, 20 witnesses; no eligible real optimization experiment | 20261202T080452.794721Z-4129f90a79b8 | Acquire and freeze P06 inputs |
-| P06.1 | P02/P03; P05 for P06.3 | BLOCKED | LANL documentation preview and hash-pinned Splunk LFS candidate; DNS, form and archive-cap limits | 20261202T091009.768020Z-2a3064917205; 20261202T091010.139899Z-a2ff5dd7b2e5 | Acquire authorized bounded public sources |
+| P06.1 | P02/P03; P05 for P06.3 | BLOCKED | LANL documentation preview and verified Splunk capture acquired; larger-source intake pending | 20261202T091009.768020Z-2a3064917205; 20261202T093512.055678Z-8f2be6bf5e89 | Acquire additional representative public sources |
 | P06.2 | P02/P03; P05 for P06.3, P06.1 | IN_PROGRESS | Registered splits and synthetic/reference datasets; held-out manifests pending | 20261202T082449.853106Z-a5445dfc2edc | Pin complete eligible source partitions |
-| P06.3 | P02/P03; P05 for P06.3, P06.2 | BLOCKED | 3-row LANL documentation preview and 8 candidates per preview, representative runs pending | 20261202T082449.853106Z-a5445dfc2edc | Run frozen real-source experiments |
+| P06.3 | P02/P03; P05 for P06.3, P06.2 | BLOCKED | LANL preview plus 8 candidates on 6-event Splunk capture, exact optimization and 2 reproduced witnesses; representative runs pending | 20261202T093737.756787Z-5f590c935d74 | Freeze larger-source held-out experiments |
 | P07.1 | P04; P06 for real workloads | IN_PROGRESS | Three prepared CPU kernels plus CLI profiling; ARMv7 target missing | 20261202T080857.809230Z-f5b3bb4f525d; 20261202T091709.552058Z-543d865f0797; 20261202T091915.350478Z-b0a10b5890d1 | Validate ARM build and representative replay |
 | P07.2 | P04; P06 for real workloads, P07.1 | IN_PROGRESS | 1,620 prepared-input measurements and full synthetic replay measurements at 10k and 100k events | 20261202T084548.030766Z-18cbd1d453e2; 20261202T090451.027770Z-72a99c403bc4 | Measure representative and ARM workloads |
 | P08.1 | P03/P04/P07.1 | PASS | Validated event_count subset and partition merge equivalence | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
@@ -45,7 +45,7 @@
 | P14.1 | P04/P05 | IN_PROGRESS | Analysis CLI, doctor, benchmark, and JSON/CSV/Markdown report exports | 20261202T090753.560713Z-26249df06543; 20261202T092145.091463Z-005a8ae92fe4 | Verify public and hardware demos when enabled |
 | P14.2 | P04/P05, P14.1 | IN_PROGRESS | Axum bounded import, stable catalog pagination, immutable run output, witness persistence and report formats | 20261202T090753.560713Z-26249df06543 | Verify live HTTP |
 | P14.3 | P04/P05, P14.2 | BLOCKED | Import, provenance, impact filter, optimizer budget and report UI compiled; browser loopback blocked | 20261202T092052.697133Z-652d029e453b; 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
-| P14.4 | P04/P05, P14.3 | BLOCKED | In-process Axum scenarios with actual CLI include import/restart and text exports; live HTTP denied | 20261202T090753.560713Z-26249df06543; 20261202T091110.002373Z-d8b6c01f25d8 | Rerun local HTTP and browser E2E |
+| P14.4 | P04/P05, P14.3 | BLOCKED | Actual CLI HTTP scenarios pass with approved network access; browser E2E pending | 20261202T090753.560713Z-26249df06543; 20261202T093800.097935Z-a92073c80b06 | Run browser E2E |
 | P15.1 | Relevant module gates | BLOCKED | Formal download arguments repaired and checked; RTL mutation CI registered; Git Bash startup failed; hosted CI pending | 20261202T092648.927116Z-5c0adbeaeeb6; 20261202T092649.529006Z-997ec1c6c8d3 | Run CI with permitted tool paths |
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed with existing npm cache; clean RTL pending | 20261202T091836.076723Z-e88f1fbab932 | Verify RTL when the simulator can execute |

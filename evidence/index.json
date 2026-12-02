@@ -637,6 +637,62 @@
       "task": "P00",
       "status": "PASS",
       "sha256": "a0570f183bf2dfef59d5a1ecb2b8cfefda160cc5df9e5486e31215bd326ac0f1"
+    },
+    {
+      "run_id": "20261202T093512.055678Z-8f2be6bf5e89",
+      "phase": "P06",
+      "task": "P06.1-splunk-fetch-network-rerun",
+      "status": "PASS",
+      "sha256": "080695ecaf451ec932cc7f5057937141b6c824ca2616274aee6dc9e4712cf5b8"
+    },
+    {
+      "run_id": "20261202T093624.344742Z-8c7a0eb36a0d",
+      "phase": "P02",
+      "task": "P02.3-xml-converter-tests",
+      "status": "PASS",
+      "sha256": "63cdb14e45c217703727c3f38f53ad06b6f9fb2f813e78f20d10971cdaf33d67"
+    },
+    {
+      "run_id": "20261202T093626.099640Z-f34b975b9a68",
+      "phase": "P02",
+      "task": "P02.3-splunk-xml-conversion",
+      "status": "PASS",
+      "sha256": "817756c48cadc139978b30a5cd67549b7fa49e525c2f01e007a47d192d79b0c3"
+    },
+    {
+      "run_id": "20261202T093626.428080Z-18ccd5b6fab3",
+      "phase": "P02",
+      "task": "P02.3-splunk-normalize",
+      "status": "PASS",
+      "sha256": "e3e0c389a04159713886c24abc0290624a7562f58c7a3fdb7233b352ed16b15c"
+    },
+    {
+      "run_id": "20261202T093720.235195Z-9944b5fced69",
+      "phase": "P06",
+      "task": "P06.3-splunk-exploratory-replay",
+      "status": "FAIL",
+      "sha256": "cea39ace53f8655ce6d7899b602139c38d79f3f31986e9f74e304d1b3f707158"
+    },
+    {
+      "run_id": "20261202T093737.756787Z-5f590c935d74",
+      "phase": "P06",
+      "task": "P06.3-splunk-exploratory-replay-fixed-reference",
+      "status": "PASS",
+      "sha256": "94d7c5fc23fabe5a2fb52f3e73ea8df72e0e2f4c0f30f434b2946f2db7d253f9"
+    },
+    {
+      "run_id": "20261202T093739.581013Z-62ccfc616d52",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "6a46119fbfc594aae432f4cb89cb832e001a688f4a38ed70086130a4449c48e7"
+    },
+    {
+      "run_id": "20261202T093800.097935Z-a92073c80b06",
+      "phase": "P14",
+      "task": "P14.4-live-http-network-enabled",
+      "status": "PASS",
+      "sha256": "7ce3e8c265ccab478f1b0439d09aa55d94ac35e1fb63a109b36611a50f550e83"
     }
   ]
 }

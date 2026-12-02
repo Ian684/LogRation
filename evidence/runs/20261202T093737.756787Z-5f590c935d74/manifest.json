@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T093737.756787Z-5f590c935d74",
+  "phase": "P06",
+  "task": "P06.3-splunk-exploratory-replay-fixed-reference",
+  "started_at": "2026-12-02T09:37:37.756787+00:00",
+  "ended_at": "2026-12-02T09:37:39.467393+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "00db5ae764c9ec7c0046c2188cf082feaa492ed3",
+  "dirty_diff_sha256": "132e12e55a33a2754d64609aa3a5d3567ac15aa56ad40010a1c8b9609d8df533",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "datasets/manifests/splunk-auth-candidate.json",
+      "sha256": "e5faa3850c5fd6988561d77e4573ff5729b2a00a15a10c62f2a2aaddf6ae9caa",
+      "bytes": 1250
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "e59b4ff22c5bd236fce93311cbdb9f2ec6747e200fb0670e921f9c2512c1ae81",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

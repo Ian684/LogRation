@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_public_capture.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

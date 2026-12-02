@@ -10,11 +10,11 @@
   "checksum_source": "https://raw.githubusercontent.com/splunk/attack_data/master/datasets/attack_techniques/T1078.002/account_lockout/windows-xml.log",
   "bytes": 34521,
   "expected_sha256": "35b70e753d2c0eb3a0dc4bea2abfbc5bfdc78b7249f86ed4898a9cec965c6a28",
-  "computed_sha256": null,
-  "retrieved_at": null,
+  "computed_sha256": "35b70e753d2c0eb3a0dc4bea2abfbc5bfdc78b7249f86ed4898a9cec965c6a28",
+  "retrieved_at": "2026-12-02T09:35:15.452833+00:00",
   "format": "XmlWinEventLog",
-  "mapping_version": null,
-  "selection": null,
-  "split": null,
-  "limit": "The upstream LFS pointer pins content even when the download URL moves. Conversion and split decisions require a verified copy of the capture."
+  "mapping_version": "windows_xml_to_jsonl_v1 -> windows_json_v1",
+  "selection": "All 6 Security events in the 8-event capture; 2 PowerShell channel events explicitly excluded.",
+  "split": "Whole-capture exploratory check; no held-out split",
+  "limit": "Tiny attack capture. Not a representative background or attack recall benchmark."
 }

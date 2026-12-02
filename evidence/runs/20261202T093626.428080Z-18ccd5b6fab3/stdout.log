@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "manifest_sha256": "7e9e717aa70137b1c7091531f0035f7f2e454f7048395d3344bdcba24d9dca31",
+  "quarantine": [],
+  "schema_version": 1,
+  "stats": {
+    "accepted": 6,
+    "canonical_bytes": 6190,
+    "duplicate_contents": 0,
+    "earliest_ts_ms": 1706833618818,
+    "event_type_counts": {
+      "event_4739": 6
+    },
+    "latest_ts_ms": 1706834236161,
+    "missing_required": 0,
+    "raw_bytes": 4688,
+    "read": 6,
+    "rejected": 0,
+    "source_counts": {
+      "windows_security": 6
+    }
+  }
+}

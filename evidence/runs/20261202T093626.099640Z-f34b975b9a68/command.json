@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "scripts/convert_windows_xml.py",
+    "datasets/cache/windows-xml.log",
+    "--out",
+    "datasets/cache/splunk-account-lockout-v1"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

@@ -1,0 +1,9 @@
+warn: could not canonicalize path E:\Codex\LogRation
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.96s
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_public_capture.py", line 96, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\verify_public_capture.py", line 65, in main
+    assert impact["policies"][0]["impact"]["baseline"] == max(0, len(reference) - 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T093626.428080Z-18ccd5b6fab3",
+  "phase": "P02",
+  "task": "P02.3-splunk-normalize",
+  "started_at": "2026-12-02T09:36:26.428080+00:00",
+  "ended_at": "2026-12-02T09:36:27.941634+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "00db5ae764c9ec7c0046c2188cf082feaa492ed3",
+  "dirty_diff_sha256": "dff77a46b5c16c01ec74f725f5f9acba3d8aa9af6a771d5d3956557e2b33af45",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "103a5d621074dcbe566dbc2f315ce31cccd89294c0afd57e59ef00de44d846d4",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

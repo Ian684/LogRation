@@ -16,6 +16,32 @@ attack-recall label.
 
 The LANL authentication archive is published as 7.2G and requires the
 source's usage form. No form was submitted. The package also identifies
-a Splunk Attack Data authentication capture. Shell lookup of both
-official hosts failed. The second input remains pending pinned content,
-license scope, and byte/hash verification. G06 remains BLOCKED.
+a Splunk Attack Data account-lockout capture. Approved network access
+retrieved its 34,521 bytes and verified SHA-256
+`35b70e753d2c0eb3a0dc4bea2abfbc5bfdc78b7249f86ed4898a9cec965c6a28`.
+The upstream source and Apache-2.0 license links are in its manifest.
+
+The XML contains eight events. Conversion selects all six Security
+events and explicitly excludes two PowerShell-channel events. Every
+selected record retains the original capture hash and zero-based event
+position in `LogRationXmlOrigin`. Raw XML and derived JSONL remain in the
+ignored local cache. Normalizer raw bytes describe the derived 4,688-byte
+JSONL. The original XML byte boundary is recorded separately.
+
+The independent Python parser matched every normalized record. Repeated
+normalization was byte-identical. An exploratory native event-count rule
+for EventID 4739, grouped by host with K=2 and a one-day window, produced
+four baseline alerts. Eight candidate policies exercised projection,
+drop and protection. Removing the host or dropping policy-change events
+lost all four keys. A drop-logons policy retained all four keys with no
+byte reduction. Two witnesses reproduced and exact optimization completed.
+Evidence `20261202T093737.756787Z-5f590c935d74`.
+
+This whole-capture experiment has no held-out split. The source is a tiny
+attack scenario and provides no representative background or attack
+recall estimate. G06 still requires representative frozen experiments.
+
+```powershell
+python scripts/fetch_datasets.py datasets/manifests/splunk-auth-candidate.json --max-bytes 65536
+python scripts/verify_public_capture.py
+```
