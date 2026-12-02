@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source": "Loghub OpenSSH, curated by LOGPAI, release v8",
+  "citation": "https://doi.org/10.5281/zenodo.8196385",
+  "license": "Research or academic use with Loghub repository and paper attribution, as stated in the Zenodo record",
+  "url": "https://zenodo.org/records/8196385/files/SSH.tar.gz",
+  "file": "loghub-ssh-v8.tar.gz",
+  "archive_bytes": 4596666,
+  "upstream_md5": "a44e40b4348697dabf2bba56885e0a38",
+  "sha256": "296610a35773f58b7c295e5407fc5ccdf48beb3c544fc14a6309addf904a2712",
+  "member": "SSH.log",
+  "member_bytes": 73417506,
+  "mapping_version": "loghub_openssh_v1",
+  "selection": {
+    "records_per_split": 10000,
+    "rule": "First physical rows for each registered month in source order; no label or event-type filtering",
+    "months": {"Dec": "tuning", "Jan": "held_out"},
+    "time": "Map month/day and wall clock onto a synthetic calendar, December 2000 and January 2001. Civil year and timezone are not available."
+  },
+  "experiment": {"threshold": 3, "window_ms": 60000, "group": "fields.host", "minimum_retention_bps": 10000, "max_new": 0}
+}
