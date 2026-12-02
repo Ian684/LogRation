@@ -1,0 +1,2 @@
+{"url": "https://raw.githubusercontent.com/example/data/a/file.txt", "bytes": 6, "sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721", "status": "NOT_RUN"}
+{"url": "https://raw.githubusercontent.com/example/data/a/file.txt", "file": "sample.bin", "bytes": 6, "expected_sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721", "version": "a", "license": "synthetic test", "computed_sha256": "bef57ec7f53a6d40beb640a780a639c83bc29ac8a9816f1fc6c5c6dcd93c4721", "retrieved_at": "2026-12-02T11:53:15.523757+00:00"}

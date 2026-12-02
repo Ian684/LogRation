@@ -15,57 +15,66 @@ results. The HTTP catalog exposes the checked-in demo and datasets
 imported locally with bounded Windows JSONL or LANL CSV input. Completed
 runs can be exported as JSON, CSV or Markdown.
 
-Bare-log acquisition, board access and simulator results remain distinct
-from software correctness. The data report describes the LANL
-documentation sample separately from authored fixtures. The CPU
-benchmark contains prepared-input and full CLI timings from the
-development host on synthetic workloads.
-Timing of a full overlay, hardware counters, physical power and FPGA
-acceleration remain unmeasured.
+## Evidence
 
-## Verified boundaries
+The frozen public experiments cover 555 Windows events from Splunk and
+20,000 OpenSSH events from Loghub on separate tuning and held-out inputs.
+Independent oracles compared alert keys, witness IDs and hot bytes. The
+OpenSSH held-out sample retained all 1,851 baseline alerts at 666,741 hot
+bytes, compared with 3,649,624 bytes in keep-all. Three OpenSSH and six
+Splunk held-out loss witnesses reproduced. The external pySigma check
+reported 13 supported and seven unsupported pinned public rules. The
+results apply to these inputs and rules. See [the evidence ledger](CLAIMS.md)
+and [the requirements traceability matrix](../spec/REQUIREMENTS_TRACEABILITY.md).
 
-See [CLAIMS.md](CLAIMS.md) and
-[the traceability matrix](../spec/REQUIREMENTS_TRACEABILITY.md) for run IDs.
-The hardware design uses fixed-format stream records and per-policy
-timestamp rings. Vivado syntax analysis ran locally. The bundled
-C compiler failed during simulation elaboration. Vivado's batch
-initialization failed on a separate Tcl library dependency. Formal
-executables were unavailable. Vivado analyzed the pack and two-lane engine
-formal harnesses and three temporary RTL mutations. The behavioral test
-could not elaborate the baseline, so none of the mutations has a detection
-receipt. The local board profile is unconfigured.
+The x86-64 benchmark includes 1,620 prepared-input kernel durations, a
+two-size synthetic replay profile and 20 timed release-mode measurements on
+the frozen OpenSSH inputs. The scalar and mixed CPU paths produced identical
+alert streams throughout the public release profile. ARMv7 release binaries
+passed 51 tests in Cortex-A9 emulation. Same-board ARM and FPGA performance
+remain unmeasured. See [the benchmark results](benchmark.md) and
+[the ARMv7 job](https://github.com/Ian684/LogRation/actions/runs/46874148768/job/143435805009).
 
-Approved localhost access allowed the actual HTTP suite to pass.
-Ten real Edge scenarios then verified local import, malformed input,
-actual replay IDs and matching UI/API counts, witness download and CLI
-reproduction, CSV export, infeasible optimization, invalid budgets,
-hardware blocking and zero-baseline display. A screenshot is retained
-in docs/demo/studio-impact.png. Remaining screen and scenario scope
-requires further review. Evidence 20261202T094640.495837Z-9adc38b4872d.
+In Linux Verilator, Rust and Python matched 100,104 prepared RTL vectors
+across four profiles, and three deliberate mutants produced actual mask
+or event ID differences. ABC BMC and Z3 cover passed at depth 64 for both
+the engine and stream packer. Seven covers reached their targets in the
+expanded harnesses. The bounds apply to the modeled configurations. See
+[the full vector and mutation run](https://github.com/Ian684/LogRation/actions/runs/46871830304)
+and [the expanded formal job](https://github.com/Ian684/LogRation/actions/runs/46874148768/job/143435804700).
 
-The pinned Splunk capture supplied eight XML events, with six Security
-events selected and two unsupported PowerShell-channel events counted.
-Independent per-record normalization and repeated bytes matched.
-Exploratory replay produced four baseline keys and two reproduced
-witnesses. The source is too small for representative held-out claims.
-The external pySigma 2.2.0 check covered 20 pinned public rules, with
-13 supported IDs and field sets matching. Seven were explicitly unsupported.
+The complete Vivado batch flow still fails while loading
+`librdi_tcltasks.dll`. No full overlay, timing report or physical device
+result exists. Rust and Python prepared 1,096 matching input and expected
+output records for a future authorized PYNQ-Z2 smoke run. This receipt
+covers host preparation. See `20261202T111550.465589Z-c253674b0953` and
+`20261202T114721.821570Z-e4770df4538c`.
 
-The Windows preview archive from source `1d141cc5` contains the compiled
-CLI, source and built Studio assets. Archive CRC and 147 file hashes
-were checked. The extracted CLI ran the synthetic demo and emitted
-21 baseline alerts across the two rules. Evidence
-`20261202T092145.091463Z-005a8ae92fe4`. The extracted CLI also verified
-the local demo inputs and Studio assets, wrote a replay profile and
-exported JSON and CSV. Raw receipts are retained in the local repository.
+Sixteen real Edge scenarios passed, including local import, selected
+rules, UTC timeline, CPU measurement, cancellation and witness reproduction.
+The witness inspector verified the exact maximum 64-bit unsigned value.
+The latest isolated Windows checkout rebuilt Studio, replayed the demo,
+passed the software suite and verified the evidence inventory. OSV, npm
+and Gitleaks checked the documented versions and history without reporting
+findings. See `20261202T114831.181379Z-ce7e951084e8` and
+`20261202T115055.802121Z-8a31f3f5ca76`.
+
+## Local engineering preview
+
+`build/deliverables/LogRation-0.1.0-windows-preview-08d02585.zip` contains
+the compiled Windows CLI, source and built Studio assets from `08d02585`.
+The ZIP CRC and 165 member hashes passed. The extracted CLI verified the
+demo inputs and assets, replayed 21 baseline alerts, wrote a benchmark
+profile and exported JSON and CSV. The bundle SHA-256 is
+`c756367a906be1def6a9caa125986005c21821463d0222209c2855c1e8212bf4`.
+See `20261202T115113.318773Z-d6e72f751d55` for the package receipt.
 
 ## Release labels
 
 | Label | State |
 |---|---|
-| SOFTWARE_READY | BLOCKED: representative data, browser acceptance and release checks pending |
-| RTL_VERIFIED | BLOCKED: end-to-end RTL simulation and bounded formal checks pending |
+| SOFTWARE_READY | BLOCKED: original-code licensing and final release checks pending |
+| RTL_VERIFIED | IN_PROGRESS: expanded AXI run and coverage artifact verification pending |
 | IMPLEMENTED | BLOCKED: complete overlay and timing receipt unavailable |
 | BOARD_CORRECT | BLOCKED: verified overlay and authorized board session unavailable |
 | ACCELERATION_DEMONSTRATED | NOT_RUN |

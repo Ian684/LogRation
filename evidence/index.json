@@ -1260,6 +1260,34 @@
       "task": "P14.4-exact-witness-edge",
       "status": "PASS",
       "sha256": "f2a43df98953c4e44403c8f47830f52e2895ba31b6c23bfa1062e517fe68c609"
+    },
+    {
+      "run_id": "20261202T115055.485891Z-e1a4bb77017a",
+      "phase": "P16",
+      "task": "P16.2-current-release-build",
+      "status": "PASS",
+      "sha256": "847ee6a207a70d09db94fa917aa048c0b80b20bf6f6e83972362057053d2b931"
+    },
+    {
+      "run_id": "20261202T115055.802121Z-8a31f3f5ca76",
+      "phase": "P15",
+      "task": "P15.3-current-clean-reproduction",
+      "status": "PASS",
+      "sha256": "bcf5b8235cdff98826ff74c2ef9c1b571aa1f1bf025eca47f62424ba75190c55"
+    },
+    {
+      "run_id": "20261202T115113.318773Z-d6e72f751d55",
+      "phase": "P16",
+      "task": "P16.2-current-windows-preview",
+      "status": "PASS",
+      "sha256": "f3ff25043e4738d39a44961bfd5cc83e188f58652602d0e29ee263042fa52074"
+    },
+    {
+      "run_id": "20261202T115313.809811Z-e69f3126312d",
+      "phase": "P00",
+      "task": "P00",
+      "status": "PASS",
+      "sha256": "899d17229f4bae7d2309e01a82199bc3b302052791c78b2d79fe342a743930db"
     }
   ]
 }

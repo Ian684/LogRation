@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T11:49:00Z.
+- Last update (UTC): 2026-12-02T11:54:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
@@ -56,3 +56,6 @@
 - A fresh checkout exposed a test-only missing build directory. The SSH argument test now creates its scratch root. Retained clean failure 20261202T114416.211367Z-546adc63dd67 and passing P00 20261202T114705.952801Z-850f632bebd5. Gitleaks 8.30.1 scanned 31 commits with no findings (20261202T114506.363024Z-321b02abc49a).
 - Board smoke input and expected outputs were prepared and checked per record by Rust and Python for 1,096 synthetic events in four batches. Actual programming and DMA execution remain blocked (20261202T114721.821570Z-e4770df4538c).
 - Screenshot review caught rounding of a 64-bit witness field in JavaScript. The API now provides exact text from the durable witness, and the Edge rerun verified `18446744073709551615` exactly (20261202T114831.181379Z-ce7e951084e8). The binary, reports and 163 archive members passed in the preview for source 84a89ac1 (20261202T114515.870274Z-b5bea28d6f4a).
+- The expanded formal run at 84a89ac passed both 64-cycle BMC harnesses and all seven covers; the job uploaded the formal traces. The follow-up at 08d0258 produced line coverage in all four engine builds (66/70 points each). The top model reused the engine wrapper object, causing a link failure. Each model now builds in its own object directory; hosted simulation is in progress. Jobs 143435804700 and 143439592312.
+- The isolated Windows rerun at 08d0258 passed the cached install, Studio build, software regression, CLI replay and evidence verification (20261202T115055.802121Z-8a31f3f5ca76). The registered P00 receipt also reproduced (20261202T115313.809811Z-e69f3126312d).
+- The `08d02585` engineering preview verified 165 member hashes and the extracted release CLI doctor, benchmark and report outputs. ZIP SHA-256 c756367a906be1def6a9caa125986005c21821463d0222209c2855c1e8212bf4 (20261202T115113.318773Z-d6e72f751d55).

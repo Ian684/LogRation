@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T115313.809811Z-e69f3126312d",
+  "phase": "P00",
+  "task": "P00",
+  "started_at": "2026-12-02T11:53:13.809811+00:00",
+  "ended_at": "2026-12-02T11:53:15.554315+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "08d025857150749d1f8ee59ba6be283639eda85b",
+  "dirty_diff_sha256": "bc32030c3e8d336c7cfd29d5a474c6b223c206969c2ce692005d20cff54d612b",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "e798fecf8500ce756acf0bf85129cf82bfe0b6d607c1482c583c6425204f42fd",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

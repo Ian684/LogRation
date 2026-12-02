@@ -35,6 +35,14 @@ procedure is described in [the benchmark report](docs/results/benchmark.md).
 The [LANL documentation preview](datasets/README.md) is a separate set of
 three published records.
 
+For the registered OpenSSH splits, acquire the pinned archive and replay it:
+
+```powershell
+New-Item -ItemType Directory -Force datasets/cache | Out-Null
+curl.exe --fail --show-error --silent --max-filesize 8388608 --output datasets/cache/loghub-ssh-v8.tar.gz https://zenodo.org/records/8196385/files/SSH.tar.gz
+python scripts/run.py benchmark --suite public --backend cpu
+```
+
 ## Studio
 
 ```powershell

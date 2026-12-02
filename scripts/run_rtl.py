@@ -158,6 +158,7 @@ def verify_cpu_vectors(path, binary, p, g):
 
 def verilator_test(verilator, bench, options, sources, scratch, full, trace=False):
     top = bench.stem
+    object_dir = scratch / f"obj_{top}"
     flags = ["--binary"]
     driver = []
     if full:
@@ -167,11 +168,11 @@ def verilator_test(verilator, bench, options, sources, scratch, full, trace=Fals
         driver = [ROOT / "simulation" / "run_with_coverage.cpp"]
     if trace:
         flags.append("--trace")
-    execute([verilator, *flags, "--timing", "--top-module", top, *options,
+    execute([verilator, *flags, "--timing", "--top-module", top, "--Mdir", object_dir, *options,
              *sources, bench, *driver], scratch)
     binary = f"V{top}" + (".exe" if os.name == "nt" else "")
     arguments = ["+trace"] if trace else []
-    output = execute([scratch / "obj_dir" / binary, *arguments], scratch, engine=top == "tb_engine")
+    output = execute([object_dir / binary, *arguments], scratch, engine=top == "tb_engine")
     if full:
         kind = top.removeprefix("tb_")
         execute(["verilator_coverage", "--annotate", f"coverage-{kind}",
@@ -239,6 +240,8 @@ def verify_mutations(root, vivado_root, syntax_only):
             verify_profile(profile, scratch, False, vivado_root, syntax_only,
                            mutated_sources(name, scratch), trace=True)
         except EngineMismatch:
+            if shutil.which("verilator") and (scratch / "failure.vcd").stat().st_size == 0:
+                raise RuntimeError(f"mutation {name} did not preserve a mismatch waveform")
             print(f"Mutation {name}: detected by the engine oracle", flush=True)
         else:
             if not syntax_only:

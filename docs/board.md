@@ -21,6 +21,16 @@ python scripts/build_fpga.py --probe
 python scripts/run.py fpga-build --profile p32_g64_k8_100mhz
 ```
 
+Prepare the synthetic smoke input independently of board access:
+
+```powershell
+python scripts/prepare_board_smoke.py --profile p32_g64_k8_100mhz
+```
+
+The receipt under `build/board-smoke/` identifies 1,096 records across
+four batches, with input and expected-output hashes. The host verifies
+each expected mask through independent Python and Rust implementations.
+
 Use same-build .bit/.hwh files and retain the implementation reports
 before enabling board reprogramming. The Python board runner requires
 known MMIO addresses, build ID, P/G/KMAX, DMA length width, hashes and

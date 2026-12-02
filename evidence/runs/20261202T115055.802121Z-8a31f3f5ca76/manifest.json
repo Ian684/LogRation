@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T115055.802121Z-8a31f3f5ca76",
+  "phase": "P15",
+  "task": "P15.3-current-clean-reproduction",
+  "started_at": "2026-12-02T11:50:55.802121+00:00",
+  "ended_at": "2026-12-02T11:51:53.607736+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "08d025857150749d1f8ee59ba6be283639eda85b",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "15e20a207105ee06554220b8e3d84618f696899b61b9e803864fd0d85b370e03",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}
