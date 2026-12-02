@@ -5,6 +5,15 @@ the board host, key, independently verified host key, and dedicated
 workspace are authorized. The board test entry currently verifies
 prerequisites and does not deploy automatically.
 
+Run the read-only board doctor before considering an overlay load. It uses
+the configured key, checks the independently verified host key and reports
+the platform, runtime versions and available memory without reprogramming
+the board.
+
+```powershell
+python scripts/run.py board-test --profile local --doctor-only
+```
+
 Build a verified overlay with the actual PYNQ-Z2 preset:
 
 ```powershell

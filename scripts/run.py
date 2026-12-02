@@ -46,6 +46,8 @@ def main():
     board = modes.add_parser("board-test")
     board.add_argument("--profile", required=True, choices=["local"])
     board.add_argument("--confirm-board", action="store_true")
+    board.add_argument("--doctor-only", action="store_true")
+    board.add_argument("--overlay", type=Path)
     benchmark = modes.add_parser("benchmark")
     benchmark.add_argument("--suite", choices=("public", "synthetic"), required=True)
     benchmark.add_argument("--backend", choices=("cpu", "fpga"), required=True)
@@ -78,17 +80,25 @@ def main():
         argv = ["python", "scripts/board_test.py", "--profile", args.profile]
         if args.confirm_board:
             argv.append("--confirm-board")
+        if args.doctor_only:
+            argv.append("--doctor-only")
+        if args.overlay:
+            argv.extend(("--overlay", str(args.overlay)))
         phase_id, task, timeout, inputs = "P12", "P12.3", 60, []
     elif args.mode == "benchmark":
         if args.backend == "fpga":
             print("BLOCKED: verified overlay and same-board CPU comparison are unavailable", file=sys.stderr)
             return 2
         if args.suite == "public":
-            print("BLOCKED: no frozen representative public benchmark acquired", file=sys.stderr)
-            return 2
-        argv = PHASES["P07"]
-        if args.full:
-            argv = [*argv[:-1], "tiled_bench"]
+            source = ROOT / "datasets/cache/loghub-ssh-v8.tar.gz"
+            if not source.is_file():
+                print("BLOCKED: acquire the OpenSSH archive listed in docs/results/datasets.md", file=sys.stderr)
+                return 2
+            argv = ["python", "scripts/verify_openssh_background.py"]
+        else:
+            argv = PHASES["P07"]
+            if args.full:
+                argv = [*argv[:-1], "tiled_bench"]
         phase_id, task, timeout, inputs = "P07", "P07.2", 300, []
     elif args.mode == "exec":
         argv = args.argv[1:] if args.argv[:1] == ["--"] else args.argv

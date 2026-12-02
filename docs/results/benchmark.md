@@ -66,3 +66,11 @@ python scripts/summarize_cpu.py evidence/runs/20261202T080857.809230Z-f5b3bb4f52
 python scripts/summarize_cpu.py evidence/runs/20261202T084548.030766Z-18cbd1d453e2/stdout.log
 python scripts/profile_replay_pipeline.py
 ```
+
+The public CPU command now replays the frozen OpenSSH splits with nine
+policies on two 10,000-event datasets. The measured debug-build CLI
+wall times were 1.565 s for tuning and 1.319 s for held-out. The run
+records stage times and input hashes. These are single profiles of
+normalized input and are kept separate from release-mode kernel
+measurements and board comparisons. Evidence
+`20261202T112821.227417Z-5983e01347d0`.

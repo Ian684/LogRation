@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "build/check-overlay-tcl.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

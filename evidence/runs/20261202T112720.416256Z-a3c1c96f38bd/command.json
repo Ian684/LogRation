@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "python",
+    "scripts/build_fpga.py",
+    "--profile",
+    "p16_g64_k8_100mhz",
+    "--timeout",
+    "90"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 150
+}

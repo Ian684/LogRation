@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "python",
+    "scripts/board_test.py",
+    "--profile",
+    "local",
+    "--doctor-only"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 60
+}

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/verify_openssh_background.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 300
+}

@@ -1,0 +1,13 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/state_bank.sv" into library work
+INFO: [VRFC 10-311] analyzing module state_bank
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/event_count_lane.sv" into library work
+INFO: [VRFC 10-311] analyzing module event_count_lane
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/core/policy_engine.sv" into library work
+INFO: [VRFC 10-311] analyzing module policy_engine
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/rtl/stream/pack.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/formal/engine_formal.sv" into library work
+INFO: [VRFC 10-311] analyzing module engine_formal
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "E:/Codex/LogRation/formal/pack_formal.sv" into library work
+INFO: [VRFC 10-311] analyzing module pack_formal
+Syntax-only: bounded checks were not run.

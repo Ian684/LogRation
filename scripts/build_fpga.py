@@ -61,7 +61,8 @@ def main():
         source_hash.update(path.read_bytes())
     source_hash.update(json.dumps(profile, sort_keys=True).encode())
     build_id = source_hash.hexdigest()[:16]
-    outcome = subprocess.run([*command, tcl, "-tclargs", ROOT, scratch, *map(str, profile.values()), build_id],
+    dimensions = [str(profile[key]) for key in ("policies", "groups", "kmax", "clock_mhz")]
+    outcome = subprocess.run([*command, tcl, "-tclargs", ROOT, scratch, *dimensions, build_id],
                              cwd=scratch, env=env, timeout=args.timeout, check=False)
     artifacts = {item.name: {"bytes": item.stat().st_size, "sha256": digest(item)}
                  for item in sorted(scratch.iterdir()) if item.is_file()}

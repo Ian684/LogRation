@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T112658.679942Z-211340355061",
+  "phase": "P11",
+  "task": "P11.1-validate-tcl-command-arguments",
+  "started_at": "2026-12-02T11:26:58.679942+00:00",
+  "ended_at": "2026-12-02T11:26:59.025386+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "5445fe7ca1402b8d3e0bde7046608001df5fb120",
+  "dirty_diff_sha256": "e6c9975071498961ef2ab65b536bcd6963c6a1895586634d476990584cbb6f93",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "fpga/pynq-z2/tcl/build_overlay.tcl",
+      "sha256": "020c8a99a4266c2065ce1cdc6e5c80419e384c5d3d1ae6504bd57033c8a9a370",
+      "bytes": 5567
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "30c633cf4019b47323172a80d9b85e03e8553b511eadc95ae5abb2a96a972aa3",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

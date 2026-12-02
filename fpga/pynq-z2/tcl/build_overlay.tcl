@@ -21,13 +21,15 @@ set ps [create_bd_cell -type ip -vlnv xilinx.com:ip:processing_system7 ps]
 apply_bd_automation -rule xilinx.com:bd_rule:processing_system7 -config {
     apply_board_preset 1 make_external {FIXED_IO, DDR} Master Disable Slave Disable
 } $ps
-set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_USE_S_AXI_HP0 1 +    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $clock_mhz] $ps
+set_property -dict [list CONFIG.PCW_USE_M_AXI_GP0 1 CONFIG.PCW_USE_S_AXI_HP0 1 \
+    CONFIG.PCW_FPGA0_PERIPHERAL_FREQMHZ $clock_mhz] $ps
 set dma [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_dma dma]
 set_property -dict {CONFIG.c_include_sg 0 CONFIG.c_sg_length_width 23
     CONFIG.c_m_axis_mm2s_tdata_width 64 CONFIG.c_s_axis_s2mm_tdata_width 64
     CONFIG.c_m_axi_mm2s_data_width 64 CONFIG.c_m_axi_s2mm_data_width 64} $dma
 set engine [create_bd_cell -type module -reference logration_top engine]
-set_property -dict [list CONFIG.P $p CONFIG.G $groups CONFIG.KMAX $kmax +    CONFIG.BUILD_ID 0x$build_id] $engine
+set_property -dict [list CONFIG.P $p CONFIG.G $groups CONFIG.KMAX $kmax \
+    CONFIG.BUILD_ID 0x$build_id] $engine
 set ctl [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect control]
 set_property -dict {CONFIG.NUM_SI 1 CONFIG.NUM_MI 2} $ctl
 set mem [create_bd_cell -type ip -vlnv xilinx.com:ip:axi_interconnect memory]
@@ -60,7 +62,8 @@ set peripheral_reset [get_bd_pins reset/peripheral_aresetn]
 foreach endpoint {dma/axi_resetn engine/aresetn control/S00_ARESETN control/M00_ARESETN
     control/M01_ARESETN memory/S00_ARESETN memory/S01_ARESETN memory/M00_ARESETN
 } {connect_bd_net $peripheral_reset [get_bd_pins $endpoint]}
-connect_bd_net [get_bd_pins reset/interconnect_aresetn] +    [get_bd_pins control/ARESETN] [get_bd_pins memory/ARESETN]
+connect_bd_net [get_bd_pins reset/interconnect_aresetn] \
+    [get_bd_pins control/ARESETN] [get_bd_pins memory/ARESETN]
 assign_bd_address
 validate_bd_design
 save_bd_design
