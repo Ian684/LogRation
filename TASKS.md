@@ -10,7 +10,7 @@
 | P02.1 | P00/P01 | PASS | Rust workspace, lockfile and v1 schemas | `20261202T075142.983444Z-f6e1e76ed4b4` | `cargo test --workspace --locked --offline` |
 | P02.2 | P00/P01, P02.1 | PASS | Windows JSONL, LANL CSV, strict/quarantine CLI | `20261202T075346.715837Z-3ed4e87ee2f2` | `python scripts/run.py phase P02` |
 | P02.3 | P00/P01, P02.2 | PASS | 40 authored records, 3 LANL documentation records and 6 real Splunk Security records match independent normalization | 20261202T093737.756787Z-5f590c935d74 | Preserve tiny-capture and selection limits |
-| P03.1 | P02 | IN_PROGRESS | Restricted Sigma/YAML compiler, 50 profile tests; public rules and pySigma cross-check pending | 20261202T080150.322529Z-0dabfa35b3c3 | Compare pinned public rule pack with pySigma |
+| P03.1 | P02 | PASS | 50 profile tests plus 20 pinned public rules checked with pySigma 2.2.0; 13 supported identities and field sets match, 7 explicit unsupported | 20261202T094144.202780Z-039aadef0430 | Reproduce with scripts/verify_public_sigma.py |
 | P03.2 | P02, P03.1 | PASS | Native event_count and temporal_ordered with typed groups | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
 | P03.3 | P02, P03.2 | PASS | Independent Python oracle, handwritten Appendix B, 100 seeds | 20261202T080153.365601Z-c48b5109605f | python scripts/run.py phase P03 |
 | P04.1 | P02/P03 | PASS | Offline typed keep, drop, protection and field projection | 20261202T080200.363128Z-018e11f76ed7 | python scripts/run.py phase P04 |

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/fetch_sigma_rules.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

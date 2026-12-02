@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "build/sigma-env/Scripts/python.exe",
+    "-m",
+    "pip",
+    "install",
+    "pysigma==2.2.0"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

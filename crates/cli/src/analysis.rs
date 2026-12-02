@@ -34,7 +34,9 @@ pub fn rules(command: RuleCommand) -> Result<ExitCode, Box<dyn Error>> {
             }
             Err(error) => {
                 let message = error.to_string();
-                let status = if message.starts_with("unsupported Sigma") {
+                let status = if message.starts_with("unsupported Sigma")
+                    || message.starts_with("unsupported YAML")
+                {
                     "unsupported"
                 } else {
                     "invalid"

@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "build/sigma-env/Scripts/python.exe",
+    "scripts/verify_public_sigma.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

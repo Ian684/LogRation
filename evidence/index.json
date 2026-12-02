@@ -693,6 +693,48 @@
       "task": "P14.4-live-http-network-enabled",
       "status": "PASS",
       "sha256": "7ce3e8c265ccab478f1b0439d09aa55d94ac35e1fb63a109b36611a50f550e83"
+    },
+    {
+      "run_id": "20261202T093911.406895Z-aaaeb61671fb",
+      "phase": "P03",
+      "task": "P03.1-pysigma-versions",
+      "status": "PASS",
+      "sha256": "c38e30930f19a7af729f47e9f2ae9850fd40d05e77f35742037d13e01d7182ca"
+    },
+    {
+      "run_id": "20261202T093933.784089Z-9a25bf567cd9",
+      "phase": "P03",
+      "task": "P03.1-pysigma-isolated-install",
+      "status": "PASS",
+      "sha256": "366b896c663dbacce74af644a76f6bdbcb04bc89c43e66ae6345f9b81f20664a"
+    },
+    {
+      "run_id": "20261202T094015.177482Z-217a4e19460a",
+      "phase": "P03",
+      "task": "P03.1-public-sigma-intake",
+      "status": "PASS",
+      "sha256": "9fe94332d482e3d22694b7c1c04b7d85d81bca3516c024542a8a7121cb31b606"
+    },
+    {
+      "run_id": "20261202T094102.994040Z-bae8631b2ae5",
+      "phase": "P03",
+      "task": "P03.1-public-pysigma-crosscheck",
+      "status": "PASS",
+      "sha256": "fbab29f0db6a2061cb7fb0696118c851f08b7eb2e5a5141db7ea17b47c7a7e1a"
+    },
+    {
+      "run_id": "20261202T094144.202780Z-039aadef0430",
+      "phase": "P03",
+      "task": "P03.1-public-pysigma-diagnostics-rerun",
+      "status": "PASS",
+      "sha256": "8d57a783ccad88ce1165402b6e1eb72df3b0ddd3d38cbfaa550724daf8a2b25e"
+    },
+    {
+      "run_id": "20261202T094145.117492Z-c6c8748debcc",
+      "phase": "P02",
+      "task": "software",
+      "status": "PASS",
+      "sha256": "efa5e510ad6fd9b8624955f16333f3a4f2dac89fa6935a157c14a397deb4ae06"
     }
   ]
 }

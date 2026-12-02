@@ -17,6 +17,9 @@ classification and scope are listed in datasets/README.md.
 
 [Splunk Attack Data](https://github.com/splunk/attack_data) specifies
 Apache-2.0 at the repository level. Its candidate file is not included.
-No SigmaHQ rule pack is bundled. PYNQ hardware, AMD Vivado, and vendor
+The pinned SigmaHQ validation manifest is in `rules/public`. Downloaded
+rule text stays in the ignored local cache. Its upstream license index
+identifies Detection Rule License 1.1. The optional pySigma 2.2.0 parser
+runs in an isolated project environment. PYNQ hardware, AMD Vivado, and vendor
 IP are independent dependencies governed by the relevant upstream
 conditions. This repository does not distribute those binaries or IP.
