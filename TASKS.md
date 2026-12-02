@@ -27,7 +27,7 @@
 | P08.1 | P03/P04/P07.1 | PASS | Validated event_count subset and partition merge equivalence | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
 | P08.2 | P03/P04/P07.1, P08.1 | PASS | Generated ABI constants, 1607 binary cases and 8 malformed checks | 20261202T080714.291706Z-a5a0c77e917a | python scripts/run.py phase P08 |
 | P08.3 | P03/P04/P07.1, P08.2 | PASS | Architecture and resource bounds, hazard and ABI ADR | 20261202T080714.291706Z-a5a0c77e917a | See docs/spec/HARDWARE.md |
-| P09.1 | P08 | BLOCKED | RTL lane and state bank elaborated; vendor GCC fails before simulation | 20261202T083318.274935Z-16e0a2e9edb1 | Use working Verilator or repair xsim GCC startup |
+| P09.1 | P08 | BLOCKED | RTL lane and state bank elaborated; snapshot links with approved tools; xsim simulator feature unavailable | 20261202T094259.271156Z-f710ea21eab4 | Diagnose xsim simulator feature or use Verilator |
 | P09.2 | P08, P09.1 | BLOCKED | Dispatcher, AXI framing/control and directed testbench syntax analyzed | 20261202T083326.884762Z-4afcab03d479 | Run AXI testbench with working simulator |
 | P09.3 | P08, P09.2 | BLOCKED | Four profiles syntax checked; four simulation attempts blocked during C compile | 20261202T083318.274935Z-16e0a2e9edb1 | python scripts/run.py phase P09 |
 | P10.1 | P09 | BLOCKED | Seeded vectors and RTL engine harness prepared; no simulated comparisons | 20261202T083318.274935Z-16e0a2e9edb1 | Install or configure a usable simulator |
@@ -44,9 +44,9 @@
 | P13.3 | P06/P07/P12, P13.2 | BLOCKED | Device timings, resources and hardware throughput unavailable | — | Complete P11/P12 |
 | P14.1 | P04/P05 | IN_PROGRESS | Analysis CLI, doctor, benchmark, and JSON/CSV/Markdown report exports | 20261202T090753.560713Z-26249df06543; 20261202T092145.091463Z-005a8ae92fe4 | Verify public and hardware demos when enabled |
 | P14.2 | P04/P05, P14.1 | IN_PROGRESS | Axum bounded import, stable catalog pagination, immutable run output, witness persistence and report formats | 20261202T090753.560713Z-26249df06543 | Verify live HTTP |
-| P14.3 | P04/P05, P14.2 | BLOCKED | Import, provenance, impact filter, optimizer budget and report UI compiled; browser loopback blocked | 20261202T092052.697133Z-652d029e453b; 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
-| P14.4 | P04/P05, P14.3 | BLOCKED | Actual CLI HTTP scenarios pass with approved network access; browser E2E pending | 20261202T090753.560713Z-26249df06543; 20261202T093800.097935Z-a92073c80b06 | Run browser E2E |
-| P15.1 | Relevant module gates | BLOCKED | Formal download arguments repaired and checked; RTL mutation CI registered; Git Bash startup failed; hosted CI pending | 20261202T092648.927116Z-5c0adbeaeeb6; 20261202T092649.529006Z-997ec1c6c8d3 | Run CI with permitted tool paths |
+| P14.3 | P04/P05, P14.2 | IN_PROGRESS | Real Edge import/replay/impact/witness/export verified, screenshot retained; remaining UI scope incomplete | 20261202T092052.697133Z-652d029e453b; 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
+| P14.4 | P04/P05, P14.3 | IN_PROGRESS | Actual HTTP and 10 real Edge scenarios pass; review remaining required scenarios | 20261202T090753.560713Z-26249df06543; 20261202T094640.495837Z-9adc38b4872d | Extend browser coverage to remaining scenarios |
+| P15.1 | Relevant module gates | BLOCKED | Workspace fmt and Clippy passed with approved tools; hosted CI pending | 20261202T094715.751280Z-36b10fcd1567; 20261202T094720.769754Z-02f6c8b1e88a | Verify hosted CI outcomes |
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed with existing npm cache; clean RTL pending | 20261202T091836.076723Z-e88f1fbab932 | Verify RTL when the simulator can execute |
 | P16.1 | P00–P15 | IN_PROGRESS | Claim ledger and traceability with original gate disposition | 20261202T084653.448041Z-e00e9780f9a6 | Complete release-gate checks when prerequisites are available |

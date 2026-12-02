@@ -735,6 +735,76 @@
       "task": "software",
       "status": "PASS",
       "sha256": "efa5e510ad6fd9b8624955f16333f3a4f2dac89fa6935a157c14a397deb4ae06"
+    },
+    {
+      "run_id": "20261202T094259.271156Z-f710ea21eab4",
+      "phase": "P09",
+      "task": "P09.3-authorized-simulator-rerun",
+      "status": "FAIL",
+      "sha256": "eb3995f70c1d423af4d93bcf279caf2bb85b5149f440b85acf85f964d536df9d"
+    },
+    {
+      "run_id": "20261202T094338.034360Z-22c1f75cff83",
+      "phase": "P14",
+      "task": "P14.4-browser-test-dependency",
+      "status": "FAIL",
+      "sha256": "7dc476ea81b85a7192c1c6504de9ed92b4c3cc863e658332bfdd8e109a7c67e1"
+    },
+    {
+      "run_id": "20261202T094355.808806Z-9a54c6147106",
+      "phase": "P14",
+      "task": "P14.4-browser-test-versions",
+      "status": "PASS",
+      "sha256": "663612f8c2ad824bc85a109806299f91c97da0897d820abc27fc197c173d6176"
+    },
+    {
+      "run_id": "20261202T094417.615950Z-29ae0c04bf92",
+      "phase": "P14",
+      "task": "P14.4-browser-test-dependency-pinned",
+      "status": "PASS",
+      "sha256": "71cbbe411fb36cb6d610ab550703a33f3425d533645db73acdc94b86b31acd48"
+    },
+    {
+      "run_id": "20261202T094524.146766Z-334fce045fd0",
+      "phase": "P14",
+      "task": "P14.4-edge-real-browser",
+      "status": "FAIL",
+      "sha256": "ac9d0b49249f2246f6b6e8c657a998549061b9de9dd859fd21c5010622570408"
+    },
+    {
+      "run_id": "20261202T094554.051061Z-dceeba413923",
+      "phase": "P14",
+      "task": "P14.4-edge-real-browser-rerun",
+      "status": "FAIL",
+      "sha256": "a41c4731d5ab875921feb38cee5733fdb8cecffc5f7832997ec795cc00426523"
+    },
+    {
+      "run_id": "20261202T094631.816945Z-086de32d4efc",
+      "phase": "P14",
+      "task": "P14.3-dataset-accessible-label-build",
+      "status": "PASS",
+      "sha256": "47551a8068d52d73ad50898bd6de85514d50232bf60905953381c65a89a22db2"
+    },
+    {
+      "run_id": "20261202T094640.495837Z-9adc38b4872d",
+      "phase": "P14",
+      "task": "P14.4-edge-dataset-label-rerun",
+      "status": "PASS",
+      "sha256": "c2064abc6e64ccdd7b03e3e02334625f3b2c62c4b654d8760c101402031f0c0f"
+    },
+    {
+      "run_id": "20261202T094715.751280Z-36b10fcd1567",
+      "phase": "P15",
+      "task": "P15.1-clippy-approved-rerun",
+      "status": "PASS",
+      "sha256": "22b4fed0e1795c8e50155cb3a6770026e265d6761a54b8e6664b9e51ce9abf68"
+    },
+    {
+      "run_id": "20261202T094720.769754Z-02f6c8b1e88a",
+      "phase": "P15",
+      "task": "P15.1-fmt-approved-rerun",
+      "status": "PASS",
+      "sha256": "3b71f62877f778aeb93d1609c6e3d3363d8d4df313a53498f910a7ae9246b9d8"
     }
   ]
 }

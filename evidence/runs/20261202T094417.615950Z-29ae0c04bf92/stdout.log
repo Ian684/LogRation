@@ -1,0 +1,9 @@
+Collecting playwright==1.65.3
+  Downloading playwright-1.65.3-py3-none-win_amd64.whl.metadata (3.3 kB)
+Collecting greenlet<4.0.0,>=3.1.1 (from playwright==1.65.3)
+  Using cached greenlet-3.5.6-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Downloading playwright-1.65.3-py3-none-win_amd64.whl (42.6 MB)
+   ---------------------------------------- 42.6/42.6 MB 3.5 MB/s eta 0:00:00
+Using cached greenlet-3.5.6-cp312-cp312-win_amd64.whl (324 kB)
+Installing collected packages: greenlet, playwright
+Successfully installed greenlet-3.5.6 playwright-1.65.3

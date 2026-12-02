@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "build/sigma-env/Scripts/python.exe",
+    "-m",
+    "pip",
+    "install",
+    "playwright==1.65.3"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

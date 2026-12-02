@@ -13,3 +13,19 @@
 5. Read the prepared CPU timings in the benchmark report. The FPGA
    page displays its current availability. No live hardware demo or
    FPGA speed measurement is available.
+
+The screenshot below comes from an actual Edge run importing the authored
+Windows fixture through Studio. The 11 baseline and lost keys were checked
+against the completed run API. The downloaded witness reproduced with the
+CLI. Evidence `20261202T094640.495837Z-9adc38b4872d`.
+
+![Imported synthetic Windows fixture replay](studio-impact.png)
+
+Run the browser checks with installed Microsoft Edge and the existing CLI
+and Studio build. The script creates a fresh state directory and tests
+real server responses without HTTP response mocks.
+
+```powershell
+build/sigma-env/Scripts/python.exe -m pip install playwright==1.65.3
+build/sigma-env/Scripts/python.exe scripts/verify_browser.py
+```

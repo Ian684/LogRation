@@ -1,0 +1,34 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 110, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 45, in main
+    dataset = imported.value.json()
+              ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\sync_api\_generated.py", line 22331, in json
+    return mapping.from_maybe_impl(self._sync(self._impl_obj.json()))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\network.py", line 1061, in json
+    content = await self.text()
+              ^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\network.py", line 1057, in text
+    content = await self.body()
+              ^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\network.py", line 1053, in body
+    (await self._channel.body(timeout=NO_TIMEOUT))["binary"]
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Response.json: Protocol error (Network.getResponseBody): Request content was evicted from inspector cache
+Response body is not available for a response that was navigated away from. Read response.body() before triggering any navigation.

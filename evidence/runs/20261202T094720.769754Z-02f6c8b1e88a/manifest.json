@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T094720.769754Z-02f6c8b1e88a",
+  "phase": "P15",
+  "task": "P15.1-fmt-approved-rerun",
+  "started_at": "2026-12-02T09:47:20.769754+00:00",
+  "ended_at": "2026-12-02T09:47:21.042297+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "d281cff0b8d0bc61905ba86ba03194be51c7dae5",
+  "dirty_diff_sha256": "4aa825e4065ea39c46cc9cd180349220a3a7c86f6de053d58d02a299a46d101f",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "4661619ba36b151a1e77fae6c7be84861ed55448c4c54ba26683e4bcd57df598",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

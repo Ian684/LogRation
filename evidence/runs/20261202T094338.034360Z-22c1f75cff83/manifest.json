@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T094338.034360Z-22c1f75cff83",
+  "phase": "P14",
+  "task": "P14.4-browser-test-dependency",
+  "started_at": "2026-12-02T09:43:38.034360+00:00",
+  "ended_at": "2026-12-02T09:43:40.036479+00:00",
+  "status": "FAIL",
+  "exit_code": 1,
+  "git_commit": "d281cff0b8d0bc61905ba86ba03194be51c7dae5",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "24d80e82afde3b9cf3348581bdf69765faf6c52b400b2e9df9b82b9274f5c95e",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T094417.615950Z-29ae0c04bf92",
+  "phase": "P14",
+  "task": "P14.4-browser-test-dependency-pinned",
+  "started_at": "2026-12-02T09:44:17.615950+00:00",
+  "ended_at": "2026-12-02T09:44:35.798889+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "d281cff0b8d0bc61905ba86ba03194be51c7dae5",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "ccaca30e8a9d48e7bc2055bd21fde25c94177f3c4035c5b87ea651ba173aea06",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

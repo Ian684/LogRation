@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 110, in <module>
+    main()
+  File "E:\Codex\LogRation\scripts\verify_browser.py", line 46, in main
+    dataset_id = page.get_by_label("Dataset", exact=True).input_value()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\sync_api\_generated.py", line 12487, in input_value
+    self._sync(self._impl_obj.input_value(timeout=to_milliseconds(timeout)))
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\_sync_base.py", line 124, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\locator.py", line 661, in input_value
+    return await self._frame.input_value(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\frame.py", line 945, in input_value
+    await self._channel.inputValue(
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 387, in finish
+    raise e from None
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\Codex\LogRation\build\sigma-env\Lib\site-packages\playwright\_impl\utils\zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Locator.input_value: Timeout 15000ms exceeded.
+Call log:
+  - waiting for get_by_label("Dataset", exact=True)
+

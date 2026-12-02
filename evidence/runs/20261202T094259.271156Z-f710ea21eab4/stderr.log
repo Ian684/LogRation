@@ -1,0 +1,9 @@
+ERROR: [Common 17-217] Failed to load feature 'simulator'.
+RTL profile P1 failed: xsim.exe exited 1
+ERROR: [Common 17-217] Failed to load feature 'simulator'.
+RTL profile P8 failed: xsim.exe exited 1
+ERROR: [Common 17-217] Failed to load feature 'simulator'.
+RTL profile P16 failed: xsim.exe exited 1
+ERROR: [Common 17-217] Failed to load feature 'simulator'.
+RTL profile P32 failed: xsim.exe exited 1
+RTL verification failed: 4 of 4 profiles failed

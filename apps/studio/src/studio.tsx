@@ -205,7 +205,7 @@ function Studio() {
       </div>}
       {tab === "Dataset & rules" && <div className="columns">
         <section><h2>Local data</h2>
-          <label>Dataset <select value={data?.id ?? ""}
+          <label>Dataset <select aria-label="Dataset" value={data?.id ?? ""}
             onChange={e => setData(datasets.find(item => item.id === e.target.value))}>
             {datasets.map(item => <option key={item.id} value={item.id}>{item.id}</option>)}
           </select></label>

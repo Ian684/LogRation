@@ -1,0 +1,110 @@
+"""Drive the real local Studio in installed Edge with actual CLI-produced runs."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+from playwright.sync_api import expect, sync_playwright
+from evidence import ROOT
+
+
+def main():
+    binary = ROOT / "target/debug" / ("logration.exe" if os.name == "nt" else "logration")
+    work = Path(tempfile.mkdtemp(prefix="browser-e2e-", dir=ROOT / "build"))
+    server = subprocess.Popen([binary, "serve", "--port", "0", "--state", work / "state"],
+        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    endpoint = server.stdout.readline().strip()
+    if not endpoint.startswith("http://127.0.0.1:"):
+        server.terminate()
+        raise RuntimeError("local server failed to bind")
+    checks = []
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel="msedge", headless=True)
+            page = browser.new_page(viewport={"width": 1440, "height": 1000})
+            page.set_default_timeout(15000)
+            page.goto(endpoint)
+            expect(page.get_by_text("Synthetic demo", exact=True)).to_be_visible()
+            expect(page.get_by_role("button", name="Run replay", exact=True)).to_be_enabled()
+            checks.append("real catalog loads")
+
+            page.get_by_role("button", name="Hardware", exact=True).click()
+            expect(page.get_by_text("FPGA status · blocked", exact=True)).to_be_visible()
+            checks.append("unavailable hardware is blocked")
+            page.get_by_role("button", name="Dataset & rules", exact=True).click()
+            page.get_by_label("File", exact=True).set_input_files({"name": "bad.jsonl", "mimeType": "text/plain", "buffer": b"invalid\n"})
+            page.get_by_role("button", name="Import", exact=True).click()
+            expect(page.get_by_role("alert")).to_contain_text("rejected")
+            checks.append("invalid import rejected")
+            page.get_by_label("File", exact=True).set_input_files(ROOT / "datasets/fixtures/synthetic/windows.jsonl")
+            with page.expect_response(lambda response: "/api/datasets/import/" in response.url and response.status == 200) as imported:
+                page.get_by_role("button", name="Import", exact=True).click()
+            expect(page.get_by_text("Local dataset", exact=True)).to_be_visible()
+            dataset_id = page.get_by_label("Dataset", exact=True).input_value()
+            assert dataset_id.startswith("local-")
+            checks.append("local fixture import and provenance")
+
+            page.get_by_role("button", name="Replay", exact=True).click()
+            page.get_by_label("Drop failed Windows logons").check()
+            with page.expect_response(lambda response: response.url.endswith("/api/replays") and response.status == 200) as created:
+                page.get_by_role("button", name="Run replay", exact=True).click()
+            expect(page.get_by_role("heading", name="Detection impact", exact=True)).to_be_visible()
+            run_id = page.locator(".notice code").inner_text()
+            impact = page.request.get(endpoint + f"/api/runs/{run_id}/export").json()
+            row = impact["impacts"]["policies"][1]["impact"]
+            expect(page.locator(".metrics > div").nth(0).locator("strong")).to_have_text(str(row["baseline"]))
+            expect(page.locator(".metrics > div").nth(2).locator("strong")).to_have_text(str(len(row["lost"])))
+            assert row["lost"]
+            checks.append("UI counts match real run API")
+            page.locator(".lost button").first.click()
+            page.get_by_role("button", name="Minimize witness", exact=True).click()
+            expect(page.get_by_role("link", name="Download witness", exact=True)).to_be_visible()
+            with page.expect_download() as download:
+                page.get_by_role("link", name="Download witness", exact=True).click()
+            witness = work / "witness.json"
+            download.value.save_as(witness)
+            reproduced = subprocess.check_output([binary, "reproduce", "--witness", witness], cwd=ROOT)
+            assert json.loads(reproduced)["reproduced"]
+            checks.append("UI witness downloads and reproduces")
+            with page.expect_download() as download:
+                page.get_by_role("link", name="CSV", exact=True).click()
+            export = work / "export.csv"
+            download.value.save_as(export)
+            assert '"candidate"' in export.read_text(encoding="utf-8")
+            checks.append("real CSV export")
+            screenshot = work / "impact.png"
+            page.screenshot(path=screenshot, full_page=True)
+
+            page.get_by_role("button", name="Optimizer", exact=True).click()
+            page.get_by_label("Maximum hot bytes", exact=True).fill("0")
+            page.get_by_role("button", name="Find policies", exact=True).click()
+            expect(page.get_by_text("No feasible policy in the evaluated set.", exact=True)).to_be_visible()
+            checks.append("infeasible optimizer outcome")
+            page.get_by_label("Minimum retention (%)", exact=True).fill("101")
+            expect(page.get_by_role("button", name="Find policies", exact=True)).to_be_disabled()
+            checks.append("invalid retention budget disabled")
+
+            page.get_by_role("button", name="Dataset & rules", exact=True).click()
+            zero = b'{"Channel":"Security","EventID":4634,"Computer":"fixture","TimeCreated":"2024-01-01T00:00:00Z"}\n'
+            page.get_by_label("File", exact=True).set_input_files({"name":"zero.jsonl", "mimeType":"text/plain", "buffer":zero})
+            with page.expect_response(lambda response: "/api/datasets/import/" in response.url and response.status == 200):
+                page.get_by_role("button", name="Import", exact=True).click()
+            page.get_by_role("button", name="Replay", exact=True).click()
+            page.get_by_role("button", name="Run replay", exact=True).click()
+            expect(page.get_by_role("heading", name="Detection impact", exact=True)).to_be_visible()
+            expect(page.locator(".metrics > div").nth(1).locator("strong")).to_have_text("N/A")
+            checks.append("zero-baseline UI displays N/A")
+            browser.close()
+        print(json.dumps({"checks": checks, "passed": len(checks), "run_id": run_id,
+            "browser": "installed Edge headless", "artifacts": work.relative_to(ROOT).as_posix(),
+            "screenshot_sha256": hashlib.sha256(screenshot.read_bytes()).hexdigest()}))
+    finally:
+        server.terminate()
+        server.communicate(timeout=20)
+
+
+if __name__ == "__main__":
+    main()

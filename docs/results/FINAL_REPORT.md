@@ -36,10 +36,21 @@ formal harnesses and three temporary RTL mutations. The behavioral test
 could not elaborate the baseline, so none of the mutations has a detection
 receipt. The local board profile is unconfigured.
 
-The Windows network sandbox denied socket connections to the local
-HTTP server. The in-app browser timed out. The same Rust router was
-verified in-process against the same CLI subprocess and a persisted
-run. Browser visual QA, screenshots and browser E2E remain pending.
+Approved localhost access allowed the actual HTTP suite to pass.
+Ten real Edge scenarios then verified local import, malformed input,
+actual replay IDs and matching UI/API counts, witness download and CLI
+reproduction, CSV export, infeasible optimization, invalid budgets,
+hardware blocking and zero-baseline display. A screenshot is retained
+in docs/demo/studio-impact.png. Remaining screen and scenario scope
+requires further review. Evidence 20261202T094640.495837Z-9adc38b4872d.
+
+The pinned Splunk capture supplied eight XML events, with six Security
+events selected and two unsupported PowerShell-channel events counted.
+Independent per-record normalization and repeated bytes matched.
+Exploratory replay produced four baseline keys and two reproduced
+witnesses. The source is too small for representative held-out claims.
+The external pySigma 2.2.0 check covered 20 pinned public rules, with
+13 supported IDs and field sets matching. Seven were explicitly unsupported.
 
 The Windows preview archive from source `1d141cc5` contains the compiled
 CLI, source and built Studio assets. Archive CRC and 147 file hashes
