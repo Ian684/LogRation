@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T111302.495340Z-10b23998df23",
+  "phase": "P06",
+  "task": "P06.3-auth-splits-witnesses",
+  "started_at": "2026-12-02T11:13:02.495340+00:00",
+  "ended_at": "2026-12-02T11:13:08.251595+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "6780516f9f144e9371c6bd59ab60f8f3629c922a",
+  "dirty_diff_sha256": "4bad6ceda5c350266420d9e65fac514315fe4bf976df1bace662f12bd115954d",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "datasets/manifests/splunk-auth-split.json",
+      "sha256": "28830af83cd8d3bd39e94924c37b8e07e0f9a277cc5e61eed23cf22d16dd1f15",
+      "bytes": 4744
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "5c00bff78233b6580893ac572cb35e90018ce3a1c61dec35c1be640b9167d35c",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

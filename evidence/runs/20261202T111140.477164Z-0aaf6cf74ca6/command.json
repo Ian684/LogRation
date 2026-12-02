@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import sys,json; from pathlib import Path; sys.path.insert(0,\"scripts\"); from fetch_datasets import fetch; p=Path(\"datasets\"); entries=json.loads((p/\"manifests/splunk-auth-split.json\").read_text())[\"capture_files\"]; [fetch(e,p/\"cache\",262144,True,False) for e in entries]"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

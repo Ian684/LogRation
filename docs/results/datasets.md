@@ -50,3 +50,30 @@ recall estimate. G06 still requires representative frozen experiments.
 python scripts/fetch_datasets.py datasets/manifests/splunk-auth-candidate.json --max-bytes 65536
 python scripts/verify_public_capture.py
 ```
+
+## Frozen authentication captures
+
+The authentication manifest pins four complete XML captures to a Splunk
+repository commit and records the SHA-256 of each object. The invalid-user
+captures form the tuning group. The valid-user captures form the held-out
+group. Both groups include Kerberos and NTLM. The experiment uses the same
+registered host-grouped rule, two failed logons in 60 seconds, in every
+capture.
+
+| Capture | Group | Events | Keep-all alert keys |
+|---|---|---:|---:|
+| Invalid users, Kerberos | Tuning | 137 | 49 |
+| Invalid users, NTLM | Tuning | 137 | 49 |
+| Valid users, Kerberos | Held-out | 145 | 52 |
+| Valid users, NTLM | Held-out | 136 | 49 |
+
+The independent oracle matched alert keys, witness IDs and hot bytes for
+all nine replay policies in each capture. Each optimizer run examined
+eight combinations. Three lost keys from each held-out capture passed
+single-event witness removal checks and CLI reproduction. The evidence
+records CLI timings, policy metrics and optimizer results. The four
+captures share one provider and contain no representative background.
+
+Run `python scripts/verify_auth_splits.py` after fetching the pinned
+entries in `datasets/manifests/splunk-auth-split.json`. See evidence
+`20261202T111302.495340Z-10b23998df23` for the observed results.
