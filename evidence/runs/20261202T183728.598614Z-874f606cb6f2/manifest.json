@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T183728.598614Z-874f606cb6f2",
+  "phase": "P16",
+  "task": "P16.2.final-packaged-browser",
+  "started_at": "2026-12-02T18:37:28.598614+00:00",
+  "ended_at": "2026-12-02T18:37:31.834689+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "099a0d75d172dbe694d3879521608185a3f75274",
+  "dirty_diff_sha256": null,
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "88b13244a5ab0498c48cdb95cf81bb58fe2dc41677654d3a11fc125eb6c169db",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

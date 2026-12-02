@@ -2324,6 +2324,34 @@
       "task": "software",
       "status": "PASS",
       "sha256": "88c793879e198ba08eb9a644415ea83f7b06c01067c90f1269ce493b06765dc5"
+    },
+    {
+      "run_id": "20261202T183701.610439Z-2638dd891085",
+      "phase": "P16",
+      "task": "P16.2.final-windows-release-candidate",
+      "status": "PASS",
+      "sha256": "b259f1bfee3fddce359ec051a8b46e844d2e624e8026b98516b2a9dcc8b05cf1"
+    },
+    {
+      "run_id": "20261202T183728.598614Z-874f606cb6f2",
+      "phase": "P16",
+      "task": "P16.2.final-packaged-browser",
+      "status": "PASS",
+      "sha256": "c33215e2321722419fbb7e4d417a21a15bcad5c9f0bfa91375ea3cbbdc8e62db"
+    },
+    {
+      "run_id": "20261202T183805.014583Z-b1158880c99b",
+      "phase": "P16",
+      "task": "P16.1.final-package-link-audit",
+      "status": "PASS",
+      "sha256": "fa54625393da66caadb72997a1e847d72fcd1d3c8eaaa3047ff580365c06c9d5"
+    },
+    {
+      "run_id": "20261202T183824.666759Z-e4662e5e6511",
+      "phase": "P15",
+      "task": "P15.2.final-secret-scan",
+      "status": "PASS",
+      "sha256": "b5e28600992aee6a0a67aa0d3e04b00d1728b9f19b840324cb11c3f40b3a6b2b"
     }
   ]
 }

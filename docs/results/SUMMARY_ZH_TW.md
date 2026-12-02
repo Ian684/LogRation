@@ -41,6 +41,11 @@ ARM 為 93.86 秒，FPGA 為 187.48 秒。10 輪正式量測中，三條路徑�
 
 ## 執行與重現
 
+本機候選版由提交 `099a0d75` 建置，檔案位於
+`E:\Codex\LogRation\build\deliverables\LogRation-0.1.0-windows-preview-099a0d75.zip`。
+解壓後已驗證 Windows CLI、Studio 和隨附的 P32 overlay 檔案。ZIP 的
+SHA-256 為 `78157ddd71487837dae12f600573499508d0a8d1c08cc66bd0d8bc2e280460b4`。
+
 依 [README](../../README.md) 在 Windows 執行 CPU 示範。已授權的 Z2
 可依[實板操作指南](../board.md)重跑 golden suite 和原始遮罩比對。
 

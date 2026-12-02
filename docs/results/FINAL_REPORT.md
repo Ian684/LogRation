@@ -117,3 +117,11 @@ are documented in [the benchmark report](benchmark.md).
 The final Windows archive includes a manifest with its source commit and
 per-file SHA-256 hashes. The companion `.zip.sha256` file verifies the
 whole archive.
+
+The final candidate is
+`build/deliverables/LogRation-0.1.0-windows-preview-099a0d75.zip`
+from commit `099a0d75`. All 193 manifest-listed files were checked and
+the packaged CLI and Studio passed the extracted smoke tests. SHA-256 is
+`78157ddd71487837dae12f600573499508d0a8d1c08cc66bd0d8bc2e280460b4`.
+See `20261202T183701.610439Z-2638dd891085` and
+`20261202T183728.598614Z-874f606cb6f2`.

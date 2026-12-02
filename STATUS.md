@@ -1,6 +1,6 @@
 # LogRation status
 
-- Last update (UTC): 2026-12-02T18:34:00Z.
+- Last update (UTC): 2026-12-02T18:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - Current status: software, RTL, routed implementation and physical board correctness passed. Both full-pipeline workloads were measured on the Z2. The 1.5× E2E research target was not met. LogRation 0.1.0 is a local Windows release candidate with an experimental P32 overlay. Unattended board SSH remains blocked. Earlier progress entries below are chronological.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
@@ -132,3 +132,4 @@
 - P15.1/P15.3: GitHub Verify passed at 5827d75 (run 46926955630) and at ab7723c (run 46927065689). A clean Windows checkout at 31127ab rebuilt Studio, passed software verification, reproduced the demo, and verified its evidence inventory (20261202T164526.917521Z-20991a495f15).
 - P13.2: the final synthetic canonical-to-report case completed three warmups and ten measured trials on the same board. The 100,000 physical masks matched the references. All 30 measured reports matched. ARM mixed and FPGA medians were 93.855 s and 187.477 s respectively, giving 0.501× with paired bootstrap interval [0.499, 0.506] (20261202T183238.721088Z-021f022d4bcb). Full-pipeline acceleration reached neither the OpenSSH nor synthetic target. The original receipt and timing CSV remain on the workstation.
 - P16.3: the final Traditional Chinese summary and gate ledger distinguish complete measurements, the unmet acceleration goal, and the separately blocked unattended SSH path. The report chart includes both E2E workloads (20261202T183424.478318Z-da6498ceca09).
+- P16: the 0.1.0 Windows release candidate was built from `099a0d75` and checked after extraction. The archive `build/deliverables/LogRation-0.1.0-windows-preview-099a0d75.zip` contains 193 verified files. The demo reproduced 21 alerts, both report exports and the archived FPGA results in Edge. SHA-256 `78157ddd71487837dae12f600573499508d0a8d1c08cc66bd0d8bc2e280460b4`. Evidence 20261202T183701.610439Z-2638dd891085 and 20261202T183728.598614Z-874f606cb6f2.

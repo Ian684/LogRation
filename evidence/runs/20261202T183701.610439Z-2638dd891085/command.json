@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "python",
+    "scripts/package_preview.py",
+    "--overlay",
+    "build/fpga/p32_g64_k8_100mhz-npcngcdv"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 240.0
+}
