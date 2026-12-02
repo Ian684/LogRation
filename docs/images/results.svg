@@ -1,0 +1,18 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='860' height='284' viewBox='0 0 860 284' role='img'>
+<rect width='860' height='284' rx='12' fill='#fcfcfb' stroke='#e6e5e1'/>
+<text x='24.0' y='36.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='19' fill='#0b0b0b' text-anchor='start' font-weight='600'>Detections kept by each retention policy (synthetic demo)</text>
+<text x='24.0' y='58.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='13' fill='#52514e' text-anchor='start' font-weight='400'>Alert retention vs keep-all baseline on the same events and rules; hot bytes = telemetry kept after the policy</text>
+<text x='24.0' y='268.0' font-family='Cascadia Mono, Consolas, monospace' font-size='11' fill='#8a8984' text-anchor='start' font-weight='400'>Source: logration replay … &amp;&amp; logration report build/first-replay --format csv</text>
+<text x='224.0' y='103.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>keep_all</text>
+<line x1='234' y1='86' x2='234' y2='116' stroke='#8a8984'/>
+<path d='M234,89 H630.0 Q634.0,89 634.0,93 V109 Q634.0,113 630.0,113 H234 Z' fill='#2a78d6'><title>keep_all: 100.00%</title></path>
+<text x='642.0' y='105.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>100.00%  lost 0 alerts</text>
+<text x='224.0' y='141.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>drop-windows-failures</text>
+<line x1='234' y1='124' x2='234' y2='154' stroke='#8a8984'/>
+<path d='M234,127 H420.48 Q424.48,127 424.48,131 V147 Q424.48,151 420.48,151 H234 Z' fill='#2a78d6'><title>drop-windows-failures: 47.62%</title></path>
+<text x='432.5' y='143.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>47.62%  lost 11 alerts</text>
+<text x='224.0' y='179.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12.5' fill='#0b0b0b' text-anchor='end' font-weight='400'>project-ip</text>
+<line x1='234' y1='162' x2='234' y2='192' stroke='#8a8984'/>
+<path d='M234,165 H630.0 Q634.0,165 634.0,169 V185 Q634.0,189 630.0,189 H234 Z' fill='#2a78d6'><title>project-ip: 100.00%</title></path>
+<text x='642.0' y='181.0' font-family='Segoe UI, -apple-system, Helvetica, Arial, sans-serif' font-size='12' fill='#52514e' text-anchor='start' font-weight='400'>100.00%  lost 0 alerts</text>
+</svg>

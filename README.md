@@ -1,3 +1,7 @@
+<!-- banner:start -->
+<p align="center"><img src="docs/images/banner.png" alt="LogRation" width="100%"></p>
+<!-- banner:end -->
+
 # LogRation
 
 Offline security telemetry policy optimizer with verifiable replay, counterexamples, and an experimental FPGA accelerator.
@@ -10,6 +14,39 @@ normalization, restricted Sigma compilation, native count and ordered
 correlation, CPU replay, impact, Pareto search and replayable witnesses.
 The Studio serves the same CPU analysis pipeline on localhost. See
 [STATUS.md](STATUS.md) for the phase and hardware gates.
+
+<!-- glance:start -->
+## At a glance
+
+![LogRation terminal demo](docs/images/demo.gif)
+
+### Quick start
+
+```sh
+git clone https://github.com/Ian684/LogRation.git
+cd LogRation
+cargo build --locked
+cargo run --locked -p logration -- replay --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/first-replay
+cargo run --locked -p logration -- report build/first-replay --format csv
+```
+
+### Screenshot
+
+![LogRation Studio (`logration serve`) on localhost with the synthetic demo dataset.](docs/images/screenshot.png)
+
+*LogRation Studio (`logration serve`) on localhost with the synthetic demo dataset.*
+
+### Architecture
+
+![LogRation architecture](docs/images/architecture.svg)
+
+### Example results
+
+![Alert retention per policy on the synthetic demo dataset.](docs/images/results.svg)
+
+*Alert retention per policy on the synthetic demo dataset. Generated from the tool's own output on the bundled examples.*
+
+<!-- glance:end -->
 
 ## CPU quickstart
 
