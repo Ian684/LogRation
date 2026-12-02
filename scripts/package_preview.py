@@ -49,11 +49,19 @@ def main():
         root = Path(tmp) / "LogRation"
         cli = root / "bin" / "logration.exe"
         subprocess.run([cli,"--version"],cwd=root,check=True)
+        doctor = json.loads(subprocess.check_output([cli, "doctor", "--json"], cwd=root))
+        if not all(doctor[key] for key in (
+            "cpu_replay", "demo_dataset_valid", "demo_rules_readable", "studio_assets_present"
+        )):
+            raise RuntimeError("packaged CPU demo or Studio assets are unavailable")
         (root / "build").mkdir()
-        subprocess.run([cli,"replay","--dataset","datasets/fixtures/synthetic/manifest.json",
+        subprocess.run([cli,"benchmark","--dataset","datasets/fixtures/synthetic/manifest.json",
                         "--rules","rules/examples/demo.json","--policies","policies/examples/demo.json",
                         "--out","build/package-demo"],cwd=root,check=True)
         result = json.loads((root/"build/package-demo/impacts.json").read_text(encoding="utf-8"))
+        profile = json.loads((root / "build/package-demo/replay-profile.json").read_text(encoding="utf-8"))
+        if profile["events"] != 40 or profile["wall_ns"] <= 0 or profile["dataset_sha256"] != result["run"]["dataset_sha256"]:
+            raise RuntimeError("packaged benchmark did not measure the demo fixture")
         report = subprocess.check_output(
             [cli, "report", "build/package-demo", "--format", "json"], cwd=root
         )

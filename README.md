@@ -16,6 +16,7 @@ From the repository root:
 
 ```powershell
 cargo build --locked
+cargo run --locked -p logration -- doctor --json
 cargo run --locked -p logration -- inspect datasets/fixtures/synthetic/manifest.json
 New-Item -ItemType Directory -Force build | Out-Null
 cargo run --locked -p logration -- replay --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/first-replay
@@ -26,6 +27,9 @@ python scripts/run.py evidence-verify
 
 Use a fresh output path each time. The CLI writes alerts, impact, cost and
 run metadata to the selected run directory. The demo fixture is synthetic.
+Use `benchmark` in place of `replay` with the same arguments to save
+`replay-profile.json` alongside a measured run. The repeated comparison
+procedure is described in [the benchmark report](docs/results/benchmark.md).
 The [LANL documentation preview](datasets/README.md) is a separate set of
 three published records.
 

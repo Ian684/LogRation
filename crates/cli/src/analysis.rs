@@ -254,6 +254,11 @@ pub fn reproduce(path: &Path) -> Result<ExitCode, Box<dyn Error>> {
     })
 }
 
+pub fn benchmark(mut args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
+    args.profile = true;
+    replay(args)
+}
+
 pub fn replay(args: ReplayArgs) -> Result<ExitCode, Box<dyn Error>> {
     let started = Instant::now();
     if args.require_fpga {

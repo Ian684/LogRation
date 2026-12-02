@@ -31,18 +31,21 @@ The hardware design uses fixed-format stream records and per-policy
 timestamp rings. Vivado syntax analysis ran locally. The bundled
 C compiler failed during simulation elaboration. Vivado's batch
 initialization failed on a separate Tcl library dependency. Formal
-executables were unavailable. The local board profile is unconfigured.
+executables were unavailable. Vivado analyzed the pack and two-lane engine
+formal harnesses and three temporary RTL mutations. The behavioral test
+could not elaborate the baseline, so none of the mutations has a detection
+receipt. The local board profile is unconfigured.
 
 The Windows network sandbox denied socket connections to the local
 HTTP server. The in-app browser timed out. The same Rust router was
 verified in-process against the same CLI subprocess and a persisted
 run. Browser visual QA, screenshots and browser E2E remain pending.
 
-The Windows preview archive from source `8e185f1` contains the compiled
-CLI, source and built Studio assets. Archive CRC and 143 file hashes
+The Windows preview archive from source `53d1bf96` contains the compiled
+CLI, source and built Studio assets. Archive CRC and 145 file hashes
 were checked. The extracted CLI ran the synthetic demo and emitted
 21 baseline alerts across the two rules. Evidence
-`20261202T084753.400670Z-6bb02bf1cb6e`. Raw receipts are retained in the
+`20261202T091319.422298Z-3acfd6f2641e`. Raw receipts are retained in the
 local repository.
 
 ## Release labels

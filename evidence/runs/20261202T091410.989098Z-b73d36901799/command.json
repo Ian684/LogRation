@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "scripts/run_rtl.py",
+    "--mutations"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120.0
+}

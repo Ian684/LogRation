@@ -18,6 +18,19 @@ SOURCES = [RTL / name for name in (
     "core/state_bank.sv", "core/event_count_lane.sv", "core/policy_engine.sv",
     "stream/unpack.sv", "stream/pack.sv", "control/registers.sv", "top/logration_top.sv")]
 PROFILES = [(1, 4, 4), (8, 64, 8), (16, 64, 8), (32, 64, 8)]
+MUTATIONS = {
+    "exclusive-window": ("event_count_lane.sv", "timestamp_q-oldest <= window_q",
+                         "timestamp_q-oldest < window_q"),
+    "ignore-retain": ("policy_engine.sv", "match_bit && retain[i]",
+                      "match_bit && (retain[i] || retain[0])"),
+    "alter-event-id": ("policy_engine.sv", "out_id <= event_id;",
+                       "out_id <= event_id ^ 64'd1;"),
+}
+ENGINE_MISMATCH = re.compile(r"mismatch row\s+\d+: id\s+\w+/\w+ mask\s+\w+/\w+")
+
+
+class EngineMismatch(RuntimeError):
+    """The behavioral oracle reported an incorrect tag or alert mask."""
 
 
 def xilinx_environment(root):
@@ -40,11 +53,13 @@ def xilinx_environment(root):
     return native, env
 
 
-def execute(argv, scratch, env=None, timeout=120):
+def execute(argv, scratch, env=None, timeout=120, engine=False):
     result = subprocess.run([str(arg) for arg in argv], cwd=scratch, env=env, capture_output=True,
                             text=True, errors="replace", timeout=timeout, check=False)
     print(result.stdout, end="", flush=True)
     print(result.stderr, end="", file=sys.stderr, flush=True)
+    if engine and ENGINE_MISMATCH.search(result.stdout + result.stderr):
+        raise EngineMismatch("RTL engine differed from the oracle")
     if result.returncode:
         raise RuntimeError(f"{Path(argv[0]).name} exited {result.returncode}")
     return result.stdout + result.stderr
@@ -52,6 +67,10 @@ def execute(argv, scratch, env=None, timeout=120):
 
 def prepare_vectors(path, p, g, kmax, full):
     with path.open("w", encoding="ascii", newline="\n") as data:
+        all_lanes = (1 << p) - 1
+        data.write(f"5 2 7\n1 0 0 1 {all_lanes:x} 0\n2 7 0 1 1 1\n")
+        data.write(f"3 8 0 1 {all_lanes:x} 1\n4 8 0 0 {all_lanes:x} 0\n")
+        data.write(f"5 8 1 1 {all_lanes:x} 0\n")
         for seed in range(25 if full else 3):
             rng = random.Random(10000 * p + seed)
             n = 1000 if full else 180
@@ -78,7 +97,18 @@ def prepare_vectors(path, p, g, kmax, full):
                 data.write(f"{row+1:x} {t:x} {group} {matched} {keep:x} {alerts:x}\n")
 
 
-def verify_profile(profile, scratch, full, vivado_root, syntax_only):
+def mutated_sources(name, scratch):
+    file, original, replacement = MUTATIONS[name]
+    source = RTL / "core" / file
+    content = source.read_text(encoding="utf-8")
+    if content.count(original) != 1:
+        raise RuntimeError(f"mutation {name} requires a single source match")
+    output = scratch / file
+    output.write_text(content.replace(original, replacement), encoding="utf-8", newline="\n")
+    return [output if path == source else path for path in SOURCES]
+
+
+def verify_profile(profile, scratch, full, vivado_root, syntax_only, sources=SOURCES):
     p, g, k = profile
     bench = ROOT / "simulation" / "tb_engine.sv"
     bench_top = ROOT / "simulation" / "tb_top.sv"
@@ -89,23 +119,25 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only):
         options = [f"-DPROFILE_P={p}", f"-DPROFILE_G={g}", f"-DPROFILE_K={k}", f"-I{RTL}"]
         if syntax_only:
             execute([verilator, "--lint-only", "--timing", "--top-module", "tb_engine",
-                     *options, *SOURCES, bench, bench_top], scratch)
+                     *options, *sources, bench, bench_top], scratch)
             return
-        execute([verilator, "--binary", "--timing", "--top-module", "tb_engine", *options, *SOURCES, bench],
+        execute([verilator, "--binary", "--timing", "--top-module", "tb_engine", *options, *sources, bench],
                 scratch)
-        output = execute([scratch / "obj_dir" / "Vtb_engine"], scratch)
+        binary = "Vtb_engine.exe" if os.name == "nt" else "Vtb_engine"
+        output = execute([scratch / "obj_dir" / binary], scratch, engine=True)
     elif vivado_root:
         native, env = xilinx_environment(vivado_root)
         env["RDI_CWD"] = str(scratch)
         options = [flag for name, value in zip(("PROFILE_P", "PROFILE_G", "PROFILE_K"), profile)
                    for flag in ("--define", f"{name}={value}")]
         execute([native / "xvlog.exe", "--sv", "--include", RTL, "--log", scratch / "xvlog.log",
-                 *options, *SOURCES, bench, bench_top], scratch, env)
+                 *options, *sources, bench, bench_top], scratch, env)
         if syntax_only:
             return
         execute([native / "xelab.exe", "work.tb_engine", "--snapshot", "tb_engine", "--verbose", "2",
                  "--log", scratch / "xelab.log"], scratch, env)
-        output = execute([native / "xsim.exe", "tb_engine", "-runall", "-log", scratch / "xsim.log"], scratch, env)
+        output = execute([native / "xsim.exe", "tb_engine", "-runall", "-log", scratch / "xsim.log"],
+                         scratch, env, engine=True)
     else:
         raise FileNotFoundError("Verilator is unavailable; configure a working Vivado installation")
     if not re.search(re.escape(expected) + r" jobs=\d+ events=\d+", output) or "Fatal:" in output:
@@ -113,8 +145,9 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only):
     if p == 32:
         if verilator:
             execute([verilator, "--binary", "--timing", "--top-module", "tb_top",
-                     f"-I{RTL}", *SOURCES, bench_top], scratch)
-            top = execute([scratch / "obj_dir" / "Vtb_top"], scratch)
+                     f"-I{RTL}", *sources, bench_top], scratch)
+            binary = "Vtb_top.exe" if os.name == "nt" else "Vtb_top"
+            top = execute([scratch / "obj_dir" / binary], scratch)
         else:
             execute([native / "xelab.exe", "work.tb_top", "--snapshot", "tb_top",
                      "--log", scratch / "xelab_top.log"], scratch, env)
@@ -123,17 +156,41 @@ def verify_profile(profile, scratch, full, vivado_root, syntax_only):
             raise RuntimeError("AXI top did not report a valid passing receipt")
 
 
+def verify_mutations(root, vivado_root, syntax_only):
+    profile = PROFILES[1]
+    baseline = Path(tempfile.mkdtemp(prefix="mutation-baseline-", dir=root))
+    verify_profile(profile, baseline, False, vivado_root, syntax_only)
+    for name in MUTATIONS:
+        scratch = Path(tempfile.mkdtemp(prefix=f"mutation-{name}-", dir=root))
+        print(f"Mutation {name}, raw artifacts: {scratch.relative_to(ROOT)}", flush=True)
+        try:
+            verify_profile(profile, scratch, False, vivado_root, syntax_only, mutated_sources(name, scratch))
+        except EngineMismatch:
+            print(f"Mutation {name}: detected by the engine oracle", flush=True)
+        else:
+            if not syntax_only:
+                raise RuntimeError(f"mutation {name} survived the engine oracle")
+    if syntax_only:
+        print("Syntax-only: mutation simulations did not run.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--vivado-root", type=Path)
     parser.add_argument("--syntax-only", action="store_true")
+    parser.add_argument("--mutations", action="store_true")
     parser.add_argument("--profile", type=int, choices=(1, 8, 16, 32))
     args = parser.parse_args()
     installed = shutil.which("vivado")
     vivado_root = args.vivado_root or (Path(installed).parent.parent if installed and os.name == "nt" else None)
     root = ROOT / "build" / "rtl"
     root.mkdir(parents=True, exist_ok=True)
+    if args.mutations:
+        if args.profile or args.full:
+            parser.error("--mutations uses its own fixed profile and directed cases")
+        verify_mutations(root, vivado_root, args.syntax_only)
+        return
     profiles = [profile for profile in PROFILES if args.profile in (None, profile[0])]
     failures = 0
     for profile in profiles:

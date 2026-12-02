@@ -1,0 +1,21 @@
+[tasks]
+bmc
+cover
+
+[options]
+bmc: mode bmc
+cover: mode cover
+depth 64
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -sv state_bank.sv event_count_lane.sv policy_engine.sv engine_formal.sv
+prep -top engine_formal
+
+[files]
+rtl/core/state_bank.sv
+rtl/core/event_count_lane.sv
+rtl/core/policy_engine.sv
+formal/engine_formal.sv

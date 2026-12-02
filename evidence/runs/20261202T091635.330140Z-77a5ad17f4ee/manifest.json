@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091635.330140Z-77a5ad17f4ee",
+  "phase": "P10",
+  "task": "P10.2-persistent-formal-syntax",
+  "started_at": "2026-12-02T09:16:35.330140+00:00",
+  "ended_at": "2026-12-02T09:16:36.384646+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "53d1bf96245cac1603c406746a24f651d4cc4552",
+  "dirty_diff_sha256": "924da2572a5a55e88d8db90172f002de2ff613124a7c15539444e896d77002ec",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "469c336124c05b94c1960f5ed71504bb9ccece3ef9fbb4beaea46cefa223e5e8",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

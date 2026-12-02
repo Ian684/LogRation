@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "scripts/run_formal.py",
+    "--syntax-only"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

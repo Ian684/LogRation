@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "20261202T091410.990099Z-5c9298212601",
+  "phase": "P10",
+  "task": "P10-mutations-syntax",
+  "started_at": "2026-12-02T09:14:10.990099+00:00",
+  "ended_at": "2026-12-02T09:14:14.935522+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "53d1bf96245cac1603c406746a24f651d4cc4552",
+  "dirty_diff_sha256": "d94b582315b69a3ec9b82994a164219ad47a4a228534c71fef050c10a0647df3",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "63a44e968586a1322d11a7183bb54d871af336171a788212c15022f20f99d7a8",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

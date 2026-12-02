@@ -1,0 +1,8 @@
+{
+  "argv": [
+    "python",
+    "scripts/profile_replay_pipeline.py"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 180.0
+}

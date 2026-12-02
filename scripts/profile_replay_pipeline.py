@@ -39,8 +39,8 @@ def main():
             for repetition in range(4):
                 for scalar in (False, True) if repetition % 2 else (True, False):
                     output = work / f"{size}-{repetition}-{scalar}"
-                    argv = [binary,"replay","--dataset",manifest,"--rules","rules/examples/demo.json",
-                            "--policies","policies/examples/demo.json","--out",output,"--profile"]
+                    argv = [binary,"benchmark","--dataset",manifest,"--rules","rules/examples/demo.json",
+                            "--policies","policies/examples/demo.json","--out",output]
                     if scalar:
                         argv.append("--scalar")
                     before = perf_counter_ns()

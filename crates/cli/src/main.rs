@@ -23,6 +23,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Inspect local CPU, demo and Studio capabilities.
+    #[command(after_help = "Example: logration doctor --json")]
+    Doctor {
+        #[arg(long)]
+        json: bool,
+    },
     /// Compile and inspect Sigma rule support.
     Rules {
         #[command(subcommand)]
@@ -30,6 +36,11 @@ enum Command {
     },
     /// Compare one or more retention policies with a keep-all baseline.
     Replay(analysis::ReplayArgs),
+    /// Time one complete replay, saving the measured stages with its output.
+    #[command(
+        after_help = "Example: logration benchmark --dataset datasets/fixtures/synthetic/manifest.json --rules rules/examples/demo.json --policies policies/examples/demo.json --out build/timed-run"
+    )]
+    Benchmark(analysis::ReplayArgs),
     /// Find feasible candidate retention policies.
     Optimize(analysis::OptimizeArgs),
     /// Minimize a replayable counterexample for a specific lost alert.
@@ -73,8 +84,10 @@ enum Command {
 
 fn run() -> Result<ExitCode, Box<dyn Error>> {
     let (manifest, out, allow_rejected, limits) = match Cli::parse().command {
+        Command::Doctor { json } => return server::doctor(json),
         Command::Rules { command } => return analysis::rules(command),
         Command::Replay(args) => return analysis::replay(args),
+        Command::Benchmark(args) => return analysis::benchmark(args),
         Command::Optimize(args) => return analysis::optimize(args),
         Command::Explain(args) => return analysis::explain(args),
         Command::Reproduce { witness } => return analysis::reproduce(&witness),

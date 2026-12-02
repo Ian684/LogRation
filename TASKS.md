@@ -4,7 +4,7 @@
 |---|---|---|---|---|---|
 | P00.1 | — | PASS | Local worktree, state, ledger and config template | Git `409b521` | `git worktree list` |
 | P00.2 | P00.1 | PASS | Environment doctor and part probe | `20261202T074156.210972Z-01f11e627f2e` | `python scripts/doctor.py --json` |
-| P00.3 | P00.2 | PASS | Command runner, evidence verifier and regression tests | `20261202T074158.193167Z-393e3c3cdb3c` | `python scripts/run.py phase P00` |
+| P00.3 | P00.2 | PASS | Command runner, evidence verifier and Windows batch refusal receipts | `20261202T091301.806434Z-ca69a16702c5`; `20261202T091301.563619Z-1018fce2a5c8` | `python scripts/run.py phase P00` |
 | P01.1 | P00 | PASS | Eight primary-source comparisons and three SOC scenarios | `20261202T075142.612992Z-2ee028010941` | See RELATED_WORK.md |
 | P01.2 | P00, P01.1 | PASS | Five spec documents and H1–H4 registration | `20261202T075142.612992Z-2ee028010941` | `python scripts/run.py phase P01` |
 | P02.1 | P00/P01 | PASS | Rust workspace, lockfile and v1 schemas | `20261202T075142.983444Z-f6e1e76ed4b4` | `cargo test --workspace --locked --offline` |
@@ -31,8 +31,8 @@
 | P09.2 | P08, P09.1 | BLOCKED | Dispatcher, AXI framing/control and directed testbench syntax analyzed | 20261202T083326.884762Z-4afcab03d479 | Run AXI testbench with working simulator |
 | P09.3 | P08, P09.2 | BLOCKED | Four profiles syntax checked; four simulation attempts blocked during C compile | 20261202T083318.274935Z-16e0a2e9edb1 | python scripts/run.py phase P09 |
 | P10.1 | P09 | BLOCKED | Seeded vectors and RTL engine harness prepared; no simulated comparisons | 20261202T083318.274935Z-16e0a2e9edb1 | Install or configure a usable simulator |
-| P10.2 | P09, P10.1 | BLOCKED | Bounded stream packing harness; SBY/Yosys/Z3 unavailable and property suite incomplete | 20261202T082255.304110Z-fab0c9496327 | Verify formal harness on installed tools |
-| P10.3 | P09, P10.2 | BLOCKED | RTL/formal runners; full regression and mutation receipts pending | 20261202T083318.274935Z-16e0a2e9edb1 | python scripts/run.py verify --tier rtl --full |
+| P10.2 | P09, P10.1 | BLOCKED | Pack and fixed K=2 two-lane engine harnesses analyzed by xvlog; SBY/Yosys/Z3 unavailable | 20261202T091635.330140Z-77a5ad17f4ee; 20261202T091513.417488Z-2205be59725e | Verify formal harness on installed tools |
+| P10.3 | P09, P10.2 | BLOCKED | Directed window, retain and event ID mutations compiled; behavioral baseline failed to elaborate | 20261202T091410.990099Z-5c9298212601; 20261202T091410.989098Z-b73d36901799 | python scripts/run.py verify --tier rtl --full |
 | P11.1 | P09/P10 | BLOCKED | Overlay Tcl written; Vivado fails loading librdi_tcltasks.dll | 20261202T082252.851263Z-0667d69fbe51 | python scripts/build_fpga.py --probe |
 | P11.2 | P09/P10, P11.1 | BLOCKED | Profiles and report outputs defined; no timing, resources or bitstream | 20261202T082252.851263Z-0667d69fbe51 | Run original hardware design matrix |
 | P11.3 | P09/P10, P11.2 | BLOCKED | Python launcher and build-ID/hash receipts; complete build unverified | 20261202T082252.851263Z-0667d69fbe51 | python scripts/run.py fpga-build --profile p32_g64_k8_100mhz |
@@ -50,5 +50,5 @@
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed; clean RTL pending | 20261202T084132.868887Z-361577b699e7 | Verify RTL when the simulator can execute |
 | P16.1 | P00–P15 | IN_PROGRESS | Claim ledger and traceability with original gate disposition | 20261202T084653.448041Z-e00e9780f9a6 | Complete release-gate checks when prerequisites are available |
-| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Verified Windows engineering preview with 143 files and extracted CPU demo; formal release pending | 20261202T084753.400670Z-6bb02bf1cb6e | See STATUS.md, README and FINAL_REPORT.md |
+| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Verified Windows engineering preview with 145 files and extracted CPU demo/report; formal release pending | 20261202T091319.422298Z-3acfd6f2641e | See STATUS.md, README and FINAL_REPORT.md |
 | P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |

@@ -34,3 +34,18 @@ Policy tiling repeats baseline lane 0 across tiles and merges it once.
 Group partitions preserve per-group relative order. The host protocol
 check independently exercised both partitions using exact outputs.
 Projection, ordered correlation and rich witnesses require CPU work.
+
+Run the baseline and three temporary engine mutations with
+`python scripts/run_rtl.py --mutations`. Each mutation must reach the
+engine testbench and produce a tag or mask mismatch against the oracle.
+Compilation or simulator failures do not count as detection. The
+directed inputs cover the inclusive time boundary, policy retention and
+event ID preservation. Use `--syntax-only` to check the HDL separately.
+
+`python scripts/run.py verify --tier formal` runs BMC and cover at depth
+64 for the stream packer and the event engine. The engine harness fixes
+two lanes, two groups, K=2 and W=7, and assumes nondecreasing accepted
+timestamps from an 8-bit input domain. Its reference state holds a
+single prior qualifying timestamp per lane and group. The result applies
+to those bounds. `python scripts/run_formal.py --syntax-only` analyzes
+the harness source with Vivado.

@@ -15,7 +15,7 @@ the phase gate with its evidence boundary. TASKS.md carries subsection status.
 | G07 | CPU variants, profiling and fair benchmark | 1,620 prepared-input samples plus a full synthetic CLI pipeline profile at two sizes. Representative and ARM profiles pending. `20261202T084548.030766Z-18cbd1d453e2`, `20261202T090451.027770Z-72a99c403bc4` | IN_PROGRESS |
 | G08 | ABI, vectors and partitions | `20261202T080714.291706Z-a5a0c77e917a`; 1,607 records, 32 seeds, 8 negative cases | PASS |
 | G09 | Complete HDL simulation across four profiles | Vivado parser worked, end-to-end native simulation blocked by vendor GCC. `20261202T081355.307264Z-f05e11453f31` | BLOCKED |
-| G10 | 100k RTL events, mutation and bounded proof/cover | Native simulator tool error plus missing SBY/Yosys/Z3, pack harness present. `20261202T082255.304110Z-fab0c9496327` | BLOCKED |
+| G10 | 100k RTL events, mutation and bounded proof/cover | Vivado analyzed three temporary mutations and both formal harnesses. Behavioral baseline failed during elaboration. SBY/Yosys/Z3 unavailable. `20261202T091410.990099Z-5c9298212601`, `20261202T091410.989098Z-b73d36901799`, `20261202T091635.330140Z-77a5ad17f4ee`, `20261202T091513.417488Z-2205be59725e` | BLOCKED |
 | G11 | Full overlay, measured timing and capacity | Vivado 2022.2 version runs. Initialization of librdi_tcltasks.dll fails before device enumeration. `20261202T082252.851263Z-0667d69fbe51` | BLOCKED |
 | G12 | Authorized physical smoke run | Host protocol checks run, no authorized board overlay session. `20261202T082454.422642Z-95342e6a65d3` | BLOCKED |
 | G13a | Same-board ≥1M event stress, exact results | Depends on G12 | BLOCKED |

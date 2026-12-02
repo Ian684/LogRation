@@ -625,6 +625,40 @@ pub fn router(state: PathBuf, root: PathBuf, executable: PathBuf) -> Router {
         .with_state(app)
 }
 
+pub fn doctor(as_json: bool) -> Result<ExitCode, Box<dyn Error>> {
+    let root = std::env::current_dir()?;
+    let fixture = normalize(&root.join(DEMO_DATASET), Limits::default())
+        .is_ok_and(|dataset| dataset.report.rejected == 0 && !dataset.events.is_empty());
+    let rules = read(&root.join(DEMO_RULES)).is_ok_and(|Json(value)| value.is_array());
+    let studio = root.join("apps/studio/dist/index.html").is_file();
+    let parallelism = std::thread::available_parallelism().ok().map(|n| n.get());
+    if as_json {
+        println!(
+            "{}",
+            json!({"version": env!("CARGO_PKG_VERSION"), "os": std::env::consts::OS,
+                   "architecture": std::env::consts::ARCH, "available_threads": parallelism,
+                   "cpu_replay": true, "demo_dataset_valid": fixture,
+                   "demo_rules_readable": rules, "studio_assets_present": studio,
+                   "fpga": "blocked", "fpga_reason": "verified overlay/runtime unavailable"})
+        );
+    } else {
+        println!(
+            "LogRation {} on {} {}",
+            env!("CARGO_PKG_VERSION"),
+            std::env::consts::OS,
+            std::env::consts::ARCH
+        );
+        println!("CPU replay available. FPGA overlay/runtime unavailable.");
+        println!(
+            "Demo dataset valid: {fixture}. Demo rules readable: {rules}. Studio assets present: {studio}."
+        );
+        if !fixture || !rules || !studio {
+            println!("Run from the LogRation root with the demo files and built Studio assets.");
+        }
+    }
+    Ok(ExitCode::SUCCESS)
+}
+
 pub fn serve(port: u16, state: PathBuf) -> Result<ExitCode, Box<dyn Error>> {
     fs::create_dir_all(&state)?;
     let router = router(
