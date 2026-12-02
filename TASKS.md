@@ -42,7 +42,7 @@
 | P13.1 | P06/P07/P12 | BLOCKED | Board correctness and ≥1M-event stress pending | — | Complete P12 |
 | P13.2 | P06/P07/P12, P13.1 | BLOCKED | Same-board ARM/FPGA measurement unavailable | — | Complete P12 and freeze P06 workload |
 | P13.3 | P06/P07/P12, P13.2 | BLOCKED | Device timings, resources and hardware throughput unavailable | — | Complete P11/P12 |
-| P14.1 | P04/P05 | IN_PROGRESS | Analysis CLI, doctor, benchmark, and JSON/CSV/Markdown report exports | 20261202T090753.560713Z-26249df06543; 20261202T091822.200931Z-5971eabb00d2 | Verify public and hardware demos when enabled |
+| P14.1 | P04/P05 | IN_PROGRESS | Analysis CLI, doctor, benchmark, and JSON/CSV/Markdown report exports | 20261202T090753.560713Z-26249df06543; 20261202T092145.091463Z-005a8ae92fe4 | Verify public and hardware demos when enabled |
 | P14.2 | P04/P05, P14.1 | IN_PROGRESS | Axum bounded import, stable catalog pagination, immutable run output, witness persistence and report formats | 20261202T090753.560713Z-26249df06543 | Verify live HTTP |
 | P14.3 | P04/P05, P14.2 | BLOCKED | Import, provenance, impact filter, optimizer budget and report UI compiled; browser loopback blocked | 20261202T092052.697133Z-652d029e453b; 20261202T082451.585347Z-7ca33769d648 | Open local Studio where loopback is permitted |
 | P14.4 | P04/P05, P14.3 | BLOCKED | In-process Axum scenarios with actual CLI include import/restart and text exports; live HTTP denied | 20261202T090753.560713Z-26249df06543; 20261202T091110.002373Z-d8b6c01f25d8 | Rerun local HTTP and browser E2E |
@@ -50,5 +50,5 @@
 | P15.2 | Relevant module gates, P15.1 | BLOCKED | Local validation and product security docs; owner license and external audit pending | 20261202T082731.330466Z-e0182da0fbb9 | Confirm license and run enabled security tools |
 | P15.3 | Relevant module gates, P15.2 | BLOCKED | Clean committed Windows software, Studio build, demo and integrity checks passed with existing npm cache; clean RTL pending | 20261202T091836.076723Z-e88f1fbab932 | Verify RTL when the simulator can execute |
 | P16.1 | P00–P15 | IN_PROGRESS | Claim ledger and traceability with original gate disposition | 20261202T084653.448041Z-e00e9780f9a6 | Complete release-gate checks when prerequisites are available |
-| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Verified Windows engineering preview with 147 files and extracted CLI doctor, benchmark, and reporting; formal release pending | 20261202T091822.200931Z-5971eabb00d2 | See STATUS.md, README and FINAL_REPORT.md |
+| P16.2 | P00–P15, P16.1 | IN_PROGRESS | Verified Windows engineering preview with 147 files and extracted CLI doctor, benchmark, and reporting; formal release pending | 20261202T092145.091463Z-005a8ae92fe4 | See STATUS.md, README and FINAL_REPORT.md |
 | P16.3 | P00–P15, P16.2 | BLOCKED | Original gates and release licensing pending | — | See STATUS.md and FINAL_REPORT.md |
