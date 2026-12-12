@@ -1,0 +1,3 @@
+﻿LogRation 以相同歷史事件及偵測規則比較資安資料保留策略，整合告警差異、可重播反例、Pareto 搜尋與本機操作介面。OpenSSH 留出測試保留全部1,851個基準告警，熱資料量減少81.7%；PYNQ-Z2 實驗驗證平行核心與 CPU 的結果一致，並分析完整流程的傳輸及控制成本。
+
+LogRation compares retention policies on identical events and rules, using alert differences, replayable counterexamples, Pareto search and a local Studio. On held-out OpenSSH data, all 1,851 baseline alerts were retained with 81.7% fewer hot bytes. FPGA tests verified exact output parity and measured kernel and pipeline performance.
