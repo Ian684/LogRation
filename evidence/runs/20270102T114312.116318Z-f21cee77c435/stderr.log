@@ -1,0 +1,32 @@
+ERROR: [BD 41-69] Error sourcing TCL script: couldn't read file "D:/Xilinx/Vivado/2022.2/data/ip/xilinx/roe_framer_v3_0/automation/tcl/roe_framer_helper_functions.tcl": invalid argument
+    while executing
+"source ${baseScriptDir}/tcl/roe_framer_helper_functions.tcl"
+    (in namespace eval "::xilinx.com::bd_rule_roe_framer" script line 24)
+    invoked from within
+"namespace eval ::xilinx.com::bd_rule_roe_framer {
+
+  ## Uncomment for debug
+  # puts "###--- DEV------------------------------------------------------..."
+    (file "D:/Xilinx/Vivado/2022.2/data/ip/xilinx/roe_framer_v3_0/automation/auto_utils.tcl" line 12)
+    invoked from within
+"source [returnAutomationDir $REPOSITORY $MODEL_NAME]"
+    invoked from within
+"if { [file exists [returnAutomationDir $REPOSITORY $MODEL_NAME]] } {
+         xroe_dbg_msg "doesAutoRepoExist : we can only return true if the automat..."
+    invoked from within
+"if { $REPOSITORY != "" } {
+      xroe_dbg_msg "doesAutoRepoExist : Check the repo exists : $REPOSITORY"
+      if { [file exists [returnAutomationDir $..."
+    invoked from within
+"if { [llength [get_ipdefs -quiet -filter {NAME =~ *roe_framer*}]] > 0 } {
+
+    set REPOSITORY [get_property REPOSITORY [get_ipdefs -quiet -filter {NAM..."
+    (procedure "loadMyAutomationLibAtStartup" line 4)
+    invoked from within
+"loadMyAutomationLibAtStartup"
+    (file "D:/Xilinx/Vivado/2022.2/data/rsb/rules/roe_framer/bd.tcl" line 139)
+    invoked from within
+"source -notrace {D:/Xilinx/Vivado/2022.2/data/rsb/rules/roe_framer/bd.tcl} "
+    (in namespace eval "::xilinx.com_bd_rule_roe_framer" script line 1)
+    invoked from within
+"namespace eval ::xilinx.com_bd_rule_roe_framer { source -notrace {D:/Xilinx/Vivado/2022.2/data/rsb/rules/roe_framer/bd.tcl} }"

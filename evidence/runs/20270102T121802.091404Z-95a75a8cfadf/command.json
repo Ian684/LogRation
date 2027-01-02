@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "python",
+    "-c",
+    "import json; d=json.load(open(r'build/fpga/p32_g64_k8_100mhz-ikujik2x/build.json')); assert d['exit_code']==0 and d['profile']=={'policies':32,'groups':64,'kmax':8,'clock_mhz':100}; print(json.dumps({'board':'PYNQ-Z2','build_id':d['build_id'],'exit_code':d['exit_code']}))"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 120
+}

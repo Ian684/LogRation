@@ -1,0 +1,5 @@
+{
+  "p32_g64_k8_100mhz": {"policies":32,"groups":64,"kmax":8,"clock_mhz":100},
+  "p32_g64_k8_75mhz": {"policies":32,"groups":64,"kmax":8,"clock_mhz":75},
+  "p32_g64_k8_50mhz": {"policies":32,"groups":64,"kmax":8,"clock_mhz":50}
+}

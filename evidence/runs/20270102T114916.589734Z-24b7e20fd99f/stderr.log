@@ -1,0 +1,5 @@
+ERROR: [BD 41-758] The following clock pins are not connected to a valid clock source: 
+/ps/maxihpm0_lpd_aclk
+/ps/saxihpc0_fpd_aclk
+/ps/saxihpc1_fpd_aclk
+

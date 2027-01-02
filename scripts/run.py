@@ -41,10 +41,12 @@ def main():
     tier.add_argument("--tier", choices=("software", "rtl", "formal"), required=True)
     tier.add_argument("--full", action="store_true")
     fpga = modes.add_parser("fpga-build")
+    fpga.add_argument("--board", choices=("z2","zu"), default="z2")
     fpga.add_argument("--profile", required=True)
     fpga.add_argument("--timeout", type=int, default=7200)
     board = modes.add_parser("board-test")
     board.add_argument("--profile", required=True, choices=["local"])
+    board.add_argument("--board", choices=("z2","zu"), default="z2")
     board.add_argument("--confirm-board", action="store_true")
     board.add_argument("--doctor-only", action="store_true")
     board.add_argument("--overlay", type=Path)
@@ -77,10 +79,11 @@ def main():
         print(f"Verified {len(entries)} evidence runs")
         return 0
     if args.mode == "fpga-build":
-        argv = ["python", "scripts/build_fpga.py", "--profile", args.profile, "--timeout", str(args.timeout)]
+        argv = ["python", "scripts/build_fpga.py", "--board", args.board, "--profile", args.profile,
+                "--timeout", str(args.timeout)]
         phase_id, task, timeout, inputs = "P11", "P11.3", args.timeout + 60, []
     elif args.mode == "board-test":
-        argv = ["python", "scripts/board_test.py", "--profile", args.profile]
+        argv = ["python", "scripts/board_test.py", "--board", args.board, "--profile", args.profile]
         if args.confirm_board:
             argv.append("--confirm-board")
         if args.doctor_only:

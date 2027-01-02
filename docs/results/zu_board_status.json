@@ -1,0 +1,26 @@
+{
+  "board": "PYNQ-ZU",
+  "device": "xczu5eg-sfvc784-1-e",
+  "board_preset": "tul.com.tw:pynqzu:part0:1.1",
+  "profile": "P32/G64/K8",
+  "clock_mhz": 100,
+  "measured_pl_clock_mhz": 98.8879,
+  "build_id": "80892a86c1f321d3",
+  "bitstream_sha256": "d07c65c61c79c8f1f3c04456af162f079e58476a2cbcb46cc64f1f278aa96c04",
+  "hwh_sha256": "1c653b11dc7946af77e3665f2c024537275cedeff96add67dca30e12e5468f64",
+  "setup_wns_ns": 2.568,
+  "hold_whs_ns": 0.01,
+  "lut": 10211,
+  "ff": 7121,
+  "bram_tiles": 35,
+  "dsp": 0,
+  "smoke": {
+    "abi": 1,
+    "p": 32,
+    "g": 64,
+    "kmax": 8,
+    "event_id": 1,
+    "alert_mask": 1,
+    "mismatch": 0
+  }
+}

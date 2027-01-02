@@ -1,5 +1,7 @@
 # LogRation status
 
+- 2027-01-02 board update: PYNQ-Z2 and PYNQ-ZU P32/G64/K8 P32 overlays both route and build at 100 MHz. ZU build ID `80892a86c1f321d3`; Z2 rebuild build ID `57abc28578a4cb8d`. The ZU physical smoke returned `(event_id=1, alert_mask=1)` and the Z2 physical smoke returned the same independent golden mask. ZU timing WNS +2.568 ns / WHS +0.010 ns; Z2 timing WNS +0.108 ns / WHS +0.021 ns.
+
 - Last update (UTC): 2026-12-02T18:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
 - Current status: software, RTL, routed implementation and physical board correctness passed. Both full-pipeline workloads were measured on the Z2. The 1.5× E2E research target was not met. LogRation 0.1.0 is a local Windows release candidate with an experimental P32 overlay. Unattended board SSH remains blocked. Earlier progress entries below are chronological.
