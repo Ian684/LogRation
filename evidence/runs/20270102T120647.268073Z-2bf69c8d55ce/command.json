@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "python",
+    "scripts/build_fpga.py",
+    "--board",
+    "z2",
+    "--profile",
+    "p32_g64_k8_100mhz",
+    "--timeout",
+    "7200"
+  ],
+  "cwd": ".",
+  "timeout_seconds": 7260
+}

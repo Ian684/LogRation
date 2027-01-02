@@ -10,8 +10,8 @@
 |---|---|
 | SOFTWARE_READY | 通過。Windows 乾淨工作樹重建、CPU 示範和 Studio 驗收成功，原始程式碼採 MIT 授權。 |
 | RTL_VERIFIED | 通過。Verilator 比對 100,104 筆資料，並完成 AXI、突變測試與有限深度形式驗證。 |
-| IMPLEMENTED | 通過。P8、P16、P32 皆在 100 MHz 通過佈線時序檢查，並產生相符的 bitstream 和 HWH。 |
-| BOARD_CORRECT | 通過。PYNQ-Z2 完成 20 組 golden cases、30 組壓力測試、OpenSSH 保留資料和策略分片比對。 |
+| IMPLEMENTED | 通過。P8、P16、P32 皆在 100 MHz 通過佈線時序檢查，並產生相符的 bitstream 和 HWH；另新增 PYNQ-ZU P32 overlay 建置支援。 |
+| BOARD_CORRECT | 通過。PYNQ-Z2 完成 20 組 golden cases、30 組壓力測試、OpenSSH 保留資料和策略分片比對；PYNQ-ZU 與 PYNQ-Z2 均完成 Jupyter DMA 一筆 golden 上板核對。 |
 | ACCELERATION_DEMONSTRATED | 部分 FPGA 核心測試有加速。OpenSSH 與合成資料的端到端量測都低於 1.5 倍目標。 |
 | RELEASE_CANDIDATE | 0.1.0 本機 Windows 候選版通過驗收，內含已驗證的實驗性 P32 overlay。 |
 

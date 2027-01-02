@@ -19,7 +19,15 @@ def read_handoff(path, shape, build_id):
     parameters = {}
     addresses = {}
     for name in ("engine", "dma", "ps"):
-        module, = root.findall(f".//MODULE[@INSTANCE='{name}']")
+        if name == "ps":
+            candidates = [module for module in root.findall(".//MODULE")
+                          if any(param.attrib["NAME"].lower().startswith(("pcw_", "psu_"))
+                                 for param in module.findall("PARAMETERS/PARAMETER"))]
+            if len(candidates) != 1:
+                raise ValueError("handoff does not contain one identifiable processing system")
+            module = candidates[0]
+        else:
+            module, = root.findall(f".//MODULE[@INSTANCE='{name}']")
         parameters[name] = {param.attrib["NAME"].lower(): param.attrib["VALUE"]
                             for param in module.findall("PARAMETERS/PARAMETER")}
         if name != "ps":
@@ -36,7 +44,11 @@ def read_handoff(path, shape, build_id):
     width = int(dma["c_sg_length_width"])
     if dma["c_include_sg"] != "0" or not 8 <= width <= 26:
         raise ValueError("handoff does not contain the supported DMA configuration")
-    if float(parameters["ps"]["pcw_fpga0_peripheral_freqmhz"]) != shape["clock_mhz"]:
+    ps_params = parameters["ps"]
+    ps_clock = ps_params.get("pcw_fpga0_peripheral_freqmhz",
+                             ps_params.get("psu__crl_apb__pl0_ref_ctrl__freqmhz",
+                                           ps_params.get("psu__crl_apb__pl0_ref_ctrl__actual_freqmhz")))
+    if ps_clock is None or float(ps_clock) != shape["clock_mhz"]:
         raise ValueError("handoff clock differs from the build profile")
     return {"addresses": addresses, "dma_length_width": width}
 

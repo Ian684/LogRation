@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "run_id": "20270102T121802.066891Z-4f4e95bd95c1",
+  "phase": "P12",
+  "task": "P12.5-ZU",
+  "started_at": "2027-01-02T12:18:02.066891+00:00",
+  "ended_at": "2027-01-02T12:18:02.254486+00:00",
+  "status": "PASS",
+  "exit_code": 0,
+  "git_commit": "1f18ac320e1065899bfd3cc3b4c3c1b67f288dcc",
+  "dirty_diff_sha256": "52255b577a0eef738ab40f00bf1ffa5e18c810ba5d5f988ca56c1723fbb0a0d1",
+  "command_file": "command.json",
+  "tool_versions": {
+    "runner_python": "3.12.10"
+  },
+  "inputs": [
+    {
+      "id": "build/fpga/p32_g64_k8_100mhz-4dtv2bxl/build.json",
+      "sha256": "a9031d38018dab4b73f85e16b94890463d8abcc258447dc0e892dfc8dbe8de77",
+      "bytes": 2242
+    }
+  ],
+  "backend_requested": null,
+  "backend_actual": null,
+  "dataset_kind": "not_applicable",
+  "seed": null,
+  "config_sha256": "ca3356237140f1f1a8b70536a0424819dd3abcb4069f8416cd03fdd9fd3b45f4",
+  "bitstream_sha256": null,
+  "metrics_file": "results.json",
+  "stdout": "stdout.log",
+  "stderr": "stderr.log",
+  "limitations": [],
+  "artifacts": []
+}

@@ -58,6 +58,7 @@ def remote_doctor(board):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", choices=["local"], required=True)
+    parser.add_argument("--board", choices=("z2","zu"), default="z2")
     parser.add_argument("--confirm-board", action="store_true")
     parser.add_argument("--overlay", type=Path)
     parser.add_argument("--doctor-only", action="store_true")
@@ -91,7 +92,7 @@ def main():
             try:
                 remote_doctor(board)
                 result = transfer(doctor_arguments(board), board, args.overlay)
-                print(json.dumps({"status":"PASS", "board_smoke":result}))
+                print(json.dumps({"status":"PASS", "board":args.board, "board_smoke":result}))
                 return 0
             except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
                 blocker = str(exc) if type(exc) is ValueError else type(exc).__name__

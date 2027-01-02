@@ -1,8 +1,10 @@
 # LogRation status
 
+- 2027-01-02 board update: PYNQ-Z2 and PYNQ-ZU P32/G64/K8 P32 overlays both route and build at 100 MHz. ZU build ID `80892a86c1f321d3`; Z2 rebuild build ID `57abc28578a4cb8d`. The ZU physical smoke returned `(event_id=1, alert_mask=1)` and the Z2 physical smoke returned the same independent golden mask. ZU timing WNS +2.568 ns / WHS +0.010 ns; Z2 timing WNS +0.108 ns / WHS +0.021 ns.
+
 - Last update (UTC): 2026-12-02T18:37:00Z.
 - Branch: `main`, tracking `origin/main`. Run `git log -1 --oneline` for current HEAD.
-- Current status: software, RTL, routed implementation and physical board correctness passed. Both full-pipeline workloads were measured on the Z2. The 1.5× E2E research target was not met. LogRation 0.1.0 is a local Windows release candidate with an experimental P32 overlay. Unattended board SSH remains blocked. Earlier progress entries below are chronological.
+- Current status: software, RTL, routed implementation and PYNQ-Z2/PYNQ-ZU physical smoke correctness passed. Z2 also has the broader stress, held-out and full-pipeline measurements; ZU currently has routed implementation and one-event DMA golden evidence. The 1.5× E2E research target was not met. LogRation 0.1.0 is a local Windows release candidate with experimental Z2 and ZU P32 overlays. Earlier progress entries below are chronological.
 - G00: PASS. Doctor completed on Windows AMD64 with Python 3.12.10, Rust 1.100.0, Node 26.13.1 and npm 11.20.0.
 - The P00 runner regression passed (`20261202T091301.806434Z-ca69a16702c5`). The Windows batch guard now records a complete BLOCKED receipt for commands it cannot launch safely (`20261202T091301.563619Z-1018fce2a5c8`).
 - Last failed diagnostics: native Vivado and xvlog both exited `0xC0000135` (DLL unavailable), evidence `20261202T074242.099327Z-8f2d65db8ae0` and `20261202T074242.722212Z-94522adc4427`. The Vivado batch wrapper and WSL also failed in the current session.

@@ -1,5 +1,9 @@
 # Board execution boundary
 
+The board package supports both PYNQ-Z2 and PYNQ-ZU overlays. PYNQ-Z2 is
+`xc7z020clg400-1` and PYNQ-ZU is `xczu5eg-sfvc784-1-e` / Pynq-ZU board preset.
+Use `--board z2` or `--board zu` with the FPGA build and board commands.
+
 Configure a private local profile using configs/local.example.toml once
 the board host, key, independently verified host key, and dedicated
 workspace are authorized. The board test entry validates the build receipt,
