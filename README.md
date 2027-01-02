@@ -102,7 +102,9 @@ offer JSON, CSV and Markdown exports. See [docs/api.md](docs/api.md).
 - [Related work](RELATED_WORK.md) and [third-party terms](docs/third-party.md)
 - [Requirement status and evidence](docs/spec/REQUIREMENTS_TRACEABILITY.md)
 
-FPGA builds target Vivado 2022.2 and its installed PYNQ-Z2 board preset.
+FPGA builds target Vivado 2022.2 with installed PYNQ-Z2 and PYNQ-ZU board presets.
+P32/G64/K8 overlays are routed for both boards; PYNQ-Z2 and PYNQ-ZU Jupyter
+smoke runs returned the same independent golden `(event_id=1, alert_mask=1)`.
 See [the Vivado results](docs/results/fpga.md) for routed timing, utilization,
 warnings and the local overlay hashes.
 The optional local preview archive includes the tested P32 bitstream

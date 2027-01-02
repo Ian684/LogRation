@@ -103,7 +103,7 @@ timing profile (`20261202T120047.528648Z-6c23fdcbfa1d`).
 | SOFTWARE_READY | PASS: CPU gates verified and MIT original-code license recorded |
 | RTL_VERIFIED | PASS: simulation, mutation and 64-cycle formal verification |
 | IMPLEMENTED | PASS: routed P32/G64/K8 at 100 MHz with bitstream and HWH |
-| BOARD_CORRECT | PASS: golden, two stress runs, held-out and merged 128-policy masks match |
+| BOARD_CORRECT | PASS: Z2 golden, stress, held-out and 128-policy masks match; ZU and Z2 both loaded P32 overlays and matched the independent one-event DMA golden |
 | ACCELERATION_DEMONSTRATED | PARTIAL_SPEEDUP. Primary kernel ratios range from 1.34× to 17.63×. Prepared-wire ratios range from 0.26× to 0.71×. Full-pipeline ratios were 0.188× for OpenSSH and 0.501× for synthetic input. The 1.5× E2E target was not met. |
 | RELEASE_CANDIDATE | PASS for the local 0.1.0 Windows release candidate with an experimental P32 overlay. The board tests ran through the authorized console. Unattended SSH is blocked and power was not measured. |
 

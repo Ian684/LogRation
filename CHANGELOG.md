@@ -15,6 +15,9 @@
 - Routed P8, P16 and P32 at 100 MHz and verified physical golden, held-out and
   million-event stress results on PYNQ-Z2. Added archived FPGA timing and
   routed resource results to Studio.
+- Added PYNQ-ZU board support and a routed P32/G64/K8 overlay. On 2027-01-02,
+  both PYNQ-Z2 and PYNQ-ZU loaded P32 overlays through Jupyter and matched the
+  independent one-event golden output.
 - Streamed per-policy impact reports to reduce memory use in large replays.
   The Windows preview builds its executable and Studio assets from the
   committed source before packing the archive.
